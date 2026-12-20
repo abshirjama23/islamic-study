@@ -16,7 +16,7 @@ var css=document.createElement('style');css.textContent=
 "#nsh .flag input{width:22px;height:22px}#nsh .tabs{display:flex;gap:8px;margin:4px 0 12px}#nsh .tabs button.on{background:#1f1a16;color:#fff;border-color:#1f1a16}"+
 "#nsh .it{background:#fff;border:1px solid #e4d9c6;border-radius:12px;padding:12px;margin:0 0 10px}#nsh .it b{display:block;margin-bottom:4px}#nsh .it p{margin:0 0 8px;color:#4a423a;white-space:pre-wrap;font-size:15px}"+
 "#nsh .tag{display:inline-block;font-size:12px;font-weight:700;color:#fff;background:#a8412b;border-radius:10px;padding:1px 8px;margin-left:6px}#nsh .sv{font-size:13px;color:#2f6b3a;min-height:18px}"+
-".exctl #exfs{font-weight:700}";
+".exctl #exfs{font-weight:700}.exvw:fullscreen{background:#000;display:flex;align-items:center;justify-content:center}.exvw:fullscreen video{width:100%;height:100%;object-fit:contain}";
 document.head.appendChild(css);
 var nb=document.createElement('button');nb.id='nbk';nb.type='button';document.body.appendChild(nb);
 function upd(){var id=lid();nb.innerHTML=id?'&#9998; Notes'+(N[id]&&(N[id].t||N[id].s)?'<i></i>':''):'&#9998; My notes'}
@@ -63,6 +63,6 @@ function list(tab){
 function fsBtn(){var v=document.getElementById('exv'),c=document.querySelector('.exctl');if(!v||!c||document.getElementById('exfs'))return;
   var b=document.createElement('button');b.id='exfs';b.className='ghost';b.type='button';b.textContent='\u26F6 Full screen';b.title='Full screen';
   b.onclick=function(){if(v.webkitEnterFullscreen){try{v.webkitEnterFullscreen();return}catch(e){}}var w=v.closest('.exvw')||v;(w.requestFullscreen||w.webkitRequestFullscreen||function(){}).call(w)};
-  c.appendChild(b);v.addEventListener('dblclick',function(){b.onclick()})}
+  c.appendChild(b);v.addEventListener('dblclick',function(){b.onclick()});v.addEventListener('pause',function(){setTimeout(function(){var q=document.getElementById('exq');if(!q||q.hidden)return;try{if(v.webkitDisplayingFullscreen&&v.webkitExitFullscreen)v.webkitExitFullscreen()}catch(e){}var fe=document.fullscreenElement||document.webkitFullscreenElement;if(fe)(document.exitFullscreen||document.webkitExitFullscreen).call(document);setTimeout(function(){q.scrollIntoView({block:'start',behavior:'smooth'})},300)},80)})}
 new MutationObserver(fsBtn).observe(document.getElementById('app')||document.body,{childList:true,subtree:true});fsBtn();
 })();
