@@ -16,7 +16,7 @@ var css=document.createElement('style');css.textContent=
 "#nsh .flag input{width:22px;height:22px}#nsh .tabs{display:flex;gap:8px;margin:4px 0 12px}#nsh .tabs button.on{background:#1f1a16;color:#fff;border-color:#1f1a16}"+
 "#nsh .it{background:#fff;border:1px solid #e4d9c6;border-radius:12px;padding:12px;margin:0 0 10px}#nsh .it b{display:block;margin-bottom:4px}#nsh .it p{margin:0 0 8px;color:#4a423a;white-space:pre-wrap;font-size:15px}"+
 "#nsh .tag{display:inline-block;font-size:12px;font-weight:700;color:#fff;background:#a8412b;border-radius:10px;padding:1px 8px;margin-left:6px}#nsh .sv{font-size:13px;color:#2f6b3a;min-height:18px}"+
-".exctl #exfs{font-weight:700}.exvw:fullscreen{background:#000;display:flex;align-items:center;justify-content:center}.exvw:fullscreen video{width:100%;height:100%;object-fit:contain}";
+".am{unicode-bidi:isolate;direction:rtl;font-family:Amiri,'Amiri Quran',serif;font-size:1.35em;line-height:1;padding:0 .1em}.exctl #exfs{font-weight:700}.exvw:fullscreen{background:#000;display:flex;align-items:center;justify-content:center}.exvw:fullscreen video{width:100%;height:100%;object-fit:contain}";
 document.head.appendChild(css);
 var nb=document.createElement('button');nb.id='nbk';nb.type='button';document.body.appendChild(nb);
 function upd(){var id=lid();nb.innerHTML=id?'&#9998; Notes'+(N[id]&&(N[id].t||N[id].s)?'<i></i>':''):'&#9998; My notes'}
@@ -59,6 +59,17 @@ function list(tab){
   var ex=s.querySelector('#nsh2');if(ex)ex.onclick=function(){var txt=ids.map(function(i){var n=N[i];return '# '+(n.ti||i)+(n.s?' (weak spot)':'')+'\n'+(n.t||'')}).join('\n\n');
     if(navigator.share){navigator.share({title:'My notes',text:txt}).catch(function(){})}else if(navigator.clipboard){navigator.clipboard.writeText(txt).then(function(){ex.textContent='Copied'})}};
 }
+
+// Arabic inside an English line (word meanings, notes): own direction box, larger so harakat are readable
+var AR=/[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF]+(?:[\s\u060C]+[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF]+)*/g;
+var SKIP='.a,.am,.ay,.ar,.ara,.art,[dir=rtl],textarea,input,script,style,button';
+function wrapAr(root){if(!root||!root.querySelectorAll)return;var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null),list=[],n;
+  while(n=w.nextNode()){var t=n.nodeValue;if(!/[A-Za-z]/.test(t)||!/[\u0600-\u06FF]/.test(t))continue;var pe=n.parentElement;if(!pe||pe.closest(SKIP))continue;list.push(n)}
+  list.forEach(function(n){var t=n.nodeValue,f=document.createDocumentFragment(),last=0;t.replace(AR,function(m,i){if(i>last)f.appendChild(document.createTextNode(t.slice(last,i)));
+    var sp=document.createElement('span');sp.className='am';sp.textContent=m;f.appendChild(sp);last=i+m.length;return m});
+    if(last<t.length)f.appendChild(document.createTextNode(t.slice(last)));n.parentNode.replaceChild(f,n)})}
+var wt=null;new MutationObserver(function(){clearTimeout(wt);wt=setTimeout(function(){wrapAr(document.getElementById('app')||document.body)},60)}).observe(document.getElementById('app')||document.body,{childList:true,subtree:true,characterData:true});
+setTimeout(function(){wrapAr(document.getElementById('app')||document.body)},300);
 // full-screen button for teacher videos
 function fsBtn(){var v=document.getElementById('exv'),c=document.querySelector('.exctl');if(!v||!c||document.getElementById('exfs'))return;
   var b=document.createElement('button');b.id='exfs';b.className='ghost';b.type='button';b.textContent='\u26F6 Full screen';b.title='Full screen';
