@@ -62,7 +62,7 @@ function list(tab){
 
 // Arabic inside an English line (word meanings, notes): own direction box, larger so harakat are readable
 var AR=/[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF]+(?:[\s\u060C]+[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF]+)*/g;
-var SKIP='.a,.am,.ay,.ar,.ara,.art,[dir=rtl],textarea,input,script,style,button';
+var SKIP='.a,.am,.imx,.ay,.ar,.ara,.art,[dir=rtl],textarea,input,script,style,button';
 function wrapAr(root){if(!root||!root.querySelectorAll)return;var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null),list=[],n;
   while(n=w.nextNode()){var t=n.nodeValue;if(!/[A-Za-z]/.test(t)||!/[\u0600-\u06FF]/.test(t))continue;var pe=n.parentElement;if(!pe||pe.closest(SKIP))continue;list.push(n)}
   list.forEach(function(n){var t=n.nodeValue,f=document.createDocumentFragment(),last=0;t.replace(AR,function(m,i){if(i>last)f.appendChild(document.createTextNode(t.slice(last,i)));
