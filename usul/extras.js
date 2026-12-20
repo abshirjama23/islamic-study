@@ -76,4 +76,13 @@ function fsBtn(){var v=document.getElementById('exv'),c=document.querySelector('
   b.onclick=function(){if(v.webkitEnterFullscreen){try{v.webkitEnterFullscreen();return}catch(e){}}var w=v.closest('.exvw')||v;(w.requestFullscreen||w.webkitRequestFullscreen||function(){}).call(w)};
   c.appendChild(b);v.addEventListener('dblclick',function(){b.onclick()});v.addEventListener('pause',function(){setTimeout(function(){var q=document.getElementById('exq');if(!q||q.hidden)return;try{if(v.webkitDisplayingFullscreen&&v.webkitExitFullscreen)v.webkitExitFullscreen()}catch(e){}var fe=document.fullscreenElement||document.webkitFullscreenElement;if(fe)(document.exitFullscreen||document.webkitExitFullscreen).call(document);setTimeout(function(){q.scrollIntoView({block:'start',behavior:'smooth'})},300)},80)})}
 new MutationObserver(fsBtn).observe(document.getElementById('app')||document.body,{childList:true,subtree:true});fsBtn();
+
+// "Ibn Kathir on this verse" link under every quoted verse
+var TFCSS=document.createElement('style');TFCSS.textContent='a.tfk{display:inline-block;margin:.45em 0 0;font:600 .86em/1.3 Inter,system-ui,sans-serif;color:#0f766e;text-decoration:none;border:1px solid #99d5cc;border-radius:999px;padding:.32em .8em;background:#f0fbf9}a.tfk:active{background:#d5f3ee}';document.head.appendChild(TFCSS);
+function tafLinks(){var root=document.getElementById('app')||document.body;
+  root.querySelectorAll('blockquote').forEach(function(bq){if(bq.dataset.tf||!bq.querySelector('.ay'))return;bq.dataset.tf='1';
+    var c=bq.querySelector('cite');if(!c)return;var m=c.textContent.match(/(\d{1,3})\s*:\s*(\d{1,3})/);if(!m)return;var su=+m[1],ay=+m[2];if(su<1||su>114||ay<1)return;
+    var a=document.createElement('a');a.className='tfk';a.href=(APP==='quran'?'':'../quran/')+'#tf-'+su+'-'+ay;a.textContent='Ibn Kathir on '+su+':'+ay+' \u2192';
+    var host=c.parentElement||bq;host.appendChild(document.createElement('br'));host.appendChild(a)})}
+var tft=null;new MutationObserver(function(){clearTimeout(tft);tft=setTimeout(tafLinks,80)}).observe(document.getElementById('app')||document.body,{childList:true,subtree:true});setTimeout(tafLinks,300);
 })();
