@@ -42,7 +42,7 @@ li.ok::marker{color:var(--ok)}li.part::marker{color:var(--part)}li.todo::marker{
 .honest{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--acc);border-radius:10px;padding:18px 20px;margin-top:20px;max-width:820px}
 footer{margin:50px 0 30px;color:var(--soft);font-size:14px}
 </style>
-<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Path"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="theme-color" content="#7a2e1d">
+<style>a.open{display:inline-block;margin:6px 0 10px;padding:8px 14px;border-radius:20px;background:#7a2e1d;color:#fff;text-decoration:none;font-weight:600;font-size:14px}</style><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Path"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="theme-color" content="#7a2e1d">
 </head>
 <body>
 <header><div class="w">
@@ -79,6 +79,7 @@ footer{margin:50px 0 30px;color:var(--soft);font-size:14px}
 
 <script>
 {
+const APP={'Arabic':'arabic','Aqeedah':'aqidah','Hadith':'hadith','Fiqh':'fiqh','Usul al-fiqh':'usul','Seerah and history':'seerah','Manners and the heart':'manners','Inheritance':'fiqh','Debate and other faiths':'debate'};Object.keys({}).length;
 const S=[
 {n:'Arabic',ar:'العَرَبِيَّةُ',p:70,st:'App built: 77 lessons, daily words, speaking drills',i:[
 ['ok','Grammar: sarf, nahw, i\'rab, balaghah (Arabic app)'],['ok','Daily: core words, meaning in context, speaking, reading without harakat'],['todo','Vocabulary to about 2,000 words'],['todo','Break-it-down tool: parse any verse or hadith and get marked'],['todo','Graded reading: as-Sa\'di\'s tafsir, then classical prose']]},
@@ -103,9 +104,10 @@ const S=[
 ];
 const e=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const L={ok:'built',part:'partly',todo:'to build'};
-document.getElementById('grid').innerHTML=S.map(s=>`<section class="s"><h3>${e(s.n)} <span class="a">${s.ar}</span></h3><div class="bar"><i style="width:${s.p}%"></i></div><div class="st">${e(s.st)}</div><ol>${s.i.map(([k,t])=>`<li class="${k}">${e(t)} <span class="tag ${k}">${L[k]}</span></li>`).join('')}</ol></section>`).join('');
+document.getElementById('grid').innerHTML=S.map(s=>`<section class="s"><h3>${e(s.n)} <span class="a">${s.ar}</span></h3>${(APP[s.n]||(/^Qur/.test(s.n)?'quran':''))?`<a class="open" href="../${APP[s.n]||'quran'}/">Open the ${e(s.n)} app &rarr;</a>`:''}<div class="bar"><i style="width:${s.p}%"></i></div><div class="st">${e(s.st)}</div><ol>${s.i.map(([k,t])=>`<li class="${k}">${e(t)} <span class="tag ${k}">${L[k]}</span></li>`).join('')}</ol></section>`).join('');
 }
 </script>
+<style>body{padding-bottom:calc(78px + env(safe-area-inset-bottom))}#tbk{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom));z-index:99;padding:12px 18px;border-radius:26px;background:#1f1a16;color:#fff;border:0;font:600 16px -apple-system,'Segoe UI',sans-serif;box-shadow:0 4px 16px rgba(0,0,0,.28)}</style><button id='tbk' type='button'>&#8962; All apps</button><script>(function(){var b=document.getElementById('tbk'),m='h';function u(){var h=location.hash;m=(h&&h!=='#'&&!/^#lv\d+$/.test(h))?'t':'h';b.innerHTML=m==='t'?'&#9776; Topics':'&#8962; All apps';b.setAttribute('aria-label',m==='t'?'Back to all topics':'Back to all apps')}b.onclick=function(){if(m==='h'){location.href='../';return}var a=document.querySelector('nav.bar a[href^="#"]');var t=a?a.getAttribute('href'):'#';if(t==='#'||t===''){location.hash='';window.scrollTo(0,0)}else location.hash=t};addEventListener('hashchange',u);u()})()</script>
 <script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');</script>
 </body>
 </html>
