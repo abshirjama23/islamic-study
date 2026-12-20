@@ -239,7 +239,7 @@ function lesson(id){
   const[a,b]=where(id),u=D.levels[a].u[b],k=u.l.indexOf(id);
   const nx=u.l[k+1];S.last=id;save();
   const mins=Math.max(1,Math.round(words(l.b)/200));
-  app.innerHTML=`<nav class="bar"><a href="#lv${a+1}">← Path</a><span class="crumb">${esc(D.levels[a].n)} › ${esc(u.t)} · ${k+1}/${u.l.length}</span></nav>
+  app.innerHTML=`<nav class="bar"><a href="#lv${a+1}">← All topics</a><span class="crumb">${esc(D.levels[a].n)} › ${esc(u.t)} · ${k+1}/${u.l.length}</span></nav>
   <div class="prog"><span style="width:${pct(k+1,u.l.length)}%"></span></div>
   <article class="band"><div class="wrap">
    <h1>${esc(l.t)}</h1>${l.ar?`<div class="art">${esc(l.ar)}</div>`:''}<div class="meta">About ${mins} min read<button id="gmt" class="gmt" hidden></button></div>
@@ -447,7 +447,7 @@ function listen(id,n,step){lsn().then(LS=>{const L=LS&&LS.l[id];if(!L||!L[n])ret
  if(step==3)document.getElementById('chk').onclick=()=>{const ck=w=>nA(w).replace(/(.{3,})ا$/,'$1'),want=c.d.split(/\s+/),got=new Set(document.getElementById('dt').value.split(/\s+/).filter(Boolean).map(ck));const res=want.map(w=>[w,got.has(ck(w))]);const sc=res.filter(r=>r[1]).length;S.ls=S.ls||{};S.ls[k]=Math.max(S.ls[k]||0,1);save();
   document.getElementById('fbk').innerHTML=`<div class="card"><div class="cue">You caught ${sc} of ${want.length} words</div><div class="ara">${res.map(([w,o])=>o?`<span style="color:var(--ok)">${esc(w)}</span>`:`<u style="color:var(--red)">${esc(w)}</u>`).join(' ')}</div></div><div class="next">${L[n+1]?`<a class="btn" href="#ls-${id}-${n+1}">Next clip</a>`:''}<a class="btn ghost" href="#l-${id}">Back to the lesson</a></div>`}})}
 function listenHub(){lsn().then(LS=>{if(!LS)return home();const ids=flat.filter(i=>LS.l[i]&&LS.l[i].length);let tot=0,dn=0;ids.forEach(i=>LS.l[i].forEach(([k])=>{tot++;if(S.ls&&S.ls[k])dn++}));
- app.innerHTML=`<nav class="bar"><a href="#">← Path</a><span class="crumb">Real speech</span></nav><article class="band"><div class="wrap"><h1>Real speech</h1><p class="meta">${tot} clips of real Arabic (Al Jazeera and DW news and documentaries, interviews, Fusha conversations, and teachers explaining grammar), each picked because it uses a lesson's words. ${dn} done.</p>`+D.levels.map(lv=>{const ls=lv.u.flatMap(u=>u.l).filter(i=>LS.l[i]&&LS.l[i].length);return ls.length?`<h3>${esc(lv.n)}</h3>`+ls.map(i=>{const c=LS.l[i],d=c.filter(([k])=>S.ls&&S.ls[k]).length;return `<a class="lsc" href="#ls-${i}-0"><span class="dot ${d==c.length?'ok':''}"></span><span><b>${esc(D.L[i].t)}</b><small>${d}/${c.length} clips</small></span></a>`}).join(''):''}).join('')+`</div></article>`;scrollTo(0,0)})}
+ app.innerHTML=`<nav class="bar"><a href="#">← All topics</a><span class="crumb">Real speech</span></nav><article class="band"><div class="wrap"><h1>Real speech</h1><p class="meta">${tot} clips of real Arabic (Al Jazeera and DW news and documentaries, interviews, Fusha conversations, and teachers explaining grammar), each picked because it uses a lesson's words. ${dn} done.</p>`+D.levels.map(lv=>{const ls=lv.u.flatMap(u=>u.l).filter(i=>LS.l[i]&&LS.l[i].length);return ls.length?`<h3>${esc(lv.n)}</h3>`+ls.map(i=>{const c=LS.l[i],d=c.filter(([k])=>S.ls&&S.ls[k]).length;return `<a class="lsc" href="#ls-${i}-0"><span class="dot ${d==c.length?'ok':''}"></span><span><b>${esc(D.L[i].t)}</b><small>${d}/${c.length} clips</small></span></a>`}).join(''):''}).join('')+`</div></article>`;scrollTo(0,0)})}
 // Opposing primary sources (tier C in the library): label the first mention of each in a lesson,
 // so a quotation from them is never read as Sunni guidance.
 const CX=[/(?<!Jawab )\bal-Kafi\b(?!r)/,/Nahj al-Balagh\w*/,/\bal-Ifsah\b/,/Minhaj al-Karamah/,/Man la Yahduruhu(?: al-Faqih)?/,/Tahdhib al-Ahkam/,/Fusus(?: al-Hikam)?/,/ar-Risalah al-Qushayriyyah|al-Qushayri, ar-Risalah/,/Ihya['’]?(?: [‘'ʿ]?Ulum ad-Din)?(?! al-)/,/al-Hawi li-?l-Fatawi/,/Asas at-Taqdis/,/at-Tamhid(?= \(|, the chapter)|Tamhid al-Awa'il/,/al-Iqtisad fi(?:-l-| al-)[‘'ʿ]?I[‘'ʿ]?tiqad/,/Iljam al-[‘'ʿ]?Awamm(?: [‘'ʿ]an [‘'ʿ]Ilm al-Kalam)?/,/Tabyin Kadhib al-Muftari/,/Shifa['’]? as-Siqam/,/al-Maturidi's Kitab at-Tawhid|Kitab at-Tawhid \(al-Maturidi\)/];
@@ -460,7 +460,7 @@ function pool(ids){const p=[];ids.forEach(i=>(D.L[i].q||[]).forEach((q,n)=>p.pus
 function termList(){if(D._T)return D._T;const seen={},T=[];flat.forEach(i=>(D.L[i].v||[]).forEach(([x,e])=>{const k=x.replace(/[ً-ْٰ]/g,'');if(!seen[k]){seen[k]=1;T.push({x,e,l:i})}}));return D._T=T}
 function terms(){
   const T=termList();
-  app.innerHTML=`<nav class="bar"><a href="#">← Path</a><span class="crumb">Arabic terms</span></nav><div class="band terms"><div class="wrap">
+  app.innerHTML=`<nav class="bar"><a href="#">← All topics</a><span class="crumb">Arabic terms</span></nav><div class="band terms"><div class="wrap">
   <h1 style="font:700 32px Inter,sans-serif">Arabic terms</h1><p>The technical vocabulary scholars use, gathered from every lesson. Know these and you can follow the discussion.</p>
   <div class="next"><a class="btn" href="#drill-t">Drill 20 terms</a></div>
   <input id="f" placeholder="Search in Arabic or English" aria-label="Search terms">
@@ -491,7 +491,7 @@ function drill(kind){
 }
 function evid(){
   const E=D.E||[];
-  app.innerHTML=`<nav class="bar"><a href="#">← Path</a><span class="crumb">Evidence to memorise</span></nav><div class="band"><div class="wrap">
+  app.innerHTML=`<nav class="bar"><a href="#">← All topics</a><span class="crumb">Evidence to memorise</span></nav><div class="band"><div class="wrap">
   <h1 style="font:700 32px Inter,sans-serif">Evidence to memorise</h1><p>The verses and hadith quoted in the lessons. Scholars argue from these texts in Arabic; being able to recite them is what lets you take part.</p>
   <div class="next"><a class="btn" href="#drill-e">Drill 20</a></div>
   ${E.map(e=>`<div class="miss"><div class="a" style="font:1.35em/1.9 Amiri,serif;direction:rtl;text-align:right">${esc(e.a)}</div><small>${esc(e.r)}${e.e?' · '+esc(e.e):''} · <a href="#l-${e.l}">${esc(D.L[e.l].t)}</a></small></div>`).join('')}
@@ -513,7 +513,7 @@ function mic(ta,btn){if(!DICT){btn.hidden=true;return}btn.hidden=false;let on=fa
 function lessonOptions(sel){return D.levels.map((lv,a)=>`<optgroup label="${esc(lv.n)}">${lv.u.flatMap(u=>u.l).map(i=>`<option value="${i}" ${i==sel?'selected':''}>${esc(D.L[i].t)}</option>`).join('')}</optgroup>`).join('')}
 function exam(){
   const start=S.last&&D.L[S.last]?S.last:flat[0];
-  app.innerHTML=`<nav class="bar"><a href="#">← Path</a><span class="crumb">Examiner</span></nav><div class="band ex"><div class="wrap">
+  app.innerHTML=`<nav class="bar"><a href="#">← All topics</a><span class="crumb">Examiner</span></nav><div class="band ex"><div class="wrap">
   <h1 style="font:700 32px Inter,sans-serif">Examiner</h1>
   <p>Pick a lesson. The examiner sets you a question from it (or choose "a verse from this lesson"), you answer as fully as you can, as if a shaykh asked you in class, and it marks you, lists what you missed, and asks a follow-up.</p>
   <p><select id="les" aria-label="Lesson">${lessonOptions(start)}</select></p>
@@ -547,7 +547,7 @@ function exam(){
 const OPP=[['A Madkhali student',['aqidah-61','aqidah-62','aqidah-64','aqidah-65','ibnt-25']],['An Ash\'ari scholar',['firaq-6','aqidah-79','aqidah-74','aqidah-77','aqidah-70']],['A Sufi defending tawassul and the mawlid',['aqidah-83','aqidah-82','aqidah-13']],['A Twelver Shia',['firaq-4','aqidah-84','quran-64']],['A Quranist',['firaq-3','usul-5','ibnt-23']],['A takfiri on hakimiyyah',['aqidah-63','aqidah-64','aqidah-52','ibnt-26']],['A Murji\'',['aqidah-53','aqidah-50','aqidah-21']],['A Christian apologist on the Qur\'an',['quran-60','quran-61','quran-62','quran-63']],['An academic critic of the Qur\'an\'s preservation',['quran-60','quran-61','quran-32']]];
 function debate(){
   const opts=OPP.map((o,n)=>[o,n]).filter(([o])=>o[1].some(i=>D.L[i]));
-  app.innerHTML=`<nav class="bar"><a href="#">← Path</a><span class="crumb">Debate practice</span></nav><div class="band ex"><div class="wrap">
+  app.innerHTML=`<nav class="bar"><a href="#">← All topics</a><span class="crumb">Debate practice</span></nav><div class="band ex"><div class="wrap">
   <h1 style="font:700 32px Inter,sans-serif">Debate practice</h1>
   <p>The opponent argues from the strongest form of their case as the lessons present it. Answer with evidence. After each reply a coach marks it: what landed, what was weak, and the best answer.</p>
   <p><select id="who" aria-label="Opponent">${opts.map(([o,n])=>`<option value="${n}">${esc(o[0])}</option>`).join('')}</select></p>
@@ -779,7 +779,7 @@ async function verse(h){
   const deep=ids.filter(i=>(D.levels[where(i)[0]]||{}).n=='One verse, in depth');
   const tops=(I.T||[]).filter(t=>t.items.some(x=>x.k=='q'&&inRef(x.ref,s,a)));
   const prev=a>1?[s,a-1]:s>1?[s-1,Q.a[s-2].length]:null,next=a<Q.a[s-1].length?[s,a+1]:s<114?[s+1,1]:null;
-  app.innerHTML=`<nav class="bar"><a href="#">← Path</a><span class="crumb">Verse workshop</span></nav><div class="band ex"><div class="wrap">
+  app.innerHTML=`<nav class="bar"><a href="#">← All topics</a><span class="crumb">Verse workshop</span></nav><div class="band ex"><div class="wrap">
   <h1 style="font:700 32px Inter,sans-serif">Verse workshop</h1>
   <p>Any verse of the Qur'an. Work through it lens by lens the way the scholars did, reading the tafsirs, then explain it to the examiner. The deep studies in Level 7 are worked examples of the method.</p>
   <p><select id="su" aria-label="Surah">${Q.n.map((n,i)=>`<option value="${i+1}" ${i+1==s?'selected':''}>${i+1}. ${esc(n)} (${Q.a[i].length})</option>`).join('')}</select>
@@ -838,7 +838,7 @@ async function ix(h){
     <h1 style="font:700 30px Inter,sans-serif">${esc(t.t)}</h1><p>${esc(t.intro)}</p>${t.items.map(evCard).join('')}
     <div class="next"><a class="btn" href="#drill-ix-${t.id}">Drill this topic</a></div></div></div>`;scrollTo(0,0);return}}
   const n=T.reduce((a,t)=>a+t.items.length,0);
-  app.innerHTML=`<nav class="bar"><a href="#">← Path</a><span class="crumb">Evidence by topic</span></nav><div class="band"><div class="wrap">
+  app.innerHTML=`<nav class="bar"><a href="#">← All topics</a><span class="crumb">Evidence by topic</span></nav><div class="band"><div class="wrap">
   <h1 style="font:700 32px Inter,sans-serif">Evidence by topic</h1>
   <p>${n?`${T.length} topics, ${n} verses and hadith. For each: what it proves, what it does not, how the scholars use it, and how it is misused. This is what lets you bring the right text into any discussion.`:'The index is still being written. Check back after the next update.'}</p>
   ${n?'<div class="next"><a class="btn" href="#drill-ix">Drill 20 across all topics</a></div>':''}
@@ -1035,7 +1035,7 @@ function test(key){
 }
 function mistakes(){
   const M=Object.keys(S.miss).filter(itemAt);
-  app.innerHTML=`<nav class="bar"><a href="#">← Path</a><span class="crumb">Mistakes</span></nav><div class="band"><div class="wrap">
+  app.innerHTML=`<nav class="bar"><a href="#">← All topics</a><span class="crumb">Mistakes</span></nav><div class="band"><div class="wrap">
   <h1 style="font:700 32px Inter,sans-serif">Mistakes to review</h1>
   <p>Every question you got wrong stays here until you answer it right.</p>
   ${M.length?`<div class="next"><a class="btn" href="#t-miss">Practice ${Math.min(20,M.length)} of them</a></div>`+M.map(k=>{const it=itemAt(k),l=lidOf(k);return`<div class="miss">${at(it.q)}<small>${at(ansText(it))} · <a href="#r-${l}">${esc(D.L[l].t)}</a></small></div>`}).join(''):'<p>None yet.</p>'}
@@ -1053,7 +1053,7 @@ function practice(){
     <div class="band q"><div class="wrap" id="iq"></div></div>`;
     itemUI(document.getElementById('iq'),itemAt(x.key),ok=>{const r=S.p[x.key]||{b:0};r.b=ok?Math.min(r.b+1,6):0;r.due=Date.now()+[0.007,1,3,7,16,35,80][r.b]*864e5;S.p[x.key]=r;S.day[t]++;
       if(ok){right++;sXP(5)}else if(!x.key.startsWith('g'))S.miss[x.key]=[x.l,x.key];save();i++;i<P.length?show():end()},{l:x.l,tag:`<a href="#r-${x.l}">${esc(D.L[x.l].t)}</a>`});scrollTo(0,0)};
-  const end=()=>{const goal=S.day[t]>=20;app.innerHTML=`<nav class="bar"><a href="#">← Path</a></nav><div class="band"><div class="wrap"><div class="big ${right>=P.length*.8?'pass':''}">${right}/${P.length}</div>
+  const end=()=>{const goal=S.day[t]>=20;app.innerHTML=`<nav class="bar"><a href="#">← All topics</a></nav><div class="band"><div class="wrap"><div class="big ${right>=P.length*.8?'pass':''}">${right}/${P.length}</div>
     <p class="stat">Today: ${S.day[t]} answered${goal?' · daily goal of 20 reached':''} · ${A.filter(x=>S.p[x.key]&&S.p[x.key].b>=4).length} of ${A.length} questions mastered · ${streak()}-day streak</p>
     <p>Questions you miss come back the same day; ones you know come back after days, then weeks.</p>
     <div class="next"><button id="re">Another 20</button><a class="btn ghost" href="#">Back</a></div></div></div>`;document.getElementById('re').onclick=practice};
@@ -1095,6 +1095,7 @@ fetch('data/u.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{D=d;flat=D.le
  .catch(()=>{app.innerHTML='<div class="band"><div class="wrap"><p>The course data could not load. Reload the page.</p></div></div>'});
 }
 </script>
+<style>#tbk{position:fixed;left:max(14px,env(safe-area-inset-left));bottom:calc(16px + env(safe-area-inset-bottom));z-index:99;display:none;padding:12px 18px;border-radius:26px;background:#1f1a16;color:#fff;border:0;font:600 16px -apple-system,'Segoe UI',sans-serif;box-shadow:0 4px 16px rgba(0,0,0,.28)}</style><button id='tbk' type='button' aria-label='Back to all topics'>&#9776; Topics</button><script>(function(){var b=document.getElementById('tbk');function u(){var h=location.hash;b.style.display=(h&&h!=='#'&&!/^#lv\d+$/.test(h))?'block':'none'}b.onclick=function(){var a=document.querySelector('nav.bar a[href^="#"]');var t=a?a.getAttribute('href'):'#';if(t==='#'||t===''){location.hash='';window.scrollTo(0,0)}else location.hash=t};addEventListener('hashchange',u);u()})()</script>
 <script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');</script>
 </body>
 </html>
