@@ -1,0 +1,23 @@
+{
+ "name": "Hadith",
+ "short_name": "Hadith",
+ "description": "52 lessons in seven levels, up to Bulugh al-Maram",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#faf6ee",
+ "theme_color": "#6b4a1f",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any maskable"
+  }
+ ]
+}

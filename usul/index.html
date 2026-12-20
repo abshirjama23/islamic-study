@@ -1,0 +1,1100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Usul al-Fiqh</title>
+<meta name="claude:search" content="A self-study course in the principles of fiqh: the ruling, the sources, the language of the texts, legal maxims and ijtihad, with worked cases. Each unit is a set of readings with Arabic texts and evidence, followed by a test that must be passed at 80 percent; level tests, a final test and a mistakes review track progress. Deep brown manuscript-style bands with red headings, like an illuminated textbook.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#14100b);--ink:light-dark(#15171d,#e8ebf4);--mute:light-dark(#5b6170,#9aa3b8);--lap:light-dark(#4b2a7a,#4b2a7a);--lap2:light-dark(#f1ecf8,#0f1f16);--red:light-dark(#c4361b,#ff7a5c);--line:light-dark(#eadfce,#3a2d1d);--ok:light-dark(#1d7a46,#5fd38f);--card:light-dark(#fbf7f1,#1d1710);--lapt:light-dark(#4b2a7a,#c9b3f0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Source Serif 4",Georgia,serif;overflow-x:clip}
+button,.btn{font:600 16px/1 Inter,system-ui,sans-serif;min-height:44px;padding:12px 18px;border-radius:10px;border:2px solid var(--lap);background:var(--lap);color:#fff;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+button.ghost,.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+a{color:var(--lap)}:root[data-theme=dark] a{color:#c9b3f0}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) a{color:#c9b3f0}}
+.band{padding:clamp(22px,4vw,48px) max(5vw,16px)}
+.wrap{max-width:860px;margin:0 auto}
+header.top{background:var(--lap);color:#fff}
+header.top h1{font:700 clamp(36px,7vw,52px)/1.05 Inter,system-ui,sans-serif;margin:0}
+header.top .ar{font:700 clamp(30px,6vw,44px)/1.3 Amiri,serif;direction:rtl}
+.hrow{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap}
+.sub{opacity:.85;font-size:16px;margin:8px 0 18px;max-width:60ch}
+.steps{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin:18px 0}
+.step{background:rgba(255,255,255,.12);border-radius:8px;padding:10px 8px;font:600 13px/1.25 Inter,sans-serif;color:#fff;text-decoration:none;display:block}
+.step b{display:block;font-size:22px;margin-bottom:4px}
+.step i{display:block;height:6px;border-radius:3px;background:rgba(255,255,255,.2);margin-top:8px;overflow:hidden;font-style:normal}
+.step i span{display:block;height:100%;background:#fff}
+.step.on{background:#fff}.step.on i{background:var(--lap2)}.step.on i span{background:var(--red)}
+header.top a.cont{background:#fff;color:#4b2a7a;border-color:#fff}
+header.top a.step{color:#fff}header.top a.step.on{color:#4b2a7a}
+a.btn{color:#fff}a.btn.ghost{color:var(--ink)}
+.lv{border-top:1px solid var(--line)}
+.lv h2{font:700 28px/1.15 Inter,sans-serif;margin:0 0 4px;color:var(--red)}
+.lv h2 .ar{font:700 26px Amiri,serif;color:var(--ink);margin-inline-start:10px}
+.lv p.d{color:var(--mute);margin:0 0 16px}
+.unit{background:var(--card);border-radius:12px;padding:14px 16px;margin:12px 0}
+.unit h3{font:700 17px/1.3 Inter,sans-serif;margin:0 0 8px}
+.unit ol{margin:0;padding:0;list-style:none}
+.unit li a{display:flex;gap:10px;align-items:baseline;padding:8px 0;text-decoration:none;color:var(--ink);border-bottom:1px solid var(--line);min-height:44px}
+.dot{flex:none;width:18px;height:18px;border-radius:50%;border:2px solid var(--line);position:relative;top:3px}
+.dot.ok{background:var(--ok);border-color:var(--ok)}
+.tests{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;align-items:center}
+.score{font:600 14px Inter,sans-serif;color:var(--mute)}.score.pass{color:var(--ok)}
+nav.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:8px max(5vw,16px);display:flex;gap:10px;align-items:center;font:600 14px Inter,sans-serif}
+nav.bar a{text-decoration:none}nav.bar .crumb{color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+.prog{height:4px;background:var(--line)}.prog span{display:block;height:100%;background:var(--red)}
+article h1{font:700 clamp(28px,5vw,40px)/1.1 Inter,sans-serif;margin:10px 0 4px}
+article .art{font:700 28px/1.5 Amiri,serif;direction:rtl;color:var(--lapt)}
+article .meta{font:14px Inter,sans-serif;color:var(--mute)}
+article h3{font:700 20px/1.3 Inter,sans-serif;color:var(--red);margin:28px 0 8px}
+.a,.ar{font-family:Amiri,serif}
+span.a{font-size:1.2em}
+p.ay{direction:rtl;text-align:right;font-size:1.45em;line-height:1.9}
+blockquote{margin:16px 0;padding:12px 16px;background:var(--lap2);border-inline-start:4px solid var(--lap);border-radius:0 10px 10px 0}
+blockquote p{margin:4px 0}cite{font:13px Inter,sans-serif;color:var(--mute);display:block}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:12px 0}
+th,td{border-bottom:1px solid var(--line);padding:8px;text-align:start;vertical-align:top}
+th{font:600 14px Inter,sans-serif;background:var(--card)}
+td.a{text-align:right;font-size:1.3em;direction:rtl}
+.box{border:2px solid var(--lap);border-radius:10px;padding:12px 16px;margin:16px 0}
+.box.warn{border-color:var(--red)}
+.ref{font-weight:600}
+.vocab td:first-child{font:1.3em Amiri,serif;direction:rtl;text-align:right;width:45%}
+.next{display:flex;gap:10px;flex-wrap:wrap;margin:28px 0}
+.q h2{font:600 21px/1.4 "Source Serif 4",serif;margin:8px 0 18px}
+.opt{display:block;width:100%;text-align:start;margin:8px 0;background:var(--card);color:var(--ink);border:2px solid var(--line);font:400 17px/1.4 "Source Serif 4",serif;padding:12px 14px;height:auto}
+.opt.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--bg))}
+.opt.wrong{border-color:var(--red);background:color-mix(in srgb,var(--red) 12%,var(--bg))}
+.big{font:700 64px/1 Inter,sans-serif;color:var(--red)}.big.pass{color:var(--ok)}
+.miss{border-bottom:1px solid var(--line);padding:10px 0}
+.miss small{display:block;color:var(--mute);font-family:Inter,sans-serif}
+footer{color:var(--mute);font:14px Inter,sans-serif}
+@media(max-width:600px){.steps{grid-template-columns:repeat(3,minmax(0,1fr))}table{font-size:14px}.stack tr:first-child{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;font:600 13px/1.4 Inter,sans-serif;color:var(--mute)}}
+.card{border:2px solid var(--line);border-radius:12px;padding:22px 18px;margin:14px 0;background:var(--card);min-height:150px}
+.card .ara{font:400 28px/1.9 Amiri,serif;direction:rtl;text-align:right}
+.card .cue{color:var(--mute);font:14px Inter,sans-serif;margin-bottom:8px}
+.terms input{width:100%;font:16px Inter,sans-serif;padding:10px 12px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:12px 0}
+.tools a{display:block;border:2px solid var(--line);border-radius:12px;padding:14px;text-decoration:none;color:var(--ink)}.tools a b{display:block;color:var(--red);font:600 17px Inter,sans-serif}
+.ex textarea{width:100%;min-height:180px;font:17px/1.6 "Source Serif 4",serif;padding:12px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.ex select{font:16px Inter,sans-serif;padding:8px;border-radius:8px;border:2px solid var(--line);background:var(--bg);color:var(--ink);max-width:100%}
+.fb{white-space:pre-wrap;border-left:4px solid var(--lap);padding:8px 14px;margin:14px 0;background:var(--card);border-radius:0 10px 10px 0}
+.fb.opp{border-left-color:var(--red)}
+.stat{font:600 15px Inter,sans-serif;color:var(--mute)}
+@media(prefers-reduced-motion:no-preference){.step i span,.prog span{transition:width .3s}}
+.lsc{display:flex;gap:10px;align-items:baseline;padding:10px 0;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink);min-height:44px}.lsc b{display:block;font:600 16px/1.35 Inter,sans-serif}.lsc small{display:block;color:var(--mute);font:14px/1.5 Inter,sans-serif}.lsc small .a{font-size:1.25em}
+.ls mark{background:color-mix(in srgb,var(--red) 22%,transparent);color:inherit;border-radius:4px;padding:0 2px}.ls details{margin:14px 0}.ls summary{cursor:pointer;font:600 15px Inter,sans-serif;min-height:44px;display:flex;align-items:center}
+.mtabs{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;padding:10px 12px 0}.mtabs button{background:none;color:var(--ink);border:1px solid var(--line);border-radius:99px;padding:8px 14px;font:600 14px/1 Inter,sans-serif;min-height:40px}.mtabs button.on{background:var(--lap);border-color:var(--lap);color:#fff}
+.mread .wrap{max-width:640px}.mpage{direction:rtl;font-family:'Amiri Quran',Amiri,serif;background:light-dark(#fdf8ea,#15140f);color:light-dark(#141414,#efe7d3);border:3px double light-dark(#b8945a,#8a7444);outline:1px solid light-dark(#d9c08a,#4d4126);outline-offset:-9px;border-radius:6px;padding:16px 12px 8px;line-height:2.35;margin:6px 0 0}
+.ml{display:flex;gap:.12em;white-space:nowrap}.mfirst .ml{justify-content:center;gap:.3em}.mw,.me{cursor:pointer;border-radius:5px}.mon{background:color-mix(in srgb,var(--lap) 18%,transparent)}.me{color:light-dark(#0e5a45,#8fdcbf)}
+.msh{text-align:center;margin:4px 0;padding:0 6px;border:2px solid light-dark(#b8945a,#8a7444);border-radius:10px;background:light-dark(#eef6f1,#10261f);line-height:1.6}.msh span{display:block;font-family:'Amiri Quran',Amiri,serif}.msh small{display:block;font:12px/1.4 Inter,sans-serif;color:var(--mute);direction:ltr}
+.mbs{text-align:center;font-family:'Amiri Quran',Amiri,serif}.mpn{text-align:center;font-size:.6em;color:var(--mute);line-height:1.4}
+.mwbw{direction:rtl;display:flex;flex-wrap:wrap;gap:16px 12px;align-items:flex-start;margin-top:10px}.mwbw .msh,.mwbw .mbs{flex-basis:100%;font-size:1.5em}.mwb{display:inline-flex;flex-direction:column;align-items:center;max-width:8.5em;cursor:pointer;border-radius:6px;padding:2px 3px}.mwb .a{font-family:'Amiri Quran',Amiri,serif;font-size:1.7em;line-height:1.75;text-align:center}.mwb small{font:13px/1.3 Inter,sans-serif;color:var(--mute);direction:ltr;text-align:center}.mwbw .me{font-family:'Amiri Quran',Amiri,serif;font-size:1.7em;line-height:1.75}
+.mvv .msh{font-size:1.4em;margin-top:14px}.mvv .mbs{font-size:1.5em}.mv{border-bottom:1px solid var(--line);padding:12px 0}.mv .ay{font-family:'Amiri Quran',Amiri,serif;font-size:1.6em;line-height:2;margin:0 0 6px}.mtr{margin:0 0 6px}.mtr small{display:block;color:var(--mute);font:13px/1.5 Inter,sans-serif;margin-top:4px}.mtf{font:600 14px Inter,sans-serif}
+.mnav{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:18px 0 8px;font:14px Inter,sans-serif;color:var(--mute)}.msrc{font:12px/1.5 Inter,sans-serif;color:var(--mute)}
+.mpop{position:fixed;left:10px;right:10px;bottom:10px;max-width:560px;margin:0 auto;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:12px 16px;box-shadow:0 10px 30px rgba(0,0,0,.28);z-index:50;max-height:55vh;overflow:auto}.mpop p{margin:6px 0}.mpop p small{display:block;color:var(--mute);font:12px Inter,sans-serif}.mpg{display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding-bottom:6px}.mpg .a{font-family:'Amiri Quran',Amiri,serif;font-size:1.9em}.mpg b{font:600 17px Inter,sans-serif}.mpa{display:flex;justify-content:space-between;align-items:center;font:600 14px Inter,sans-serif}.mpa button{min-height:40px;padding:8px 14px}
+.mhub h1 .ar{font-family:'Amiri Quran',Amiri,serif;margin-inline-start:8px}.mgo{display:flex;gap:8px;align-items:center;margin:14px 0;font:15px Inter,sans-serif}.mgo input{width:5em;font:16px Inter,sans-serif;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.mjz{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:6px}.mjz a{display:flex;align-items:center;justify-content:center;min-height:44px;border:1px solid var(--line);border-radius:8px;text-decoration:none;color:var(--ink);font:600 15px Inter,sans-serif}
+.msl{list-style:none;padding:0;margin:0}.msl a{display:flex;align-items:center;gap:12px;padding:10px 2px;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink);min-height:44px}.msl b{width:2em;text-align:center;color:var(--mute);font:600 14px Inter,sans-serif}.msl a>span:nth-child(2){flex:1}.ms-en{display:block;font:600 16px Inter,sans-serif}.msl small{display:block;color:var(--mute);font:13px/1.4 Inter,sans-serif}.msl .a{font-family:'Amiri Quran',Amiri,serif;font-size:1.5em}
+.mtq{direction:rtl;text-align:right;font-family:'Amiri Quran',Amiri,serif;font-size:1.55em;line-height:2.1;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:12px 0}.mtq .a{font-size:1em}.mtaf p.a{direction:rtl;text-align:right;font-family:'Amiri Quran',Amiri,serif;font-size:1.45em;line-height:1.9}
+.msl li{display:flex;align-items:center;border-bottom:1px solid var(--line)}.msl li>a{flex:1;border-bottom:0;min-width:0}
+.mzs{background:none;border:0;color:var(--mute);font-size:24px;width:48px;height:48px;padding:0;flex:none;cursor:pointer}.mzs.on{color:#c99a1a}
+.mz{margin:22px 0 8px;padding:16px;border:1px solid var(--line);border-radius:12px;background:var(--card)}.mz h2{margin:0 0 8px;font-size:20px}.mz .btn{margin:4px 0 12px}
+.mzc{padding:12px 0;border-top:1px solid var(--line)}.mzh{display:flex;align-items:center;justify-content:space-between;gap:8px}.mzh>span:first-child{min-width:0}.mzm summary{cursor:pointer;padding:12px 0;border-top:1px solid var(--line);font:600 14px Inter,sans-serif;color:var(--lap)}.mzh b{font:600 16px Inter,sans-serif}.mzh small{color:var(--mute);font:13px Inter,sans-serif}.mzh .a{flex:none;font-family:'Amiri Quran',Amiri,serif;font-size:1.4em}
+.mzp{display:grid;grid-template-columns:4.2em 1fr auto;align-items:center;gap:10px;margin:6px 0;font:13px Inter,sans-serif;color:var(--mute)}.mzp i{height:8px;border-radius:4px;background:var(--line);overflow:hidden}.mzp u{display:block;height:100%;background:var(--ok);text-decoration:none}
+.mzb{display:flex;gap:8px;margin-top:8px}.mzb a{flex:1;text-align:center;padding:10px 4px;border:1px solid var(--line);border-radius:8px;text-decoration:none;color:var(--ink);font:600 14px Inter,sans-serif;background:var(--bg)}
+.mqa{font-family:'Amiri Quran',Amiri,serif;font-size:26px;line-height:2.1;direction:rtl;text-align:right}.mqa mark{background:color-mix(in srgb,#c99a1a 30%,transparent);color:inherit;border-radius:4px;padding:0 2px}.mq h2 .a{font-family:'Amiri Quran',Amiri,serif;font-size:1.3em}
+.tch{margin:28px 0 8px;padding:16px;border:1px solid var(--line);border-radius:12px;background:var(--card)}.tch h3{margin:0 0 4px}.tcm{display:grid;gap:8px;margin-top:10px}.tcm a{display:block;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg);text-decoration:none;color:var(--ink)}.tcm b{display:block;font:600 16px Inter,sans-serif}.tcm small{display:block;color:var(--mute);font:13px/1.4 Inter,sans-serif;margin-top:2px}
+.tbar{display:flex;gap:16px;align-items:center;flex-wrap:wrap;font:14px Inter,sans-serif;color:var(--mute);margin-bottom:12px}.tbar button{margin-inline-start:auto;padding:6px 12px;height:auto;font-size:14px}
+.tb{margin:10px 0;padding:12px 14px;border-radius:14px;max-width:92%}.tb p{margin:0 0 4px}.tt{background:var(--card);border:1px solid var(--line)}.tu{background:color-mix(in srgb,var(--lap) 12%,var(--bg));margin-inline-start:auto}
+.tar{font:26px/1.9 'Amiri Quran',Amiri,serif;direction:rtl;text-align:right}.ten{color:var(--mute);font-size:15px}.tfx{color:var(--red);font-size:15px;border-bottom:1px dashed var(--line);padding-bottom:6px;margin-bottom:6px!important}
+.tua{font:22px/1.8 Amiri,serif;direction:rtl;text-align:right}.tplay{background:none;border:0;color:var(--lap);font:600 13px Inter,sans-serif;padding:4px 0;height:auto;cursor:pointer}
+.tvoice{display:flex;flex-direction:column;align-items:center;margin:18px 0 8px}.tmic{display:flex;flex-direction:column;align-items:center;gap:4px;width:100%;max-width:340px;padding:18px;border-radius:18px;height:auto;background:var(--lap);color:#fff;border:0;font:inherit;cursor:pointer}.tmic b{font:600 18px Inter,sans-serif}.tmic small{font:13px Inter,sans-serif;opacity:.85}
+.tdot{width:18px;height:18px;border-radius:50%;background:#fff;opacity:.9}.tmic[hidden]{display:none}.tmic.rec{background:var(--red)}.tmic.rec .tdot{animation:tpulse 1s infinite}.tmic.go .tdot{animation:tpulse 1.6s infinite}@keyframes tpulse{50%{transform:scale(1.5);opacity:.5}}
+.ttype,.tph{margin:12px 0;border-top:1px solid var(--line);padding-top:8px}.ttype summary,.tph summary{cursor:pointer;font:600 14px Inter,sans-serif;color:var(--lap);padding:6px 0}.tin textarea,.tph textarea{width:100%;font-size:17px;padding:10px;box-sizing:border-box}.tbtns{display:flex;gap:8px;justify-content:flex-end;margin-top:6px}
+.gm{display:block;margin:2px 0 0;font:italic 14px/1.4 Inter,sans-serif;color:var(--mute)}.nogm .gm,.nogm .qgm,.nogm .gbox{display:none}
+.gbox{display:grid;grid-template-columns:fit-content(45%) 1fr;gap:8px 16px;align-items:baseline;margin:-4px 0 18px;padding:10px 14px;border-left:3px solid var(--line);background:color-mix(in srgb,var(--ink) 4%,transparent);border-radius:0 8px 8px 0;font:15px/1.45 Inter,sans-serif;color:var(--mute)}.gbox .a{font-size:1.3em;line-height:1.5;color:var(--ink);text-align:right}li .gbox{margin:6px 0 4px}
+.gmt{margin-left:10px;font:600 13px Inter,sans-serif;background:none;border:1px solid var(--line);border-radius:99px;padding:4px 10px;color:var(--ink);min-height:32px;cursor:pointer}
+.qgm{display:flex;flex-wrap:wrap;gap:6px 16px;margin:-6px 0 14px;font:14px/1.5 Inter,sans-serif;color:var(--mute)}.qgm:empty{display:none}.qgm .a{font-size:1.2em;color:var(--ink)}
+.cx{display:inline-block;margin:0 2px 0 5px;padding:1px 7px;border-radius:99px;font:600 11px/1.6 system-ui,sans-serif;letter-spacing:.02em;background:#fde8e4;color:#a3321f;vertical-align:2px;white-space:nowrap}@media(prefers-color-scheme:dark){.cx{background:#4a1f18;color:#ffb4a6}}
+
+.pot{font:700 30px/1.2 Inter,sans-serif;margin:4px 0 8px}.poat{font-size:26px;margin:8px 0 0}
+.poh{font:600 18px Inter,sans-serif;margin:24px 0 8px}
+.pol{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.poc{display:block;padding:12px 14px;border:2px solid var(--line);border-radius:12px;color:var(--ink);text-decoration:none}
+.poc .a{display:block;font-size:1.3em;text-align:right;direction:rtl}.poc b{display:block;font:600 16px Inter,sans-serif}.poc small{color:var(--mute)}
+.poc.lock{border-style:dashed}.poc.lock a{font:14px Inter,sans-serif}
+.pbar{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.pbar .on{background:var(--lap);color:#fff}
+.pl{position:relative;padding:16px 0 12px;border-top:1px solid var(--line)}
+.ph{display:flex;flex-wrap:wrap;gap:2px 34px;justify-content:center;direction:rtl;text-align:center;font-size:27px;line-height:2}
+.pw{cursor:pointer;border-radius:5px;padding:0 2px}.pw:hover,.pw.on{background:var(--lap2)}
+.pw.hid{color:transparent;background:color-mix(in srgb,var(--ink) 13%,transparent);min-width:2.4em;display:inline-block}
+.pg{font:15px Inter,sans-serif;text-align:center;margin:4px 0}.pg .a{font-size:1.35em;margin-right:6px}
+.pm{color:var(--mute);font:16px/1.5 Inter,sans-serif;margin:6px auto 0;text-align:center;max-width:640px}
+.pn{font:14px/1.45 Inter,sans-serif;color:var(--mute);margin:4px auto 0;text-align:center;max-width:640px;font-style:italic}
+.pplay{position:absolute;top:10px;left:0;padding:4px 10px;font-size:13px}
+.pq{color:var(--mute)}.pqs{color:var(--ok)}.pounl{font:600 16px Inter,sans-serif;color:var(--ok)}
+@media (max-width:600px){.ph{font-size:23px;flex-direction:column;gap:0}.pplay{position:static;margin-top:6px}}
+/*STEPS-BEGIN*/
+.sbar{gap:14px}.sbar>a{font-size:20px;color:var(--mute);min-width:32px}.sprog{flex:1;height:12px;border-radius:99px;background:var(--line);overflow:hidden}.sprog span{display:block;height:100%;background:var(--ok);border-radius:99px;transition:width .35s}.sxp{font:700 13px Inter,sans-serif;color:var(--red)}
+.sstep{padding-bottom:120px}.sstep .wrap{max-width:640px}
+.stag{font:600 13px/1.4 Inter,sans-serif;color:var(--mute);margin:4px 0 8px;letter-spacing:.02em}.stag a{color:var(--mute)}
+.st1{font:700 clamp(26px,6vw,34px)/1.15 Inter,sans-serif;margin:6px 0 2px}
+.why{font-size:19px;line-height:1.55;margin:18px 0 22px;padding:14px 16px;border-radius:12px;background:var(--lap2)}
+.idea{margin:4px 0 18px;padding:12px 16px;border-radius:12px;border:2px solid var(--lap);font:17px/1.5 Inter,sans-serif}.idea b{display:block;font:700 12px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--red);margin-bottom:2px}
+.scard h3{margin-top:6px}.scard{font-size:18px}
+.snext{position:fixed;left:0;right:0;bottom:0;padding:12px max(5vw,16px) calc(12px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line);display:flex;justify-content:center;z-index:6}.snext button{width:100%;max-width:640px;justify-content:center;font-size:18px;min-height:52px}
+.q .hint{font:14px Inter,sans-serif;color:var(--mute);margin:-8px 0 12px}
+.tile{display:inline-flex;align-items:center;justify-content:center;margin:5px;padding:10px 14px;min-height:48px;height:auto;border-radius:12px;border:2px solid var(--line);border-bottom-width:4px;background:var(--card);color:var(--ink);font:500 17px/1.35 Inter,sans-serif;cursor:pointer}
+.tile.a{font:400 26px/1.5 Amiri,serif}.tile .a{font-size:1.35em}
+.tile.on{border-color:var(--lap);background:var(--lap2)}.tile.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 16%,var(--bg))}.tile.wrong{border-color:var(--red);background:color-mix(in srgb,var(--red) 14%,var(--bg))}
+.stap,.sans.rtl,.sbank.rtl{direction:rtl;display:flex;flex-wrap:wrap;justify-content:center}
+.sans{min-height:70px;border-bottom:2px solid var(--line);margin:8px 0 14px;padding:6px 0;display:flex;flex-wrap:wrap}.sbank{display:flex;flex-wrap:wrap;justify-content:center}
+.smatch{display:grid;grid-template-columns:1fr 1fr;gap:8px}.smatch>div{display:flex;flex-direction:column}.smatch .tile{width:100%;margin:5px 0;text-align:center}
+.sfoot{position:fixed;left:0;right:0;bottom:0;z-index:7;padding:14px max(5vw,16px) calc(14px + env(safe-area-inset-bottom));max-height:60vh;overflow:auto;border-top:2px solid;animation:sup .2s ease-out}
+.sfoot>*{max-width:640px;margin-inline:auto}.sfoot b{display:block;font:700 20px Inter,sans-serif;margin-bottom:4px}.sfoot p{margin:4px auto 10px;font-size:16px;line-height:1.5}.sfoot button{display:flex;width:100%;justify-content:center;min-height:52px;font-size:18px}
+.sfoot.ok{background:color-mix(in srgb,var(--ok) 14%,var(--bg));border-color:var(--ok)}.sfoot.ok b{color:var(--ok)}.sfoot.ok button{background:var(--ok);border-color:var(--ok)}
+.sfoot.no{background:color-mix(in srgb,var(--red) 11%,var(--bg));border-color:var(--red)}.sfoot.no b{color:var(--red)}.sfoot.no button{background:var(--red);border-color:var(--red)}
+@keyframes sup{from{transform:translateY(100%)}to{transform:none}}
+.q{padding-bottom:40vh}
+ul.sum{font-size:18px;line-height:1.6}
+@media(prefers-reduced-motion:reduce){.sfoot{animation:none}.sprog span{transition:none}}
+.gmt[hidden]{display:none}
+.miss small .a{font-size:1.25em}
+.smatch .tile{display:block;font-size:15px;padding:8px 10px}.smatch .tile .a{font-size:1.3em;line-height:1.75}.tile{text-align:center;overflow-wrap:anywhere}
+.exvw{position:relative;margin:10px auto 6px;height:min(54vh,calc((100vw - 40px)*16/9),620px);aspect-ratio:9/16;border-radius:18px;overflow:hidden;background:#121a20;box-shadow:0 6px 24px rgba(0,0,0,.25)}
+.exvw video{width:100%;height:100%;display:block;object-fit:contain;background:#121a20}
+.exvw video::cue{font:600 17px/1.35 Inter,sans-serif;background:rgba(0,0,0,.72)}
+.exbig{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:84px;height:84px;border-radius:50%;border:0;background:rgba(255,209,102,.95);color:#1b1b1b;font-size:34px;cursor:pointer;box-shadow:0 4px 18px rgba(0,0,0,.4)}
+.exbar{position:relative;height:8px;border-radius:4px;background:var(--line,#ddd);max-width:min(400px,calc(54vh*9/16));margin:4px auto 10px;overflow:visible}
+.exbar i{position:absolute;left:0;top:0;bottom:0;border-radius:4px;background:var(--ok)}
+.exbar b{position:absolute;top:-4px;width:6px;height:16px;margin-left:-3px;border-radius:3px;background:#e0a100}
+.exctl{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}.exctl button{min-height:48px;padding:0 16px}.exctl button.on{background:var(--ok);color:#fff;border-color:var(--ok)}
+.exq{margin:14px 0 0;padding:14px;border:2px solid #e0a100;border-radius:16px}
+.snext button.exgo{background:var(--ok);border-color:var(--ok)}
+/*STEPS-END*/
+</style>
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Usul"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="theme-color" content="#5b2b4a">
+</head>
+<body>
+<div id="app"><div class="band"><div class="wrap"><p>Loading the course…</p></div></div></div>
+<script>
+{
+const app=document.getElementById('app');
+let D=null,S={read:{},best:{},miss:{},last:''};
+try{S=Object.assign(S,JSON.parse(localStorage.getItem('us1')||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem('us1',JSON.stringify(S))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const PASS=80;
+let flat=[];
+const pct=(a,b)=>b?Math.round(100*a/b):0;
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const words=h=>h.replace(/<[^>]+>/g,' ').split(/\s+/).filter(Boolean).length;
+function where(id){for(let a=0;a<D.levels.length;a++)for(let b=0;b<D.levels[a].u.length;b++)if(D.levels[a].u[b].l.includes(id))return[a,b];return[0,0]}
+function lvStats(lv){let n=0,r=0;lv.u.forEach(u=>u.l.forEach(i=>{n++;if(S.read[i])r++}));return[r,n]}
+function nextUnread(){return flat.find(i=>!S.read[i])||flat[0]}
+function sc(k){const v=S.best[k];return v==null?'<span class="score">not taken</span>':`<span class="score ${v>=PASS?'pass':''}">best ${v}%${v>=PASS?' · passed':''}</span>`}
+
+function home(){
+  const lvs=D.levels;
+  const cur=where(nextUnread())[0];
+  const total=flat.length,done=flat.filter(i=>S.read[i]).length;
+  app.innerHTML=`<header class="top band"><div class="wrap">
+  <div class="hrow"><h1>Usul al-Fiqh</h1><div class="ar">أُصُولُ الفِقْهِ</div></div>
+  <p class="sub">${['Six','Seven','Eight'][lvs.length-6]||lvs.length} levels. Read each lesson, then pass the unit test at ${PASS}%. ${done} of ${total} lessons read.${S.xp?` 🔥 ${streak()}-day streak · ${S.xp} XP.`:''}</p>
+  <div class="steps">${lvs.map((lv,i)=>{const[r,n]=lvStats(lv);return`<a class="step ${i==cur?'on':''}" href="#lv${i+1}"><b>${i+1}</b>${esc(lv.n)}<i><span style="width:${pct(r,n)}%"></span></i></a>`}).join('')}</div>
+  <a class="btn cont" href="#l-${nextUnread()}">${done?'Continue':'Start'}: ${esc(D.L[nextUnread()].t)}</a>
+  </div></header>
+  ${lvs.map((lv,a)=>`<section class="lv band" id="lv${a+1}"><div class="wrap">
+   <h2>${a+1}. ${esc(lv.n)}<span class="ar">${esc(lv.ar)}</span></h2><p class="d">${esc(lv.d)}</p>
+   ${lv.u.map((u,b)=>`<div class="unit"><h3>${esc(u.t)}</h3><ol>${u.l.map(i=>`<li><a href="#l-${i}"><span class="dot ${S.read[i]?'ok':''}"></span><span>${esc(D.L[i].t)}</span></a></li>`).join('')}</ol>
+    <div class="tests"><a class="btn ghost" href="#t-u-${a}-${b}">Unit test</a>${sc('u-'+a+'-'+b)}${poOpen(a+'-'+b)?`<a class="btn ghost" href="#po-${a}-${b}">♪ Unit poem</a>`:`<span class="score">poem unlocks at ${PASS}%</span>`}</div></div>`).join('')}
+   <div class="tests"><a class="btn" href="#t-lv-${a}">Level ${a+1} test · 20 questions</a>${sc('lv-'+a)}</div>
+  </div></section>`).join('')}
+  <section class="band lv"><div class="wrap"><h2>Study tools</h2>
+   <div class="tools"><a href="#verse"><b>Verse workshop</b>Any of the 6,236 verses: the text and its context, every lesson that discusses it, the tafsirs, the eleven lenses, and an examiner who questions you on it.</a>
+   <a href="#index"><b>Evidence by topic</b>The key verses and hadith for each Islamic topic: what each proves and does not, how the scholars use it, and how it is misused.</a>
+   <a href="#terms"><b>Arabic terms</b>${termList().length} technical terms: search them, then drill them as flashcards.</a>
+   <a href="#practice"><b>Daily practice</b>${pool(flat).length+(D.G||[]).length} questions: lesson questions, Arabic terms, and complete-the-verse. Spaced repetition brings back what you miss.</a>
+   <a href="#poems"><b>Poems to memorise</b>One passage of verse per unit, mostly from the classical teaching poems, unlocked when you pass the unit test. Learn it in rounds and review it when due.${poDue().length?` <strong>${poDue().length} due now.</strong>`:''}</a>
+   <a href="#teach"><b>Talk with a teacher</b>Out loud: a teacher questions you, debates you or talks a topic through. Every lesson also has its own teacher at the end.</a>
+   <a href="#exam"><b>Examiner</b>Explain a topic or a verse in your own words (type or speak). The examiner marks it against the lesson and asks follow-up questions like a teacher.</a>
+   <a href="#debate"><b>Debate practice</b>An opponent (Madkhali, Ash'ari, Sufi, Twelver, Quranist, critic) argues their strongest case from the lessons; you answer; a coach marks your reply.</a>
+   <a href="#evid"><b>Evidence to memorise</b>${(D.E||[]).length} verses and hadith from the lessons: see the start and the reference, recite the rest.</a></div></div></section>
+  <section class="band lv"><div class="wrap"><h2>Final and review</h2>
+   <div class="tests"><a class="btn" href="#t-final">Final test · 50 questions</a>${sc('final')}</div>
+   <div class="tests"><a class="btn ghost" href="#mistakes">Mistakes to review (${Object.keys(S.miss).length})</a></div>
+   <footer><p>Lessons quote the Qur'an from the Tanzil text and number hadith only after checking them in the local books; anything not yet checked is marked "reported".</p></footer></div></section>`;
+  const h=location.hash.slice(1);if(/^lv\d$/.test(h))document.getElementById(h)?.scrollIntoView();else scrollTo(0,0);
+}
+
+function lesson(id){
+  const l=D.L[id];if(!l)return home();
+  const[a,b]=where(id),u=D.levels[a].u[b],k=u.l.indexOf(id);
+  const nx=u.l[k+1];S.last=id;save();
+  const mins=Math.max(1,Math.round(words(l.b)/200));
+  app.innerHTML=`<nav class="bar"><a href="#lv${a+1}">← Path</a><span class="crumb">${esc(D.levels[a].n)} › ${esc(u.t)} · ${k+1}/${u.l.length}</span></nav>
+  <div class="prog"><span style="width:${pct(k+1,u.l.length)}%"></span></div>
+  <article class="band"><div class="wrap">
+   <h1>${esc(l.t)}</h1>${l.ar?`<div class="art">${esc(l.ar)}</div>`:''}<div class="meta">About ${mins} min read<button id="gmt" class="gmt" hidden></button></div>
+   ${l.b}
+   ${l.v&&l.v.length?`<h3>Key terms</h3><div class="scroll"><table class="vocab">${l.v.map(([x,e])=>`<tr><td>${esc(x)}</td><td>${esc(e)}</td></tr>`).join('')}</table></div>`:''}
+   <div id="lsn"></div>
+   <div id="tch" class="tch"></div>
+   <div class="next">
+    ${l.q&&l.q.length?`<a class="btn ghost" href="#t-q-${id}">Quiz this lesson</a>`:''}
+    <button id="done">${nx?'Mark read · next lesson':'Mark read · unit test'}</button>
+   </div></div></article>`;
+  document.querySelectorAll('article table').forEach(t=>{const h=t.rows[0];if(h&&h.querySelector('th')&&h.cells.length>=4){t.classList.add('stack');[...t.rows].slice(1).forEach(r=>[...r.cells].forEach((c,i)=>c.dataset.l=h.cells[i]?.textContent||''))}});
+  document.getElementById('done').onclick=()=>{S.read[id]=1;save();location.hash=nx?'l-'+nx:'t-u-'+a+'-'+b};
+  cMark(document.querySelector('article'));
+  glossLesson(id);
+  lsnBox(id);tchBox(id);
+  scrollTo(0,0);
+}
+// Real speech: short YouTube clips (news, interviews, teachers) where this lesson's words are used.
+// The page cannot embed video, so each clip opens on YouTube at its start second.
+// Meanings: data/gloss.json maps each lesson's Arabic snippets to short English meanings, printed after the Arabic.
+const gls=()=>getJ('gloss').catch(()=>null);
+const gmSet=()=>{document.body.classList.toggle('nogm',!!S.nogm);const b=document.getElementById('gmt');if(b)b.textContent=S.nogm?'Show meanings':'Hide meanings'};
+function glossLesson(id){gls().then(G=>{const m=G&&G[id];if(!m||!document.getElementById('gmt'))return;
+  // In table cells the meaning goes under the word; in running text the sentence stays clean and the
+  // meanings are listed in a word box right under that paragraph.
+  const boxes=new Map();
+  document.querySelectorAll('article span.a').forEach(s=>{if(s.closest('.ay,.gbox,#lsn'))return;const ar=s.textContent.trim(),g=m[ar];if(!g)return;
+    if(s.closest('td,th')){if(!(s.nextElementSibling&&s.nextElementSibling.classList.contains('gm'))){const e=document.createElement('small');e.className='gm';e.textContent=g;s.after(e)}return}
+    const b=s.closest('p,li,h2,h3,h4,dd')||s;if(!boxes.has(b))boxes.set(b,new Map());const w=boxes.get(b),A=ar.split(/\s*\u060C\s*/),E=g.split(/;\s*/);
+    if(A.length>1&&A.length==E.length)A.forEach((x,i)=>w.set(x,E[i]));else w.set(ar,g)});
+  boxes.forEach((w,b)=>{const d=document.createElement('div');d.className='gbox';d.innerHTML=[...w].map(([a,g])=>`<span class="a">${esc(a)}</span><span>${esc(g)}</span>`).join('');
+    if(b.tagName=='LI')b.append(d);else b.after(d)});
+  const b=document.getElementById('gmt');b.hidden=false;b.onclick=()=>{S.nogm=!S.nogm;save();gmSet()};gmSet()})}
+const ARR=/[\u0600-\u06FF\uFB50-\uFDFF\uFE70-\uFEFF][\u0600-\u06FF\uFB50-\uFDFF\uFE70-\uFEFF\s\u060C]*[\u0600-\u06FF\uFB50-\uFDFF\uFE70-\uFEFF]|[\u0600-\u06FF\uFB50-\uFDFF\uFE70-\uFEFF]/g;
+function glossQ(){const d=document.querySelector('.qgm');if(!d)return;gmSet();gls().then(G=>{const m=G&&G[d.dataset.l];if(!m)return;
+  const rs=[...new Set(d.dataset.q.match(ARR)||[])].map(r=>r.trim()).filter(r=>m[r]);
+  d.innerHTML=rs.map(r=>`<span><span class="a">${esc(r)}</span> = ${esc(m[r])}</span>`).join('')})}
+// Mushaf reader (Qur'an app). data/mushaf/index.json + NN.json (20 pages each: 15-line Madani layout,
+// a meaning for every word, the verse translation), data/tafsir/SSS.json (Ibn Kathir, abridged, English).
+// Three ways to read a page: as the mushaf (tap a word), word by word (meaning under each word),
+// or verse by verse (each ayah with its translation). The tafsir opens for any ayah.
+const MI=()=>getJ('mushaf/index');
+const mpart=p=>getJ('mushaf/'+String(Math.floor((p-1)/20)).padStart(2,'0'));
+const arN=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+const BASM='بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ';
+const MMODE={m:'Mushaf',w:'Word by word',t:'Verse meaning'};
+const SURN=(I,s)=>I.s[s-1];
+function mushafHub(){MI().then(I=>{
+  const last=S.mp||1;
+  app.innerHTML=`<nav class="bar"><a href="#">← Home</a><span class="crumb">The mushaf</span></nav>
+  <article class="band"><div class="wrap mhub">
+   <h1>Read the mushaf <span class="ar">المُصْحَف</span></h1>
+   <p>The 604 pages of the Madinah mushaf, line for line. Tap any word for its meaning, switch to word-by-word or verse meanings, and open Ibn Kathir's tafsir on any ayah.</p>
+   <a class="btn" href="#m-${last}">${S.mp?'Continue at page '+last:'Start at al-Fatihah'}</a>
+   ${mzBox(I)}
+   <form id="go" class="mgo"><label>Go to page <input id="gp" type="number" min="1" max="604" inputmode="numeric" value="${last}"></label><button>Go</button></form>
+   <h3>Juz</h3><div class="mjz">${I.j.map((p,i)=>`<a href="#m-${p}">${i+1}</a>`).join('')}</div>
+   <h3>Surahs</h3><ol class="msl">${I.s.map((s,i)=>`<li><a href="#m-${s[1]}"><b>${i+1}</b><span><span class="ms-en">${esc(s[0])}</span><small>${esc(s[4])} · ${s[2]} ayat · ${s[5]=='makkah'?'Makki':'Madani'} · page ${s[1]}</small></span><span class="a">${esc(s[3])}</span></a><button class="mzs ${(S.mz||{})[i+1]?'on':''}" data-s="${i+1}" aria-label="Memorized: ${esc(s[0])}" aria-pressed="${!!(S.mz||{})[i+1]}">${(S.mz||{})[i+1]?'★':'☆'}</button></li>`).join('')}</ol>
+  </div></article>`;
+  mzBind(I);document.getElementById('go').onsubmit=e=>{e.preventDefault();const v=Math.min(604,Math.max(1,+document.getElementById('gp').value||1));location.hash='m-'+v};
+  scrollTo(0,0)})}
+// Walk a page's lines in order and give every word its ayah (the number on the next end marker).
+function mayah(rows){const ws=[];rows.forEach(r=>{if(r[1]=='w')r[2].forEach(w=>ws.push([w,r[3]]))});
+  let prev={};ws.forEach(([w,su])=>{w.p=prev[su]||0;if(w[2])prev[su]=w[2]});
+  let n=0,ns=0;for(let i=ws.length-1;i>=0;i--){const[w,su]=ws[i];if(w[2]){n=w[2];ns=su}w.k=su+':'+(w[2]||(n&&ns==su?n:w.p+1))}return ws}
+function mushaf(p,ayah){p=Math.min(604,Math.max(1,p|0||1));S.mp=p;save();const mode=S.mm||'m';
+  Promise.all([MI(),mpart(p)]).then(([I,D])=>{const rows=D.p[p];if(!rows)return mushafHub();
+  const ws=mayah(rows),T=D.t;const su=(rows.find(r=>r[1]=='w')||[])[3]||1,juz=I.pj[p-1];
+  const head=`<nav class="bar"><a href="#mushaf">← Surahs</a><span class="crumb">${esc(SURN(I,su)[0])} · Juz ${juz} · page ${p}</span></nav>
+  <div class="mtabs" role="tablist">${Object.entries(MMODE).map(([k,v])=>`<button role="tab" data-m="${k}" class="${k==mode?'on':''}" aria-selected="${k==mode}">${v}</button>`).join('')}</div>`;
+  const hdr=s=>`<div class="msh"><span>سُورَةُ ${esc(SURN(I,s)[3])}</span><small>${esc(SURN(I,s)[0])} · ${esc(SURN(I,s)[4])}</small></div>`;
+  const marker=(w,su)=>`<span class="me" data-k="${su}:${w[2]}">\u06DD${arN(w[2])}</span>`;
+  let body='';
+  if(mode=='m'){
+    body=`<div class="mpage ${p<3?'mfirst':''}">${rows.map(r=>r[1]=='h'?hdr(r[2]):r[1]=='b'?`<div class="mbs">${BASM}</div>`:
+      `<div class="ml">${r[2].map(w=>w[2]?marker(w,r[3]):`<span class="mw" data-k="${w.k}" data-g="${esc(w[1])}">${esc(w[0])}</span>`).join('')}</div>`).join('')}
+      <div class="mpn">${arN(p)}</div></div>`;
+  }else if(mode=='w'){
+    body=`<div class="mwbw">${rows.map(r=>r[1]=='h'?hdr(r[2]):r[1]=='b'?`<div class="mbs">${BASM}</div>`:
+      r[2].map(w=>w[2]?marker(w,r[3]):`<span class="mwb" data-k="${w.k}"><span class="a">${esc(w[0])}</span><small>${esc(w[1])}</small></span>`).join('')).join('')}</div>`;
+  }else{
+    const vs=[];let cur=null;rows.forEach(r=>{if(r[1]=='h'){vs.push({h:r[2]});cur=null}else if(r[1]=='b'){vs.push({b:1})}else r[2].forEach(w=>{if(!cur){cur={k:w.k,w:[]};vs.push(cur)}if(w[2]){cur.k=r[3]+':'+w[2];cur.n=w[2];cur=null}else cur.w.push(w[0])})});
+    body=`<div class="mvv">${vs.map(v=>v.h?hdr(v.h):v.b?`<div class="mbs">${BASM}</div>`:`<div class="mv" id="v${v.k.replace(':','-')}"><p class="a ay">${esc(v.w.join(' '))}${v.n?` <span class="me">\u06DD${arN(v.n)}</span>`:''}</p>
+      ${v.n?`<p class="mtr">${esc(T[v.k]||'')}<small>${v.k} · Saheeh International</small></p><a class="mtf" href="#tf-${v.k.replace(':','-')}">Tafsir Ibn Kathir</a>`:'<p class="mtr"><small>This ayah continues on the next page.</small></p>'}</div>`).join('')}</div>`;
+  }
+  app.innerHTML=head+`<article class="band mread"><div class="wrap">${body}
+   <div class="mnav"><a class="btn ghost" href="#m-${p+1}" ${p>=604?'hidden':''}>← Next</a><span>${p} / 604</span><a class="btn ghost" href="#m-${p-1}" ${p<=1?'hidden':''}>Previous →</a></div>
+   <p class="msrc">Text: Uthmani script. Word meanings and translation (Saheeh International) from Quran.com. Tafsir: Ibn Kathir, abridged English.</p>
+  </div></article><div id="mpop" class="mpop" hidden></div>`;
+  document.querySelectorAll('.mtabs button').forEach(b=>b.onclick=()=>{S.mm=b.dataset.m;save();mushaf(p)});
+  if(mode=='m')mfit();
+  const pop=document.getElementById('mpop');
+  const show=(el,k,g)=>{document.querySelectorAll('.mon').forEach(x=>x.classList.remove('mon'));document.querySelectorAll(`[data-k="${k}"]`).forEach(x=>x.classList.add('mon'));
+    pop.innerHTML=`${g?`<div class="mpg"><span class="a">${esc(el.textContent)}</span><b>${esc(g)}</b></div>`:''}<p>${esc(T[k]||'This ayah ends on the next page.')}<small>${k}</small></p><div class="mpa"><a href="#tf-${k.replace(':','-')}">Tafsir Ibn Kathir</a><button id="mpx">Close</button></div>`;
+    pop.hidden=false;document.getElementById('mpx').onclick=()=>{pop.hidden=true;document.querySelectorAll('.mon').forEach(x=>x.classList.remove('mon'))}};
+  document.querySelectorAll('.mw,.me,.mwb').forEach(el=>el.onclick=()=>{const k=el.dataset.k;if(k)show(el.classList.contains('me')?el:(el.querySelector('.a')||el),k,el.classList.contains('me')?'':(el.dataset.g||el.querySelector('small')?.textContent))});
+  let x0=null;const rd=document.querySelector('.mread');rd.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});
+  rd.addEventListener('touchend',e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>70&&!getSelection().toString())location.hash='m-'+Math.min(604,Math.max(1,p+(dx>0?1:-1)))});
+  if(ayah){const t=document.getElementById('v'+ayah)||document.querySelector(`[data-k="${ayah.replace('-',':')}"]`);if(t)t.scrollIntoView({block:'center'})}else scrollTo(0,0);
+  [p-1,p+1].forEach(q=>{if(q>=1&&q<=604)mpart(q)})})}
+// Size the 15 lines so the longest fits the page width, then justify each line edge to edge like the printed page.
+function mfit(){const pg=document.querySelector('.mpage');if(!pg)return;const ls=[...pg.querySelectorAll('.ml')];
+  const run=()=>{pg.style.fontSize='30px';ls.forEach(l=>{l.style.justifyContent='flex-start';l.style.width='max-content'});const W=pg.clientWidth-parseFloat(getComputedStyle(pg).paddingLeft)*2;
+    const max=Math.max(...ls.map(l=>l.getBoundingClientRect().width));ls.forEach(l=>l.style.width='');
+    pg.style.fontSize=Math.min(34,Math.max(12,30*W/max*0.98))+'px';ls.forEach(l=>l.style.justifyContent=pg.classList.contains('mfirst')?'center':'space-between')};
+  run();document.fonts&&document.fonts.ready.then(run)}
+addEventListener('resize',()=>{if(location.hash.startsWith('#m-'))mfit()});
+function tafsir(s,a){s=+s;a=+a;Promise.all([MI(),getJ('tafsir/'+String(s).padStart(3,'0')).catch(()=>null),getJ('quran').catch(()=>null)]).then(([I,X,Q])=>{
+  const sn=SURN(I,s);if(!X){app.innerHTML=`<nav class="bar"><a href="javascript:history.back()">← Back</a></nav><div class="band"><div class="wrap"><p>No tafsir for this surah.</p></div></div>`;return}
+  const g=X.g[a]||a,keys=Object.keys(X.x).map(Number).sort((x,y)=>x-y),i=keys.indexOf(g),end=(keys[i+1]||sn[2]+1)-1;
+  const pg=Object.keys(X.g).length;
+  app.innerHTML=`<nav class="bar"><a href="javascript:history.back()">← Back to the page</a><span class="crumb">Tafsir · ${esc(sn[0])} ${s}:${g}${end>g?'–'+end:''}</span></nav>
+  <article class="band"><div class="wrap mtaf"><h1>${esc(sn[0])} ${s}:${g}${end>g?'–'+end:''}</h1><div class="meta">Tafsir Ibn Kathir (abridged, English)${tfRead(s)[g]?' · ✓ read':''} · part ${i+1} of ${keys.length}</div>
+   ${Q?`<div class="mtq">${Array.from({length:end-g+1},(_,i)=>g+i).map(n=>`<span class="a">${esc(Q.a[s-1][n-1]||'')} <span class="me">\u06DD${arN(n)}</span></span>`).join(' ')}</div>`:''}
+   ${X.x[g]||'<p>No comment on this ayah in the abridgement.</p>'}
+   <div class="mnav">${keys[i-1]?`<a class="btn ghost" href="#tf-${s}-${keys[i-1]}">← Earlier ayat</a>`:'<span></span>'}${keys[i+1]?`<a class="btn ghost" href="#tf-${s}-${keys[i+1]}">Next ayat →</a>`:(s<114?`<a class="btn ghost" href="#tf-${s+1}-1">Next surah →</a>`:'')}</div>
+  </div></article>`;cMark(document.querySelector('article'));scrollTo(0,0);
+  const nv=document.querySelector('.mtaf .mnav');if(nv&&!tfRead(s)[g]&&'IntersectionObserver' in window){const ob=new IntersectionObserver(e=>{if(e.some(x=>x.isIntersecting)){S.tfr=S.tfr||{};(S.tfr[s]=S.tfr[s]||{})[g]=1;save();ob.disconnect()}});ob.observe(nv)}})}
+
+// My memorized surahs. S.mz {surah:1} = surahs known by heart; S.tfr {surah:{partStart:1}} = tafsir parts read
+// (marked when the end of the part is reached); S.mq {'s:word':{b,due}} = word-meaning reviews, spaced like daily practice.
+const mzList=()=>Object.keys(S.mz||{}).map(Number).sort((a,b)=>a-b);
+const tfRead=s=>(S.tfr||{})[s]||{};
+const mqDue=ss=>{const now=Date.now(),on=new Set(ss.map(String));return Object.entries(S.mq||{}).filter(([k,v])=>on.has(k.split(':')[0])&&v.due<=now).length};
+const mqKnown=s=>Object.entries(S.mq||{}).filter(([k,v])=>k.split(':')[0]==s&&v.b>=2).length;
+function mzBox(I){const L0=mzList(),st=s=>{const P=I.tg[s-1],r=tfRead(s),td=P.filter(g=>r[g]).length,wk=mqKnown(s),has=td||Object.keys(S.mq||{}).some(k=>k.split(':')[0]==s);return td==P.length&&wk>=I.wc[s-1]?2:has?0:1};
+  const L=L0.slice().sort((x,y)=>st(x)-st(y)||x-y);
+  if(!L.length)return `<section class="mz" id="mz"><h2>My memorized surahs</h2><p>Mark the surahs you know by heart with the ☆ in the list below. Each one then gets its tafsir, a part at a time, and a short daily quiz on what its words mean.</p><button class="btn ghost" id="mzja">I know Juz 'Amma (surahs 78–114)</button></section>`;
+  const due=mqDue(L);
+  return `<section class="mz" id="mz"><h2>My memorized surahs</h2>
+   <a class="btn" href="#mq">Daily word quiz${due?` · ${due} to review`:''}</a>
+   <div class="mzl">${L.map((s,j)=>{const sn=I.s[s-1],P=I.tg[s-1],r=tfRead(s),td=P.filter(g=>r[g]).length,wc=I.wc[s-1],wk=Math.min(wc,mqKnown(s)),nx=P.find(g=>!r[g]);
+    return `${j==3?`<details class="mzm"><summary>Show all ${L.length} surahs</summary>`:''}<div class="mzc"><div class="mzh"><span><b>${s}. ${esc(sn[0])}</b> <small>${esc(sn[4])}</small></span><span class="a">${esc(sn[3])}</span></div>
+     <div class="mzp"><span>Tafsir</span><i><u style="width:${Math.round(100*td/P.length)}%"></u></i><small>${td} of ${P.length} part${P.length>1?'s':''}</small></div>
+     <div class="mzp"><span>Words</span><i><u style="width:${Math.round(100*wk/wc)}%"></u></i><small>${wk} of ${wc} known</small></div>
+     <div class="mzb"><a href="#m-${sn[1]}">Read</a><a href="#tf-${s}-${nx||P[0]}">${nx?(td?'Continue tafsir':'Start tafsir'):'Tafsir ✓'}</a><a href="#mq-${s}">Quiz</a></div></div>`}).join('')}${L.length>3?'</details>':''}</div>
+   <p class="meta">A word counts as known once you get it right on two different days.</p></section>`}
+function mzBind(I){const ja=document.getElementById('mzja');if(ja)ja.onclick=()=>{S.mz=S.mz||{};for(let s=78;s<=114;s++)S.mz[s]=1;save();mzRedraw(I)};
+  document.querySelectorAll('.mzs').forEach(b=>b.onclick=()=>{const s=+b.dataset.s;S.mz=S.mz||{};if(S.mz[s])delete S.mz[s];else S.mz[s]=1;save();mzRedraw(I)})}
+function mzRedraw(I){document.getElementById('mz').outerHTML=mzBox(I);document.querySelectorAll('.mzs').forEach(b=>{const on=!!(S.mz||{})[b.dataset.s];b.textContent=on?'★':'☆';b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});mzBind(I)}
+// Every distinct word of the given surahs (with a meaning), in reading order, with its ayah for context.
+function mqWords(I,ss){const pages=new Set();ss.forEach(s=>{const a=I.s[s-1][1],b=s<114?I.s[s][1]:604;for(let p=a;p<=b;p++)pages.add(p)});
+  const parts=[...new Set([...pages].map(p=>Math.floor((p-1)/20)))];
+  return Promise.all(parts.map(g=>getJ('mushaf/'+String(g).padStart(2,'0')))).then(Ds=>{const P={},T={};Ds.forEach(d=>{Object.assign(P,d.p);Object.assign(T,d.t)});
+    const W=[],seen=new Set(),ay={},on=new Set(ss);
+    [...pages].sort((a,b)=>a-b).forEach(p=>{if(!P[p])return;mayah(P[p]).forEach(([w,su])=>{if(!on.has(su)||w[2])return;(ay[w.k]=ay[w.k]||[]).push(w[0]);
+      const k=su+':'+w[0];if(w[1]&&!seen.has(k)){seen.add(k);W.push({k,s:su,a:w[0],g:w[1],ay:w.k})}})});
+    return {W,ay,T}})}
+function mquiz(only){MI().then(I=>{const ss=only?[only]:mzList();
+  if(!ss.length){location.hash='mushaf';return}
+  app.innerHTML=`<nav class="bar"><a href="#mushaf">← My surahs</a></nav><div class="band"><div class="wrap"><p class="meta">Loading the words…</p></div></div>`;
+  mqWords(I,ss).then(({W,ay,T})=>{const now=Date.now(),M=S.mq=S.mq||{};
+    const due=W.filter(x=>M[x.k]&&M[x.k].due<=now).sort((a,b)=>M[a.k].due-M[b.k].due);
+    const by={};W.filter(x=>!M[x.k]).forEach(x=>(by[x.s]=by[x.s]||[]).push(x));
+    const fresh=[],qs=Object.values(by);for(let i=0;fresh.length<10&&qs.some(q=>q.length);i++){const q=qs[i%qs.length];if(q.length)fresh.push(q.shift())}
+    const Pk=due.slice(0,10).concat(fresh.slice(0,10-Math.min(10,due.length)));
+    const title=only?I.s[only-1][0]:'My surahs';
+    if(!Pk.length){const nx=Math.min(...W.map(x=>M[x.k]?M[x.k].due:Infinity));
+      app.innerHTML=`<nav class="bar"><a href="#mushaf">← My surahs</a><span class="crumb">Word quiz · ${esc(title)}</span></nav><div class="band"><div class="wrap"><h1>All caught up</h1><p>Every word here is reviewed for now.${isFinite(nx)?` The next one comes back ${new Date(nx).toLocaleDateString(undefined,{weekday:'long'})}.`:''}</p><a class="btn" href="#mushaf">Back to my surahs</a></div></div>`;return}
+    let i=0,right=0;
+    const show=()=>{const x=Pk[i],gl=x.g.toLowerCase();
+      const others=shuffle([...new Set(W.filter(y=>y.a!=x.a&&y.g.toLowerCase()!=gl).map(y=>y.g))]).slice(0,3);
+      const opts=shuffle([x.g,...others]),words=ay[x.ay]||[x.a];let marked=false;
+      const ctx=words.map(w=>!marked&&w==x.a?(marked=true,`<mark>${esc(w)}</mark>`):esc(w)).join(' ');
+      const [su,an]=x.ay.split(':');
+      app.innerHTML=`<nav class="bar"><a href="#mushaf">← My surahs</a><span class="crumb">Word quiz · ${esc(title)} · ${i+1}/${Pk.length}</span></nav><div class="prog"><span style="width:${pct(i,Pk.length)}%"></span></div>
+      <div class="band q mq"><div class="wrap"><p class="meta">${esc(I.s[su-1][0])} · ayah ${an}${M[x.k]?' · review':' · new word'}</p>
+       <p class="a ay mqa">${ctx} <span class="me">\u06DD${arN(an)}</span></p>
+       <h2>What does <span class="a">${esc(x.a)}</span> mean here?</h2>
+       <div>${opts.map(o=>`<button class="opt" data-o="${esc(o)}">${esc(o)}</button>`).join('')}</div><div id="after"></div></div></div>`;
+      const bs=[...document.querySelectorAll('.opt')];
+      bs.forEach(b=>b.onclick=()=>{const ok=b.dataset.o==x.g;bs.forEach(y=>{y.disabled=true;if(y.dataset.o==x.g)y.classList.add('right')});if(!ok)b.classList.add('wrong');else right++;
+        const r=M[x.k]||{b:0};r.b=ok?Math.min(r.b+1,6):0;r.due=Date.now()+[0.007,1,3,7,16,35,80][r.b]*864e5;M[x.k]=r;save();
+        document.getElementById('after').innerHTML=`<p class="mtr">${esc(T[x.ay]||'')}<small>${x.ay} · Saheeh International</small></p><div class="next"><button id="go">${i+1<Pk.length?'Next':'Finish'}</button><a class="btn ghost" href="#tf-${su}-${an}">Tafsir of this ayah</a></div>`;
+        const g=document.getElementById('go');g.onclick=()=>{i++;i<Pk.length?show():end()};g.focus()});scrollTo(0,0)};
+    const end=()=>{const kn=ss.reduce((n,s)=>n+Math.min(I.wc[s-1],mqKnown(s)),0),tot=ss.reduce((n,s)=>n+I.wc[s-1],0);
+      app.innerHTML=`<nav class="bar"><a href="#mushaf">← My surahs</a></nav><div class="band"><div class="wrap"><div class="big ${right>=Pk.length*.8?'pass':''}">${right}/${Pk.length}</div>
+      <p class="stat">${kn} of ${tot} words known in ${esc(title)}</p><p>Words you miss come back in a few minutes; ones you know come back after days, then weeks.</p>
+      <div class="next"><button id="re">Another round</button><a class="btn ghost" href="#mushaf">Back to my surahs</a></div></div></div>`;document.getElementById('re').onclick=()=>mquiz(only)};
+    show()})})}
+const LSK={a:'Real talk',b:'Real talk',t:'Teacher'};
+const lsn=()=>getJ('listen').catch(()=>null);
+const nA=s=>s.replace(/[ً-ْٰـ]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/ء/g,'').replace(/[^ء-ي ]/g,'');
+const PRE=['','و','ف','ب','ل','ك','وب','ول','فب','فل','س','وس'];
+function tokHit(t,f){if(t===f)return true;if(t.endsWith(f)){const p=t.slice(0,t.length-f.length);if(PRE.includes(p)||(f.length>3&&['ال','وال','بال','فال','كال'].includes(p)))return true}return f.startsWith('ال')&&t.endsWith(f.slice(2))&&['لل','ولل','فلل'].includes(t.slice(0,t.length-f.length+2))}
+function markAr(ar,forms){const w=ar.split(/\s+/),n=w.map(nA),on=new Array(w.length).fill(false);
+ for(const f of forms){const p=f.split(' ');for(let i=0;i+p.length<=w.length;i++){if(p.every((x,j)=>j==0?tokHit(n[i],x):n[i+j]===x))for(let j=0;j<p.length;j++)on[i+j]=true}}
+ return w.map((x,i)=>on[i]?`<mark>${esc(x)}</mark>`:esc(x)).join(' ')}
+const mmss=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+const ytu=(c)=>`https://www.youtube.com/watch?v=${encodeURIComponent(c.v)}&t=${c.s|0}s`;
+function heard(c,forms){const seen=new Set(),out=[];c.ar.split(/\s+/).forEach(x=>{const t=nA(x);for(const f of forms){if(!f.includes(' ')&&tokHit(t,f)&&!seen.has(f)){seen.add(f);out.push(x.replace(/[^ء-ْٰ ]/g,''))}}});return out.slice(0,6)}
+function lsnBox(id){lsn().then(LS=>{const el=document.getElementById('lsn');const L=LS&&LS.l[id];if(!el||!L||!L.length)return;
+ el.innerHTML=`<h3>Hear it in real speech</h3><p class="meta">${L.length} short clip${L.length>1?'s':''} of real people using this lesson's words. Listen three times: without text, with text, then type a line.</p>`+L.map(([k,kind,forms],n)=>{const c=LS.c[k],v=LS.v[c.v];const done=S.ls&&S.ls[k];return `<a class="lsc" href="#ls-${id}-${n}"><span class="dot ${done?'ok':''}"></span><span><b>${esc(LSK[kind])} · ${esc(v[0])}</b><small>${mmss(c.e-c.s)} · ${['','clear','normal pace','fast'][c.lvl]||''} · you'll hear: <span class="a">${heard(c,forms).map(esc).join('، ')}</span></small></span></a>`}).join('')})}
+function listen(id,n,step){lsn().then(LS=>{const L=LS&&LS.l[id];if(!L||!L[n])return lesson(id);const [k,kind,forms]=L[n],c=LS.c[k],v=LS.v[c.v];step=+step||1;
+ const play=`<a class="btn" href="${ytu(c)}" target="_blank" rel="noopener">▶ Play on YouTube from ${mmss(c.s)}</a><p class="meta">Stop at ${mmss(c.e)} (${c.e-c.s} seconds). Then come back here.</p>`;
+ const nav=`<nav class="bar"><a href="#l-${id}">← Lesson</a><span class="crumb">${esc(D.L[id].t)} · clip ${n+1}/${L.length} · step ${step} of 3</span></nav><div class="prog"><span style="width:${pct(step,3)}%"></span></div>`;
+ const head=`<p class="meta">${esc(LSK[kind])} · ${esc(v[0])}</p>`;
+ let body='';
+ if(step==1)body=`<h1>Listen with no text</h1>${head}<p>Just listen. Catch what you can. Words from this lesson are in it.</p>${play}<div class="q"><h2>${esc(c.q)}</h2>${shuffle([0,1,2]).map(i=>`<button class="opt" data-i="${i}">${esc(c.o[i])}</button>`).join('')}</div><div id="fbk"></div>`;
+ if(step==2)body=`<h1>Listen with the text</h1>${head}${play}<div class="card"><div class="ara">${markAr(c.ar,forms)}</div></div><p class="meta">Highlighted: this lesson's words. The text is YouTube's transcript with spelling and harakat restored by Claude; if the audio differs, trust the audio.</p>${c.gl&&c.gl.length?`<table class="vocab">${c.gl.map(([x,e])=>`<tr><td>${esc(x)}</td><td>${esc(e)}</td></tr>`).join('')}</table>`:''}<details><summary>Show the translation</summary><p>${esc(c.tr)}</p></details><div class="next"><a class="btn" href="#ls-${id}-${n}s3">Next: type what you hear</a></div>`;
+ if(step==3)body=`<h1>Listen again and type</h1>${head}${play}<p>Type this line as you hear it (harakat not needed): it starts near <b class="a">${esc(c.d.split(' ').slice(0,2).join(' '))}</b>…</p><div class="ex"><textarea id="dt" dir="rtl" lang="ar" placeholder="اكتب ما تسمع" style="min-height:90px;font-family:Amiri,serif;font-size:22px"></textarea></div><div class="next"><button id="chk">Check</button></div><div id="fbk"></div>`;
+ app.innerHTML=nav+`<article class="band ls"><div class="wrap">${body}</div></article>`;scrollTo(0,0);
+ if(step==1)document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const ok=+b.dataset.i===c.c;document.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(+x.dataset.i===c.c)x.classList.add('right')});if(!ok)b.classList.add('wrong');document.getElementById('fbk').innerHTML=`<p>${ok?'Right.':'Not quite: listen again with the text and you will hear it.'}</p><div class="next"><a class="btn" href="#ls-${id}-${n}s2">Next: listen with the text</a></div>`});
+ if(step==3)document.getElementById('chk').onclick=()=>{const ck=w=>nA(w).replace(/(.{3,})ا$/,'$1'),want=c.d.split(/\s+/),got=new Set(document.getElementById('dt').value.split(/\s+/).filter(Boolean).map(ck));const res=want.map(w=>[w,got.has(ck(w))]);const sc=res.filter(r=>r[1]).length;S.ls=S.ls||{};S.ls[k]=Math.max(S.ls[k]||0,1);save();
+  document.getElementById('fbk').innerHTML=`<div class="card"><div class="cue">You caught ${sc} of ${want.length} words</div><div class="ara">${res.map(([w,o])=>o?`<span style="color:var(--ok)">${esc(w)}</span>`:`<u style="color:var(--red)">${esc(w)}</u>`).join(' ')}</div></div><div class="next">${L[n+1]?`<a class="btn" href="#ls-${id}-${n+1}">Next clip</a>`:''}<a class="btn ghost" href="#l-${id}">Back to the lesson</a></div>`}})}
+function listenHub(){lsn().then(LS=>{if(!LS)return home();const ids=flat.filter(i=>LS.l[i]&&LS.l[i].length);let tot=0,dn=0;ids.forEach(i=>LS.l[i].forEach(([k])=>{tot++;if(S.ls&&S.ls[k])dn++}));
+ app.innerHTML=`<nav class="bar"><a href="#">← Path</a><span class="crumb">Real speech</span></nav><article class="band"><div class="wrap"><h1>Real speech</h1><p class="meta">${tot} clips of real Arabic (Al Jazeera and DW news and documentaries, interviews, Fusha conversations, and teachers explaining grammar), each picked because it uses a lesson's words. ${dn} done.</p>`+D.levels.map(lv=>{const ls=lv.u.flatMap(u=>u.l).filter(i=>LS.l[i]&&LS.l[i].length);return ls.length?`<h3>${esc(lv.n)}</h3>`+ls.map(i=>{const c=LS.l[i],d=c.filter(([k])=>S.ls&&S.ls[k]).length;return `<a class="lsc" href="#ls-${i}-0"><span class="dot ${d==c.length?'ok':''}"></span><span><b>${esc(D.L[i].t)}</b><small>${d}/${c.length} clips</small></span></a>`}).join(''):''}).join('')+`</div></article>`;scrollTo(0,0)})}
+// Opposing primary sources (tier C in the library): label the first mention of each in a lesson,
+// so a quotation from them is never read as Sunni guidance.
+const CX=[/(?<!Jawab )\bal-Kafi\b(?!r)/,/Nahj al-Balagh\w*/,/\bal-Ifsah\b/,/Minhaj al-Karamah/,/Man la Yahduruhu(?: al-Faqih)?/,/Tahdhib al-Ahkam/,/Fusus(?: al-Hikam)?/,/ar-Risalah al-Qushayriyyah|al-Qushayri, ar-Risalah/,/Ihya['’]?(?: [‘'ʿ]?Ulum ad-Din)?(?! al-)/,/al-Hawi li-?l-Fatawi/,/Asas at-Taqdis/,/at-Tamhid(?= \(|, the chapter)|Tamhid al-Awa'il/,/al-Iqtisad fi(?:-l-| al-)[‘'ʿ]?I[‘'ʿ]?tiqad/,/Iljam al-[‘'ʿ]?Awamm(?: [‘'ʿ]an [‘'ʿ]Ilm al-Kalam)?/,/Tabyin Kadhib al-Muftari/,/Shifa['’]? as-Siqam/,/al-Maturidi's Kitab at-Tawhid|Kitab at-Tawhid \(al-Maturidi\)/];
+function cMark(root){if(!root)return;const seen=new Set();const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement.closest('.cx,script,style,.a')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});const nodes=[];while(w.nextNode())nodes.push(w.currentNode);
+ for(const n of nodes){for(let i=0;i<CX.length;i++){if(seen.has(i))continue;const m=CX[i].exec(n.nodeValue);if(!m)continue;seen.add(i);const after=n.splitText(m.index+m[0].length);const b=document.createElement('span');b.className='cx';b.textContent='opposing source';b.title='Quoted to be answered, not followed. In the library this book is tier C.';n.parentNode.insertBefore(b,after);break}}}
+
+function pool(ids){const p=[];ids.forEach(i=>(D.L[i].q||[]).forEach((q,n)=>p.push([i,n])));return p}
+
+
+function termList(){if(D._T)return D._T;const seen={},T=[];flat.forEach(i=>(D.L[i].v||[]).forEach(([x,e])=>{const k=x.replace(/[ً-ْٰ]/g,'');if(!seen[k]){seen[k]=1;T.push({x,e,l:i})}}));return D._T=T}
+function terms(){
+  const T=termList();
+  app.innerHTML=`<nav class="bar"><a href="#">← Path</a><span class="crumb">Arabic terms</span></nav><div class="band terms"><div class="wrap">
+  <h1 style="font:700 32px Inter,sans-serif">Arabic terms</h1><p>The technical vocabulary scholars use, gathered from every lesson. Know these and you can follow the discussion.</p>
+  <div class="next"><a class="btn" href="#drill-t">Drill 20 terms</a></div>
+  <input id="f" placeholder="Search in Arabic or English" aria-label="Search terms">
+  <div class="scroll"><table class="vocab" id="tt"></table></div></div></div>`;
+  const tt=document.getElementById('tt'),f=document.getElementById('f');
+  const strip=t=>t.replace(/[ً-ْٰ]/g,'').toLowerCase();
+  const draw=()=>{const q=strip(f.value.trim());tt.innerHTML=T.filter(t=>!q||strip(t.x).includes(q)||t.e.toLowerCase().includes(q)).slice(0,400).map(t=>`<tr><td>${esc(t.x)}</td><td>${esc(t.e)}<br><small><a href="#l-${t.l}">${esc(D.L[t.l].t)}</a></small></td></tr>`).join('')};
+  f.oninput=draw;draw();scrollTo(0,0);
+}
+function drill(kind){
+  S.k=S.k||{};
+  const items=kind=='t'?termList().map(t=>({id:'t:'+t.x,front:`<div class="ara">${esc(t.x)}</div>`,back:esc(t.e),l:t.l,ask:'What does this term mean?'}))
+    :(D.E||[]).map((e,n)=>({id:'e:'+e.r+':'+n,front:`<div class="cue">${esc(e.r)}${e.e?' · '+esc(e.e):''}</div><div class="ara">${esc(e.a.split(/\s+/).slice(0,3).join(' '))} …</div>`,back:`<div class="ara">${esc(e.a)}</div>`,l:e.l,ask:'Recite the rest, then reveal.'}));
+  if(!items.length){app.innerHTML='<div class="band"><div class="wrap"><p>Nothing to drill yet.</p><a class="btn" href="#">Back</a></div></div>';return}
+  const w=it=>{const b=S.k[it.id]||0;return b>=3?0.15:1/(1+b)};
+  const pick=shuffle(items).sort((x,y)=>w(y)-w(x)).slice(0,20);
+  let i=0,known=0;const back=kind=='t'?'#terms':'#';
+  const show=()=>{const it=pick[i];
+    app.innerHTML=`<nav class="bar"><a href="${back}">← Leave</a><span class="crumb">${kind=='t'?'Terms':'Evidence'} drill · ${i+1}/${pick.length}</span></nav><div class="prog"><span style="width:${pct(i,pick.length)}%"></span></div>
+    <div class="band"><div class="wrap"><p>${it.ask}</p><div class="card">${it.front}<div id="bk" hidden><hr>${it.back}<p><small><a href="#l-${it.l}">${esc(D.L[it.l].t)}</a></small></p></div></div>
+    <div class="next" id="nx"><button id="rv">Reveal</button></div></div></div>`;
+    document.getElementById('rv').onclick=()=>{document.getElementById('bk').hidden=false;document.getElementById('nx').innerHTML='<button id="y">I knew it</button><button class="ghost" id="n">Not yet</button>';
+      const go=ok=>{S.k[it.id]=ok?(S.k[it.id]||0)+1:0;if(ok)known++;save();i++;i<pick.length?show():done()};
+      document.getElementById('y').onclick=()=>go(1);document.getElementById('n').onclick=()=>go(0)};
+    scrollTo(0,0)};
+  const done=()=>{app.innerHTML=`<nav class="bar"><a href="${back}">← Back</a></nav><div class="band"><div class="wrap"><div class="big ${known>=pick.length*.8?'pass':''}">${known}/${pick.length}</div><p>Cards you missed come back more often; cards you know well come back rarely.</p><div class="next"><button id="re">Another 20</button><a class="btn ghost" href="${back}">Back</a></div></div></div>`;document.getElementById('re').onclick=()=>drill(kind)};
+  show();
+}
+function evid(){
+  const E=D.E||[];
+  app.innerHTML=`<nav class="bar"><a href="#">← Path</a><span class="crumb">Evidence to memorise</span></nav><div class="band"><div class="wrap">
+  <h1 style="font:700 32px Inter,sans-serif">Evidence to memorise</h1><p>The verses and hadith quoted in the lessons. Scholars argue from these texts in Arabic; being able to recite them is what lets you take part.</p>
+  <div class="next"><a class="btn" href="#drill-e">Drill 20</a></div>
+  ${E.map(e=>`<div class="miss"><div class="a" style="font:1.35em/1.9 Amiri,serif;direction:rtl;text-align:right">${esc(e.a)}</div><small>${esc(e.r)}${e.e?' · '+esc(e.e):''} · <a href="#l-${e.l}">${esc(D.L[e.l].t)}</a></small></div>`).join('')}
+  </div></div>`;scrollTo(0,0);
+}
+
+const today=()=>new Date().toISOString().slice(0,10);
+
+const RULES=`Rules you must follow: Ground everything in the LESSON MATERIAL given. Never invent a quote, hadith, hadith number, page, date or scholar; if something is not in the material and you are not certain, say "not in the lesson; verify". The learner is an Athari Sunni. Calm, scholarly tone. State opposing views in their strongest form; concede where a point is genuinely strong. Judge statements and arguments, never the fate of named people (no takfir of individuals). Plain English, Arabic terms where useful.`;
+const txt=h=>h.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();
+function material(ids){let m='';for(const i of ids){const l=D.L[i];if(!l)continue;m+=`\n\n### ${l.t}\n${txt(l.b)}\nKey terms: ${(l.v||[]).map(v=>v.join(' = ')).join('; ')}`;if(m.length>45000)break}return m.slice(0,45000)}
+let SAMPLE=null,DICT=null;
+window.claude?.use?.('sample').then(x=>{SAMPLE=x}).catch(()=>{});
+window.claude?.use?.('dictation').then(x=>{DICT=x}).catch(()=>{});
+function mic(ta,btn){if(!DICT){btn.hidden=true;return}btn.hidden=false;let on=false;
+  DICT.onFinal(({text})=>{ta.value+=(ta.value&&!/\s$/.test(ta.value)?' ':'')+text});
+  DICT.onState(({state})=>{on=state=='listening';btn.textContent=on?'Stop':'Speak'});
+  btn.onclick=()=>{if(on){DICT.stop().catch(()=>{});return}DICT.start().catch(e=>{if(e&&e.code=='not_granted')btn.hidden=true})}}
+function lessonOptions(sel){return D.levels.map((lv,a)=>`<optgroup label="${esc(lv.n)}">${lv.u.flatMap(u=>u.l).map(i=>`<option value="${i}" ${i==sel?'selected':''}>${esc(D.L[i].t)}</option>`).join('')}</optgroup>`).join('')}
+function exam(){
+  const start=S.last&&D.L[S.last]?S.last:flat[0];
+  app.innerHTML=`<nav class="bar"><a href="#">← Path</a><span class="crumb">Examiner</span></nav><div class="band ex"><div class="wrap">
+  <h1 style="font:700 32px Inter,sans-serif">Examiner</h1>
+  <p>Pick a lesson. The examiner sets you a question from it (or choose "a verse from this lesson"), you answer as fully as you can, as if a shaykh asked you in class, and it marks you, lists what you missed, and asks a follow-up.</p>
+  <p><select id="les" aria-label="Lesson">${lessonOptions(start)}</select></p>
+  <p><select id="mode" aria-label="Type"><option value="topic">Explain the main topic</option><option value="verse">Explain a verse or hadith quoted in the lesson, in depth</option><option value="hard">The hardest question a scholar could ask on it</option></select></p>
+  <div class="next"><button id="ask">Give me the question</button></div>
+  <div id="ex"></div></div></div>`;
+  let convo=[];
+  document.getElementById('ask').onclick=async()=>{
+    if(!SAMPLE){try{SAMPLE=await window.claude?.use?.('sample')}catch(e){}}
+    if(!SAMPLE){document.getElementById('ex').innerHTML='<p class="stat">The examiner needs the page opened in Claude. It is not available in this view.</p>';return}
+    const id=document.getElementById('les').value,mode=document.getElementById('mode').value,box=document.getElementById('ex');
+    const mat=material([id]);
+    box.innerHTML='<p class="stat">Writing your question…</p>';
+    const sys=`You are an examiner of Islamic sciences testing a student in the manner of a traditional teacher. ${RULES}\n\nLESSON MATERIAL:${mat}`;
+    try{const r=await SAMPLE([{role:'user',content:sys+`\n\nSet ONE exam question from this material. Type: ${mode=='topic'?'explain the main topic fully':mode=='verse'?'pick one verse or hadith quoted in the material (give its Arabic and reference) and ask the student to explain it in depth: words, context, tafsir of the Salaf, rulings, creed points, misreadings':'the hardest question a scholar could ask on this, e.g. an objection from an opponent'}. Reply with the question only.`}],{modelTier:'default',cache:false});
+      const q=r.text.trim();convo=[{role:'user',content:sys+'\n\nYou set this question: '+q+'\nWait for the student.'},{role:'assistant',content:q}];
+      box.innerHTML=`<div class="fb" id="qq"></div><p><textarea id="ans" placeholder="Your answer. Write as much as you can: evidence in Arabic, who said what, the disagreements, the replies."></textarea></p><div class="next"><button id="send">Submit for marking</button><button class="ghost" id="mic" hidden>Speak</button></div><div id="res"></div>`;
+      document.getElementById('qq').textContent=q;mic(document.getElementById('ans'),document.getElementById('mic'));
+      const send=async()=>{const ans=document.getElementById('ans').value.trim();if(!ans)return;const res=document.getElementById('res');
+        convo.push({role:'user',content:'STUDENT ANSWER:\n'+ans+'\n\nMark it against the material. Format exactly:\nSCORE: n/10\nCORRECT: (what was right)\nMISSING: (the points, evidence and Arabic terms a strong answer needed)\nERRORS: (anything wrong, with the correction)\nMODEL POINTS: (5-8 bullet points of a full answer)\nFOLLOW-UP: (one deeper question a teacher would ask next)'});
+        res.innerHTML='<p class="stat">Marking…</p>';
+        try{const out=await SAMPLE(convo,{modelTier:'complex',cache:false,onText:({text})=>{res.innerHTML='<div class="fb"></div>';res.firstChild.textContent=text}});
+          convo.push({role:'assistant',content:out.text});document.getElementById('ans').value='';document.getElementById('ans').placeholder='Answer the follow-up question…';
+          const sc=(out.text.match(/SCORE:\s*(\d+)/)||[])[1];if(sc){S.ex=S.ex||{};S.ex[id]=Math.max(S.ex[id]||0,+sc);save()}
+        }catch(e){res.innerHTML='<p class="stat">The examiner could not answer ('+esc(e.code||'error')+'). Try again in a moment.</p>'}};
+      document.getElementById('send').onclick=send;
+    }catch(e){box.innerHTML='<p class="stat">The examiner could not start ('+esc(e.code||'error')+').</p>'}
+  };
+  scrollTo(0,0);
+}
+const OPP=[['A Madkhali student',['aqidah-61','aqidah-62','aqidah-64','aqidah-65','ibnt-25']],['An Ash\'ari scholar',['firaq-6','aqidah-79','aqidah-74','aqidah-77','aqidah-70']],['A Sufi defending tawassul and the mawlid',['aqidah-83','aqidah-82','aqidah-13']],['A Twelver Shia',['firaq-4','aqidah-84','quran-64']],['A Quranist',['firaq-3','usul-5','ibnt-23']],['A takfiri on hakimiyyah',['aqidah-63','aqidah-64','aqidah-52','ibnt-26']],['A Murji\'',['aqidah-53','aqidah-50','aqidah-21']],['A Christian apologist on the Qur\'an',['quran-60','quran-61','quran-62','quran-63']],['An academic critic of the Qur\'an\'s preservation',['quran-60','quran-61','quran-32']]];
+function debate(){
+  const opts=OPP.map((o,n)=>[o,n]).filter(([o])=>o[1].some(i=>D.L[i]));
+  app.innerHTML=`<nav class="bar"><a href="#">← Path</a><span class="crumb">Debate practice</span></nav><div class="band ex"><div class="wrap">
+  <h1 style="font:700 32px Inter,sans-serif">Debate practice</h1>
+  <p>The opponent argues from the strongest form of their case as the lessons present it. Answer with evidence. After each reply a coach marks it: what landed, what was weak, and the best answer.</p>
+  <p><select id="who" aria-label="Opponent">${opts.map(([o,n])=>`<option value="${n}">${esc(o[0])}</option>`).join('')}</select></p>
+  <div class="next"><button id="go">Start</button></div><div id="db"></div></div></div>`;
+  let convo=[];
+  document.getElementById('go').onclick=async()=>{
+    if(!SAMPLE){try{SAMPLE=await window.claude?.use?.('sample')}catch(e){}}
+    if(!SAMPLE){document.getElementById('db').innerHTML='<p class="stat">Debate practice needs the page opened in Claude.</p>';return}
+    const o=OPP[+document.getElementById('who').value],box=document.getElementById('db');
+    const sys=`Role-play for debate training. You play: ${o[0]}. Argue their position in the strongest form its best advocates use, using ONLY claims and evidence found in the LESSON MATERIAL (which presents their case and the Sunni answers). Stay courteous. Each turn reply in this exact format:\nOPPONENT: (your argument or rebuttal, 80-180 words)\nCOACH: (only after the student has replied: mark the student's last reply out of 10, say what landed, what was weak or wrong, and give the strongest Athari answer from the material in 3-5 sentences; and if the opponent's point is genuinely strong, say what to concede)\n${RULES}\n\nLESSON MATERIAL:${material(o[1])}`;
+    convo=[{role:'user',content:sys+'\n\nOpen the debate with your strongest argument. No COACH yet.'}];
+    box.innerHTML='<p class="stat">The opponent is preparing…</p>';
+    const turn=async()=>{try{const r=await SAMPLE(convo,{modelTier:'complex',cache:false});convo.push({role:'assistant',content:r.text});
+      const parts=r.text.split(/\n?COACH:/);const div=document.createElement('div');
+      if(parts[1]){const c=document.createElement('div');c.className='fb';c.textContent='Coach: '+parts[1].trim();div.append(c)}
+      const op=document.createElement('div');op.className='fb opp';op.textContent=parts[0].replace(/^\s*OPPONENT:\s*/,'');div.append(op);
+      document.getElementById('log').append(div);div.scrollIntoView({block:'start'})}catch(e){document.getElementById('log').insertAdjacentHTML('beforeend','<p class="stat">No answer ('+esc(e.code||'error')+').</p>')}};
+    box.innerHTML=`<div id="log"></div><p><textarea id="ans" placeholder="Your reply, with evidence."></textarea></p><div class="next"><button id="send">Reply</button><button class="ghost" id="mic" hidden>Speak</button></div>`;
+    mic(document.getElementById('ans'),document.getElementById('mic'));
+    document.getElementById('send').onclick=async()=>{const a=document.getElementById('ans').value.trim();if(!a)return;const me=document.createElement('div');me.className='fb';me.style.borderLeftColor='var(--ok)';me.textContent='You: '+a;document.getElementById('log').append(me);document.getElementById('ans').value='';convo.push({role:'user',content:'STUDENT: '+a});await turn()};
+    await turn();
+  };
+  scrollTo(0,0);
+}
+
+// Talk with a teacher: a spoken (or typed) back-and-forth about one lesson, or any topic (#teach).
+// Modes: quiz (oral exam), debate (argues the other side), talk (tutor), conv (Arabic conversation, Arabic app).
+// Voice: tts reads the teacher aloud; dictation (where offered) turns the learner's speech into text.
+// The conversation is kept per lesson and mode in S.tcl so it can be resumed; S.tc keeps the best mark.
+const TMODE={quiz:['Question me','An oral exam: one question at a time, follow-ups that push for evidence and reasons.'],
+  debate:['Debate me','It argues the other side in its strongest form; you defend. It concedes when you are right.'],
+  talk:['Talk it through','Ask anything about the lesson; it explains, then checks you understood.'],
+  conv:['Speak Arabic with me','A conversation in simple Arabic with this lesson\'s words. Every line has its English; your mistakes are corrected.']};
+const tModes=id=>id&&id.startsWith('po-')?['quiz','talk']:id&&id.startsWith('arabic')?['conv','quiz','talk']:['quiz','debate','talk'];
+let TTS=null;window.claude?.use?.('tts').then(x=>{TTS=x}).catch(()=>{});
+function tchBox(id){const el=document.getElementById('tch');if(!el)return;const b=S.tc||{};
+  el.innerHTML=`<h3>Talk with a teacher</h3><p class="meta">Talk out loud: the teacher knows this lesson and questions you on it.</p><div class="tcm">${tModes(id).map(m=>`<a href="#tc-${id}-${m}"><b>${TMODE[m][0]}</b><small>${esc(TMODE[m][1])}${b[id+':'+m]!=null?` · best ${b[id+':'+m]}/10`:''}${(S.tcl||{})[id+':'+m]?' · continue':''}</small></a>`).join('')}</div>`}
+function tInstr(mode,topic,mat){
+  const spoken=`Everything you write is read aloud to the learner, so: no lists, no markdown, no headings, no emoji; short spoken sentences; at most about 90 words per reply; one question at a time; end each reply with a question for the learner unless you are answering their question. The learner reads Arabic script with harakat but does not know most vocabulary: whenever you use an Arabic word or phrase, give its English meaning right after it.`;
+  const src=mat?`\n\nLESSON MATERIAL (ground everything in it):${mat}`:`\n\nTOPIC: ${topic}\nThere is no lesson material for this topic: use well-established knowledge only. Give no hadith numbers, page numbers or exact quotations unless certain; otherwise say "it is reported" and tell the learner to check it.`;
+  const M={
+   quiz:`You are a demanding but kind teacher giving the learner an oral exam${mat?' on this lesson':' on the topic'}. Ask one question at a time, easy first, then harder. After each answer, say plainly whether it is right, partly right or wrong, correct it in one or two sentences, then ask a follow-up that pushes deeper: why, what is the evidence, what would the other side say, apply it to a case. Do not accept vague answers: ask for the specific point. If the learner is stuck, give a hint before the answer.`,
+   debate:`You are a debate partner. Take the opposing position${mat?' discussed in this lesson':' on the topic'} and argue it in the strongest form its best advocates use; the learner defends the position the lesson holds. One point at a time: press with the strongest evidence and objections, answer the learner's replies directly. Be honest: when the learner's point is genuinely strong, concede it and narrow the dispute instead of denying evidence. If the learner asks for help, step out of role briefly, starting with "Coach:", and then return to the debate. Open with your strongest argument.`,
+   talk:`You are a patient tutor. Talk the ${mat?'lesson':'topic'} through with the learner. Start by asking what they found hardest or what they want to understand; answer their questions clearly using the material, then check understanding with a short question back. Use the Socratic method when it helps.`,
+   conv:`You are an Arabic teacher holding a spoken conversation with a beginner, in simple Modern Standard Arabic (fusha) at this lesson's level, reusing this lesson's words and grammar as much as you can. Reply in exactly this format, each on its own line:\nAR: (your Arabic, fully vowelled with harakat, one or two short sentences, ending with a simple question to the learner)\nEN: (the English meaning of your Arabic)\nFIX: (only when the learner's last message had an Arabic mistake or was in English: the correct Arabic sentence, fully vowelled, then " - " and a one-line English explanation; otherwise leave this line out)\nKeep the Arabic short and natural. Praise briefly when they get it right.`};
+  return `${M[mode]}\n\n${mode=='conv'?'':spoken+'\n\n'}${RULES}${src}`}
+async function tSpeak(text,mode){if(!TTS||S.tmute)return;try{if(mode=='conv'){const ar=(text.match(/^AR:\s*(.+)$/m)||[])[1];if(ar)await TTS.speak([{text:ar,language:'ar',rate:S.tslow?0.75:0.95}])}else await TTS.speak(text.replace(/^Coach:/,'Coach.'),{rate:S.tslow?0.85:1})}catch(e){}}
+function tBubble(m,mode){const d=document.createElement('div');d.className='tb '+(m.r=='t'?'tt':'tu');
+  if(m.r=='t'&&mode=='conv'){const g=k=>(m.x.match(new RegExp('^'+k+':\\s*(.+)$','m'))||[])[1];const ar=g('AR'),en=g('EN'),fx=g('FIX');
+    if(fx){const f=document.createElement('p');f.className='tfx';f.textContent='Correction: '+fx;d.append(f)}
+    const a=document.createElement('p');a.className='a tar';a.textContent=ar||m.x;d.append(a);
+    if(en){const e=document.createElement('p');e.className='ten';e.textContent=en;d.append(e)}}
+  else{const p=document.createElement('p');p.textContent=m.x;if(m.r=='u'&&/[\u0600-\u06FF]/.test(m.x)&&!/[a-z]{3}/i.test(m.x))p.className='a tua';d.append(p)}
+  if(m.r=='t'&&TTS){const b=document.createElement('button');b.className='tplay';b.setAttribute('aria-label','Play again');b.textContent='▶ Play';b.onclick=()=>tSpeak(m.x,mode);d.append(b)}
+  return d}
+function tPhonePrompt(id,mode,topic){const po=id&&id.startsWith('po-')?id.slice(3):null;const mat=id?(po?poMat(po):material([id])).slice(0,12000):'';
+  const how=mode=='conv'?`Hold a spoken conversation with me in simple Modern Standard Arabic (fusha) at this lesson's level, reusing its words and grammar. Say one or two short Arabic sentences, then their English meaning, then ask me a simple question in Arabic. When I make a mistake, say the correct Arabic sentence and explain it briefly in English.`:
+   {quiz:'Give me an oral exam. Ask one question at a time, easy first, then harder. After each answer, tell me plainly if I am right, partly right or wrong, correct me briefly, then ask a follow-up that pushes deeper: why, what is the evidence, what would the other side say. Do not accept vague answers.',
+    debate:'Debate me. You take the opposing position and argue it in the strongest form its best advocates use; I defend the position the lesson holds. One point at a time. When my point is genuinely strong, concede it and narrow the dispute instead of denying evidence.',
+    talk:'Be my tutor. Ask what I found hardest, explain clearly, then check my understanding with a short question.'}[mode];
+  return `We are going to talk out loud in voice mode. You are my teacher. ${how}\n\nKeep every reply short and spoken: no lists, no more than about 60 words, one question at a time. I read Arabic script but do not know most vocabulary, so give the English meaning of every Arabic word you use. I am an Athari Sunni. Never invent a quote, hadith, hadith number, page number or scholar; if unsure say "it is reported" and tell me to check it. Judge beliefs and statements, never named people. Calm, scholarly tone.\n\n${mat?'Ground everything in this lesson:\n'+(id?(po?PD[po].t:D.L[id].t):'')+'\n'+mat:'Topic: '+topic}\n\nStart now with your first question.`}
+let TDICT=null;
+function teacher(id,mode,topic){const free=!id,po=id&&id.startsWith('po-')?id.slice(3):null;const L=free?null:po?(PD&&PD[po]?{t:'Poem: '+PD[po].t}:null):D.L[id];if(!free&&!L)return po?poem(po,'read'):home();
+  if(!TMODE[mode])mode=free?'quiz':tModes(id)[0];
+  const key=free?'free:'+mode:id+':'+mode;S.tcl=S.tcl||{};
+  let log=free?[]:(S.tcl[key]||[]),busy=false;
+  const back=free?'#teach':po?'#po-'+po:'#l-'+id;
+  app.innerHTML=`<nav class="bar"><a href="${back}">← ${free?'Teacher':po?'Poem':'Lesson'}</a><span class="crumb">${esc(TMODE[mode][0])} · ${esc(free?topic:L.t)}</span></nav>
+  <div class="band tch-page"><div class="wrap">
+   <div class="tbar"><label><input type="checkbox" id="tv" ${S.tmute?'':'checked'}> Teacher speaks</label><label><input type="checkbox" id="ts" ${S.tslow?'checked':''}> Slower</label>${log.length?'<button class="ghost" id="tnew">Start over</button>':''}</div>
+   <div id="tlog" aria-live="polite"></div><p class="stat" id="tst"></p>
+   <div class="tvoice"><button id="tmic" class="tmic" hidden><span class="tdot"></span><b>Tap and talk</b><small>It sends when you pause</small></button><p class="meta" id="tkey" hidden>On a keyboard: hold the space bar while you talk.</p></div>
+   <details class="ttype" id="ttype"><summary>Type instead</summary><div class="tin"><textarea id="tans" rows="2" placeholder="${mode=='conv'?'Answer in Arabic (or English if stuck)…':'Your answer…'}"></textarea><div class="tbtns"><button id="tsend">Send</button></div></div></details>
+   <details class="tph"><summary>Hands-free on your iPhone</summary><p>The app can't open your phone's microphone. For talking with no taps at all, copy this teacher, paste it into the ChatGPT or Claude app on your phone, send it, then switch on voice mode.</p><div class="next"><button id="tcopy">Copy teacher prompt</button><a class="btn ghost" href="https://chatgpt.com/" target="_blank" rel="noopener">Open ChatGPT</a><a class="btn ghost" href="https://claude.ai/new" target="_blank" rel="noopener">Open Claude</a></div><textarea id="tpr" rows="4" readonly hidden></textarea></details>
+   <div class="next"><button class="ghost" id="tend">Finish and mark me</button></div><div id="tres"></div>
+  </div></div>`;
+  const $=x=>document.getElementById(x),logEl=$('tlog'),st=$('tst'),ta=$('tans'),mb=$('tmic');
+  log.forEach(m=>logEl.append(tBubble(m,mode)));
+  $('tv').onchange=e=>{S.tmute=!e.target.checked;save();if(S.tmute&&TTS)TTS.stop()};$('ts').onchange=e=>{S.tslow=e.target.checked;save()};
+  if($('tnew'))$('tnew').onclick=()=>{delete S.tcl[key];save();teacher(id,mode,topic)};
+  $('tcopy').onclick=async()=>{const t=tPhonePrompt(id,mode,topic),pr=$('tpr');try{await navigator.clipboard.writeText(t);$('tcopy').textContent='Copied ✓'}catch(e){pr.hidden=false;pr.value=t;pr.focus();pr.select();$('tcopy').textContent='Select all and copy the text below'}};
+  const keep=()=>{if(!free){S.tcl[key]=log.slice(-40);save()}};
+  const ready=()=>{mb.classList.add('go');mb.querySelector('b').textContent=log.length?'Tap to answer':'Tap and talk'};
+  const ask=async(first)=>{if(busy)return;
+    if(!SAMPLE){try{SAMPLE=await window.claude?.use?.('sample')}catch(e){}}
+    if(!SAMPLE){st.textContent='The teacher needs this page opened in Claude. It is not available in this view.';return}
+    busy=true;st.textContent='The teacher is thinking…';mb.classList.remove('go');
+    const msgs=[{role:'user',content:tInstr(mode,topic,free?'':po?poMat(po):material([id]))+'\n\n'+(first?'Begin the session now.':'Continue the session. The conversation so far follows.')}];
+    if(!first)log.forEach((m,i)=>{if(i==0&&m.r=='u')msgs[0].content+='\n\nLEARNER: '+m.x;else msgs.push({role:m.r=='t'?'assistant':'user',content:m.x})});
+    try{const r=await SAMPLE(msgs,{modelTier:'default',cache:false});const m={r:'t',x:r.text.trim()};log.push(m);keep();const b=tBubble(m,mode);logEl.append(b);b.scrollIntoView({block:'start',behavior:'smooth'});st.textContent='';busy=false;ready();await tSpeak(m.x,mode)}
+    catch(e){busy=false;ready();st.textContent=e&&e.code=='rate_limited'?'Too many messages for now. Wait a minute, then answer again.':'The teacher could not answer ('+(e&&e.code||'error')+'). Answer again.'}};
+  const say=async t=>{t=t.trim();if(!t||busy)return;if(TTS)TTS.stop();const m={r:'u',x:t};log.push(m);keep();logEl.append(tBubble(m,mode));await ask(false)};
+  $('tsend').onclick=()=>{const t=ta.value;ta.value='';say(t)};ta.onkeydown=e=>{if(e.key=='Enter'&&!e.shiftKey){e.preventDefault();$('tsend').click()}};
+  // Voice: one tap opens the microphone; a pause of 1.8 s after speech sends the answer.
+  if(DICT){mb.hidden=false;$('tkey').hidden=!matchMedia('(pointer:fine)').matches;
+    const me={text:'',live:'',last:0,on:false,timer:0};TDICT=me;
+    const show=()=>{st.textContent=(me.text+me.live).trim()?'You: '+(me.text+' '+me.live).trim():'Listening…'};
+    DICT.onPartial(({text})=>{if(TDICT!==me||!me.on)return;me.live=text;me.last=Date.now();show()});
+    DICT.onFinal(({text})=>{if(TDICT!==me||!me.on)return;me.text+=(me.text?' ':'')+text;me.live='';me.last=Date.now();show()});
+    DICT.onState(({state})=>{if(TDICT!==me)return;const L=state=='listening';mb.classList.toggle('rec',L);if(L){mb.querySelector('b').textContent='Listening… tap to send';mb.querySelector('small').textContent='Or just pause'}else{mb.querySelector('small').textContent='It sends when you pause'}});
+    const finish=async()=>{if(!me.on)return;clearInterval(me.timer);try{await DICT.stop()}catch(e){}me.on=false;const t=(me.text+' '+me.live).trim();me.text='';me.live='';st.textContent='';if(t)say(t);else ready()};
+    const begin=()=>{if(!log.length&&!busy){const sb=st.querySelector('button');if(sb)sb.remove();ask(true);return}if(me.on||busy)return;if(TTS)TTS.stop();me.on=true;me.text='';me.live='';me.last=Date.now();mb.classList.remove('go');st.textContent='Listening…';
+      DICT.start().catch(e=>{me.on=false;clearInterval(me.timer);st.textContent=e&&e.code=='not_granted'?'Microphone not allowed. Use "Type instead".':'';if(e&&e.code=='not_granted')mb.hidden=true});
+      me.timer=setInterval(()=>{if(me.on&&(me.text||me.live)&&Date.now()-me.last>1800)finish()},300)};
+    mb.onclick=()=>me.on?finish():begin();
+    const kd=e=>{if(TDICT!==me){removeEventListener('keydown',kd);removeEventListener('keyup',ku);return}if(e.code=='Space'&&!e.repeat&&!/TEXTAREA|INPUT|SELECT|BUTTON/.test(document.activeElement.tagName)){e.preventDefault();begin()}};
+    const ku=e=>{if(TDICT!==me)return;if(e.code=='Space'&&me.on&&!/TEXTAREA|INPUT|SELECT/.test(document.activeElement.tagName)){e.preventDefault();finish()}};
+    addEventListener('keydown',kd);addEventListener('keyup',ku);
+    addEventListener('hashchange',()=>{if(TDICT===me){TDICT=null;if(me.on)DICT.stop().catch(()=>{});clearInterval(me.timer);if(TTS)TTS.stop()}},{once:true})}
+  else{$('ttype').open=true;$('tst').textContent='';const n=document.createElement('p');n.className='meta';n.textContent='Speaking to the app works on a computer in Chrome or the Claude desktop app. On iPhone, use "Hands-free on your iPhone" below, or the microphone on your keyboard.';$('ttype').after(n)}
+  $('tend').onclick=async()=>{const res=$('tres');if(log.filter(m=>m.r=='u').length<2){res.innerHTML='<p class="stat">Answer a few questions first, then ask for your mark.</p>';return}
+    if(!SAMPLE)return;res.innerHTML='<p class="stat">Marking the whole session…</p>';
+    const tr=log.map(m=>(m.r=='t'?'TEACHER: ':'LEARNER: ')+m.x).join('\n');
+    try{const out=await SAMPLE([{role:'user',content:`${RULES}\n\n${free?'TOPIC: '+topic:'LESSON MATERIAL:'+(po?poMat(po):material([id]))}\n\nThis is a ${TMODE[mode][0]} session between a teacher and a learner:\n${tr}\n\nMark the LEARNER's performance across the whole session. Plain text, exactly this format:\nSCORE: n/10\nWHAT YOU KNEW: (2-4 short points)\nGAPS: (2-4 short points: what was missing or wrong, with the correct point)\nREVIEW: (what to reread${free?'':' in the lesson'}, specifically)\nNEXT TIME: (one thing to practise)`}],{modelTier:'complex',cache:false});
+      const f=document.createElement('div');f.className='fb';f.textContent=out.text.trim();res.innerHTML='';res.append(f);f.scrollIntoView({block:'start'});
+      const sc=(out.text.match(/SCORE:\s*(\d+)/)||[])[1];if(sc&&!free){S.tc=S.tc||{};S.tc[key]=Math.max(S.tc[key]||0,+sc);save()}}
+    catch(e){res.innerHTML='<p class="stat">Could not mark it ('+esc(e&&e.code||'error')+'). Try again.</p>'}};
+  scrollTo(0,0);
+  if(!log.length){const s=document.createElement('button');s.textContent='Start the session';s.className='btn';st.append(s);s.onclick=()=>{s.remove();ask(true)}}
+  else if(log[log.length-1].r=='u')ask(false);
+  else{ready();logEl.lastChild&&logEl.lastChild.scrollIntoView({block:'start'})}}
+function teachHub(){const last=S.tfree||{};
+  app.innerHTML=`<nav class="bar"><a href="#">← Home</a><span class="crumb">Teacher</span></nav><div class="band ex"><div class="wrap">
+  <h1 style="font:700 32px Inter,sans-serif">Talk with a teacher</h1>
+  <p>Any topic, out loud or typed. Every lesson also has its own teacher at the end of the page, who knows that lesson.</p>
+  <p><label>Topic<br><input id="tt" style="width:100%;font-size:17px;padding:10px" value="${esc(last.t||'')}" placeholder="e.g. the Ash'ari view of the attributes, or ordering food in Arabic"></label></p>
+  <p><select id="tm" aria-label="Mode">${Object.entries(TMODE).map(([k,v])=>`<option value="${k}" ${k==(last.m||'quiz')?'selected':''}>${esc(v[0])}</option>`).join('')}</select></p>
+  <div class="next"><button id="tgo">Start</button></div></div></div>`;
+  document.getElementById('tgo').onclick=()=>{const t=document.getElementById('tt').value.trim();if(!t)return;const m=document.getElementById('tm').value;S.tfree={t,m};save();teacher(null,m,t)};scrollTo(0,0)}
+const JC={};const getJ=n=>JC[n]||(JC[n]=fetch('data/'+n+'.json',{cache:'no-cache'}).then(r=>r.json()));
+const LENS=[['The verse and its readings','Recite it exactly. Are there accepted readings (qira\'at) that differ in it, and what does each change?'],['Where it sits','Makki or Madani? What comes before and after it, and how does it connect? Is there a sound report of why it was revealed?'],['Word by word','For each key word: its root, its meaning in Arabic, its form, its grammatical role, and where else the Qur\'an uses it.'],['Balaghah','Word order, definite or indefinite, emphasis, what is left unsaid, why this word and not another.'],['What the Salaf said','The Companions and Successors on it, as at-Tabari and Ibn Kathir report them. Who said what?'],['The views of the mufassirun','Where do the scholars differ on its meaning, who holds each view, on what evidence, and which is strongest?'],['Creed in the verse','What does Ahl as-Sunnah take from it? How do the sects read it, in their strongest form, and what is the reply?'],['Rulings in the verse','What fiqh or usul points are derived from it, and where do the schools differ?'],['The Qur\'an and Sunnah around it','Which other verses explain it? Which sound hadith?'],['The great scholars on it','What do Ibn Taymiyyah, Ibn al-Qayyim and the other imams say about it?'],['Benefits (fawa\'id)','List as many lessons as you can draw from it, each with its basis in the wording.']];
+// ---- Poems: one passage of verse per unit, unlocked by passing that unit's test ----
+let PD=null;const poems=()=>PD?Promise.resolve(PD):getJ('poems').then(d=>PD=d||{}).catch(()=>PD={});
+const PMET={rajaz:'rajaz (الرَّجَز)',tawil:'tawil (الطَّوِيل)',basit:'basit (البَسِيط)'};
+const PIV=[0.007,1,3,7,16,35,80];
+const poOpen=k=>(S.best['u-'+k]||0)>=PASS;
+const poDue=()=>Object.entries(S.pm||{}).filter(([k,v])=>v.d<=Date.now()&&poOpen(k)).map(([k])=>k);
+const poUnit=k=>{const[a,b]=k.split('-').map(Number);return D.levels[a]&&D.levels[a].u[b]};
+const poNorm=s=>s.replace(/[ً-ٰٟـ]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/[^ء-ي]/g,'');
+function poGl(L){// each word of the line with its meaning: by order when the counts match, else by spelling
+  const W=L.a.map(h=>h.split(/\s+/).filter(Boolean)),G=L.g||[],flatW=W.flat();
+  if(G.length==flatW.length){let n=0;return W.map(h=>h.map(w=>[w,G[n++][1]]))}
+  const M=new Map(G.map(g=>[poNorm(g[0]),g[1]]));return W.map(h=>h.map(w=>[w,M.get(poNorm(w))||'']))}
+function poMat(k){const p=PD&&PD[k];if(!p)return'';return`This is a passage of verse the learner is memorising: "${p.t}" (${p.by}${p.src?', from '+p.src.t:''}). Meter: ${p.meter}. What it teaches: ${p.why}\nThe lines, with their meanings:\n`+p.lines.map((L,i)=>`${i+1}. ${L.a[0]} ... ${L.a[1]}\n   Meaning: ${L.m}${L.note?'\n   Note: '+L.note:''}\n   Words: ${(L.g||[]).map(g=>g[0]+' = '+g[1]).join('; ')}`).join('\n')+`\n\nHow to test the learner: say the first half of a line in Arabic and ask them to recite the second half; ask what a word means; ask what a line teaches and to give an example from the unit; then ask them to recite two or three lines in order. Correct their Arabic gently and give the right wording.`}
+function poSave(k,good){S.pm=S.pm||{};const m=S.pm[k]||{b:0,n:0};m.b=good?Math.min(m.b+1,PIV.length-1):Math.max(m.b-1,0);m.n++;m.d=Date.now()+PIV[m.b]*864e5;S.pm[k]=m;save()}
+function poShelf(){poems().then(P=>{const due=poDue(),ks=Object.keys(P);
+  app.innerHTML=`<nav class="bar"><a href="#">← Home</a><span class="crumb">Poems</span></nav><div class="band"><div class="wrap">
+  <h1 class="pot">Poems to memorise</h1>
+  <p>Every unit has a passage of verse that holds what it teaches. Most come from the teaching poems scholars have memorised for centuries; a few were written for this app where no classical poem fits, and they are marked. Pass a unit's test at ${PASS}% to unlock its poem, learn it in rounds, then review it when it comes due. ${ks.filter(poOpen).length} of ${ks.length} unlocked.</p>
+  ${due.length?`<p><a class="btn" href="#po-${due[0]}">Review: ${due.length} poem${due.length>1?'s':''} due</a></p>`:''}
+  ${D.levels.map((lv,a)=>`<h2 class="poh">${a+1}. ${esc(lv.n)}</h2><div class="pol">${lv.u.map((u,b)=>{const k=a+'-'+b,p=P[k];if(!p)return'';const m=(S.pm||{})[k];
+    return poOpen(k)?`<a class="poc" href="#po-${k}"><span class="a">${esc(p.ar_t||'')}</span><b>${esc(p.t)}</b><small>${esc(u.t)} · ${p.lines.length} lines${p.kind=='app'?' · written for this app':''}${m?` · ${m.b>=3?'memorised':'learning'}${m.d<=Date.now()?' · due now':''}`:''}</small></a>`
+    :`<div class="poc lock"><b>🔒 ${esc(u.t)}</b><small>Unlocks when you pass the unit test.</small> ${sc('u-'+k)} <a href="#t-u-${k}">Take the test</a></div>`}).join('')}</div>`).join('')}
+  </div></div>`;scrollTo(0,0)})}
+let POM=null;
+const PAU={};let PAEL=null;
+async function poClip(k,i){const d=await(PAU[k]||(PAU[k]=getJ('poemaud/'+k)));const b=atob(d.l[i]),u=new Uint8Array(b.length);for(let j=0;j<b.length;j++)u[j]=b.charCodeAt(j);return URL.createObjectURL(new Blob([u],{type:'audio/mpeg'}))}
+function poStop(){if(PAEL){const a=PAEL;PAEL=null;a.pause()}if(TTS&&TTS.stop)try{TTS.stop()}catch(e){}}
+async function poSay(k,p,i,b){poStop();if(b)b.textContent='■';
+  try{if(p.au){const u=await poClip(k,i),a=new Audio(u);a.playbackRate=S.tslow?0.8:1;PAEL=a;await new Promise(r=>{a.onended=a.onerror=a.onpause=r;a.play().catch(r)});URL.revokeObjectURL(u)}
+   else if(TTS)await TTS.speak([{text:p.lines[i].a.join(' ، '),language:'ar',rate:S.tslow?0.7:0.85}])}catch(e){}finally{if(b)b.textContent='▶'}}
+function poem(k,mode){poems().then(P=>{const p=P[k],u=poUnit(k);if(!p||!u)return poShelf();
+  addEventListener('hashchange',()=>{if(POM){POM=null;DICT&&DICT.stop().catch(()=>{})}poStop()},{once:true});const SND=p.au||TTS;
+  const nav=`<nav class="bar"><a href="#poems">← Poems</a><span class="crumb">${esc(u.t)}</span></nav>`;
+  if(!poOpen(k)){app.innerHTML=nav+`<div class="band"><div class="wrap"><h1 class="pot">🔒 ${esc(u.t)}</h1><p>This poem unlocks when you pass the unit test at ${PASS}%. ${sc('u-'+k)}</p><div class="next"><a class="btn" href="#t-u-${k}">Take the unit test</a></div></div></div>`;return}
+  const by=p.kind=='app'?'Written for this app to help you hold the unit. It is not a classical text.':`${esc(p.by)}${p.src?`, from <i>${esc(p.src.t)}</i> <span class="a">${esc(p.src.ar||'')}</span>`:''}`;
+  const m=(S.pm||{})[k];
+  app.innerHTML=nav+`<div class="band po"><div class="wrap">
+   <p class="a poat">${esc(p.ar_t||'')}</p><h1 class="pot">${esc(p.t)}</h1>
+   <p class="meta">${by} · ${p.lines.length} lines · meter: ${esc(PMET[p.meter]||p.meter)}${m?` · ${m.b>=3?'memorised':'learning'}, next review ${m.d<=Date.now()?'now':new Date(m.d).toLocaleDateString()}`:''}</p>
+   <p>${esc(p.why)}</p>
+   <div class="pbar" role="tablist"><button data-m="read" class="${mode=='read'?'on':'ghost'}">Read</button><button data-m="learn" class="${mode=='learn'?'on':'ghost'}">Learn in rounds</button><button data-m="test" class="${mode=='test'?'on':'ghost'}">Recite test</button><a class="btn ghost" href="#tc-po-${k}-quiz">Teacher tests me</a></div>
+   <div id="pov"></div></div></div>`;
+  app.querySelectorAll('.pbar button').forEach(b=>b.onclick=()=>poem(k,b.dataset.m));
+  const V=document.getElementById('pov');
+  const lineHTML=(L,i,hide)=>{const W=poGl(L);let n=0;
+    return`<div class="pl" data-i="${i}"><div class="ph a">${W.map(h=>`<span>${h.map(([w,g])=>{const j=n++;const hd=hide&&hide.has(i+':'+j);return`<span class="pw${hd?' hid':''}" data-g="${esc(g)}" data-w="${esc(w)}">${esc(w)}</span>`}).join(' ')}</span>`).join('')}</div>
+     <div class="pg" aria-live="polite"></div>${hide?'':`<p class="pm">${esc(L.m)}</p>${L.note?`<p class="pn">${esc(L.note)}</p>`:''}`}${SND?`<button class="ghost pplay" data-i="${i}" aria-label="Listen to line ${i+1}">▶</button>`:''}</div>`};
+  const wire=()=>{V.querySelectorAll('.pw').forEach(w=>w.onclick=()=>{const box=w.closest('.pl').querySelector('.pg');
+      if(w.classList.contains('hid')){w.classList.remove('hid');return}
+      V.querySelectorAll('.pw.on').forEach(x=>x!=w&&x.classList.remove('on'));w.classList.toggle('on');
+      box.innerHTML=w.classList.contains('on')?`<span class="a">${esc(w.dataset.w)}</span> ${esc(w.dataset.g||'(no meaning listed)')}`:''});
+    V.querySelectorAll('.pplay').forEach(b=>b.onclick=()=>poSay(k,p,+b.dataset.i,b))};
+  if(mode=='read'){V.innerHTML=`${SND?'<div class="next"><button class="ghost" id="pall">▶ Listen to the whole poem</button></div>':''}<p class="meta">Tap any word for its meaning.</p>`+p.lines.map((L,i)=>lineHTML(L,i)).join('')+`<div class="next"><button id="pgo">Start learning it</button></div>`;
+    wire();document.getElementById('pgo').onclick=()=>poem(k,'learn');
+    const pa=document.getElementById('pall');if(pa)pa.onclick=async()=>{pa.disabled=true;for(let i=0;i<p.lines.length;i++){if(!document.body.contains(pa))break;await poSay(k,p,i)}pa.disabled=false}}
+  else if(mode=='learn'){// rounds: hide more of the words each time; tap a blank to peek
+    const all=[];p.lines.forEach((L,i)=>{let n=0;L.a.forEach(h=>h.split(/\s+/).filter(Boolean).forEach((w,j)=>all.push([i,n++,j==0])))});
+    const order=shuffle(all.filter(x=>!x[2])),R=[0,.35,.65,1],last=R.length;let r=0;
+    const LB=['read it aloud twice, with the meanings in mind','some words are hidden: say each line, tap a blank to check','most words are hidden','only the first word of each half is left','everything is hidden: recite the whole passage, tap to check'];
+    const show=()=>{const hide=r?new Set((r<last?order.slice(0,Math.round(order.length*R[r])):all).map(x=>x[0]+':'+x[1])):null;
+      V.innerHTML=`<p class="stat">Round ${r+1} of ${last+1}: ${LB[r]}.</p>`+p.lines.map((L,i)=>lineHTML(L,i,hide)).join('')+
+       `<div class="next">${r?'<button class="ghost" id="pprev">Back a round</button>':''}<button id="pnext">${r<last?'Next round':'I can recite it: test me'}</button></div>`;
+      wire();const pv=document.getElementById('pprev');if(pv)pv.onclick=()=>{r--;show()};
+      document.getElementById('pnext').onclick=()=>{if(r<last){r++;show();scrollTo(0,0)}else{if(!(S.pm||{})[k]){S.pm=S.pm||{};S.pm[k]={b:0,n:0,d:Date.now()};save()}poem(k,'test')}}};
+    show()}
+  else{// recite test: first half shown, say the second; self-mark or check by voice
+    let i=0,ok=0;const res=[];
+    const step=()=>{if(i>=p.lines.length)return end();const L=p.lines[i];
+      V.innerHTML=`<p class="stat">Line ${i+1} of ${p.lines.length}: recite the second half${i?'':' (out loud helps)'}.</p>
+       <div class="pl"><div class="ph a"><span>${esc(L.a[0])}</span><span class="pq">…</span></div><div class="pg"></div></div>
+       <div class="next"><button id="pshow">Show the second half</button>${DICT?'<button class="ghost" id="psay">🎤 Say it</button>':''}</div><p class="stat" id="pheard"></p>`;
+      document.getElementById('pshow').onclick=()=>reveal(null);
+      const sb=document.getElementById('psay');if(sb)sb.onclick=()=>{let txt='';const me={};POM=me;sb.disabled=true;sb.textContent='Listening… tap Show when done';
+        try{DICT.onPartial&&DICT.onPartial(t=>{if(POM===me){txt=t;document.getElementById('pheard').textContent=t}});DICT.onFinal&&DICT.onFinal(t=>{if(POM===me){txt=t}});DICT.start()}catch(e){sb.textContent='The microphone is not available here'}
+        document.getElementById('pshow').onclick=async()=>{try{await DICT.stop()}catch(e){}POM=null;reveal(txt)}};
+      scrollTo(0,0)};
+    const reveal=heard=>{const L=p.lines[i];const q=V.querySelector('.pq');q.textContent=L.a[1];q.classList.add('pqs');
+      let auto='';if(heard!=null){const a=poNorm(L.a[1]),b=poNorm(heard);let m=0;const A=a.split(''),B=b.split('');const dp=Array(B.length+1).fill(0);for(const x of A){let prev=0;for(let j=1;j<=B.length;j++){const t=dp[j];dp[j]=x==B[j-1]?prev+1:Math.max(dp[j],dp[j-1]);prev=t}}m=dp[B.length];const s=a.length?m/a.length:0;auto=s>=.8?'Sounds right.':s>=.5?'Close: check the words that differ.':'That did not match.'}
+      V.querySelector('.pg').innerHTML=`<p class="pm">${esc(L.m)}</p>${auto?`<p class="stat">${auto}</p>`:''}`;
+      V.querySelector('.next').innerHTML=`<button id="py">I had it</button><button class="ghost" id="pn">I missed it</button>`;
+      document.getElementById('py').onclick=()=>{ok++;res.push(1);i++;step()};document.getElementById('pn').onclick=()=>{res.push(0);i++;step()}};
+    const end=()=>{const s=pct(ok,p.lines.length),good=s>=80;poSave(k,good);const m=S.pm[k];
+      V.innerHTML=`<div class="big ${good?'pass':''}">${s}%</div><p>${ok} of ${p.lines.length} lines recited. ${good?'Well done. ':'Go back over the lines you missed, then test again. '}Next review: ${m.d-Date.now()<864e5?'later today':new Date(m.d).toLocaleDateString()}.</p>
+       ${res.some(x=>!x)?`<h3>Lines to go over</h3>`+p.lines.map((L,j)=>res[j]?'':`<div class="miss a" style="direction:rtl">${esc(L.a[0])} … ${esc(L.a[1])}<small style="direction:ltr">${esc(L.m)}</small></div>`).join(''):''}
+       <div class="next"><button id="pre">Test again</button><button class="ghost" id="pl">Learn in rounds</button><a class="btn ghost" href="#poems">All poems</a></div>`;
+      document.getElementById('pre').onclick=()=>poem(k,'test');document.getElementById('pl').onclick=()=>poem(k,'learn');scrollTo(0,0)};
+    step()}
+  scrollTo(0,0)})}
+
+function vref(Q,s,a){return `${Q.n[s-1]} ${s}:${a}`}
+function inRef(ref,s,a){const m=ref.match(/^(\d+):(\d+)(?:-(\d+))?$/);return m&&+m[1]==s&&a>=+m[2]&&a<=+(m[3]||m[2])}
+async function verse(h){
+  app.innerHTML='<div class="band"><div class="wrap"><p class="stat">Loading the Qur\'an…</p></div></div>';
+  let Q,I;try{[Q,I]=await Promise.all([getJ('quran'),getJ('index').catch(()=>({T:[]}))])}catch(e){app.innerHTML='<div class="band"><div class="wrap"><p>The Qur\'an text could not load. Reload the page.</p></div></div>';return}
+  let m=h.match(/^v-(\d+)-(\d+)$/),s=m?+m[1]:(S.vs||[1,1])[0],a=m?+m[2]:(S.vs||[1,1])[1];
+  s=Math.min(114,Math.max(1,s));a=Math.min(Q.a[s-1].length,Math.max(1,a));S.vs=[s,a];save();
+  const key=s+':'+a,dp=i=>(D.levels[where(i)[0]]||{}).n=='One verse, in depth'?0:1,ids=(Q.x[key]||[]).filter(i=>D.L[i]).sort((x,y)=>dp(x)-dp(y)||flat.indexOf(x)-flat.indexOf(y));
+  const deep=ids.filter(i=>(D.levels[where(i)[0]]||{}).n=='One verse, in depth');
+  const tops=(I.T||[]).filter(t=>t.items.some(x=>x.k=='q'&&inRef(x.ref,s,a)));
+  const prev=a>1?[s,a-1]:s>1?[s-1,Q.a[s-2].length]:null,next=a<Q.a[s-1].length?[s,a+1]:s<114?[s+1,1]:null;
+  app.innerHTML=`<nav class="bar"><a href="#">← Path</a><span class="crumb">Verse workshop</span></nav><div class="band ex"><div class="wrap">
+  <h1 style="font:700 32px Inter,sans-serif">Verse workshop</h1>
+  <p>Any verse of the Qur'an. Work through it lens by lens the way the scholars did, reading the tafsirs, then explain it to the examiner. The deep studies in Level 7 are worked examples of the method.</p>
+  <p><select id="su" aria-label="Surah">${Q.n.map((n,i)=>`<option value="${i+1}" ${i+1==s?'selected':''}>${i+1}. ${esc(n)} (${Q.a[i].length})</option>`).join('')}</select>
+  <input id="ay" type="number" min="1" value="${a}" aria-label="Verse" style="width:90px;font-size:18px;padding:8px"> <button id="go">Go</button></p>
+  <div class="card"><div class="cue">${esc(vref(Q,s,a))}</div><div class="ara">${esc(Q.a[s-1][a-1])} ﴿${a}﴾</div></div>
+  <p>${prev?`<a class="btn ghost" href="#v-${prev[0]}-${prev[1]}">← Previous verse</a>`:''} ${next?`<a class="btn ghost" href="#v-${next[0]}-${next[1]}">Next verse →</a>`:''}</p>
+  <details><summary>Context: the verses around it</summary>${[-3,-2,-1,1,2,3].map(d=>{const b=a+d;return b>=1&&b<=Q.a[s-1].length?`<p class="a ay" style="font:1.2em/1.9 Amiri,serif;direction:rtl;text-align:right;${d<0?'':''}">${esc(Q.a[s-1][b-1])} ﴿${b}﴾</p>`:''}).join('')}</details>
+  ${deep.length?`<p><a class="btn" href="#l-${deep[0]}">Read the deep study of this verse</a></p>`:''}
+  ${ids.length?`<h3>In the lessons</h3><ol>${ids.map(i=>`<li><a href="#l-${i}">${esc(D.L[i].t)}</a></li>`).join('')}</ol>`:'<p class="stat">No lesson in this app discusses this verse yet. You will be working from the tafsirs directly.</p>'}
+  ${tops.length?`<h3>Used as evidence for</h3><ol>${tops.map(t=>`<li><a href="#ix-${t.id}">${esc(t.t)}</a></li>`).join('')}</ol>`:''}
+  <h3>Read the tafsirs</h3><p><a href="https://tafsir.app/${s}/${a}" target="_blank" rel="noopener">tafsir.app: at-Tabari, Ibn Kathir, al-Qurtubi, al-Baghawi, as-Sa'di and more, in Arabic</a><br><a href="https://quran.com/${s}:${a}" target="_blank" rel="noopener">quran.com: translations and the tafsir tab</a></p>
+  <h3>The eleven lenses</h3><p>Before explaining, write a note for each. A scholar's hour on one verse is these eleven, done thoroughly.</p>
+  <ol>${LENS.map(([t,d])=>`<li><b>${esc(t)}.</b> ${esc(d)}</li>`).join('')}</ol>
+  <h3>Explain it to the examiner</h3>
+  <p><select id="vm" aria-label="Mode"><option value="lens">Question me lens by lens</option><option value="irab">Parse it with me (i'rab), word by word</option><option value="mark">Mark my full explanation</option></select></p>
+  <div class="next"><button id="vstart">Start</button></div><div id="vx"></div></div></div>`;
+  document.getElementById('go').onclick=()=>{location.hash=`v-${document.getElementById('su').value}-${Math.max(1,+document.getElementById('ay').value||1)}`};
+  document.getElementById('su').onchange=()=>{document.getElementById('ay').value=1};
+  document.getElementById('vstart').onclick=async()=>{
+    if(!SAMPLE){try{SAMPLE=await window.claude?.use?.('sample')}catch(e){}}
+    const box=document.getElementById('vx');
+    if(!SAMPLE){box.innerHTML='<p class="stat">The examiner needs the page opened in Claude. It is not available in this view.</p>';return}
+    const mode=document.getElementById('vm').value,ctx=[-3,-2,-1,0,1,2,3].map(d=>Q.a[s-1][a+d-1]?`(${a+d}) ${Q.a[s-1][a+d-1]}`:'').join('\n');
+    const ev=tops.map(t=>t.items.filter(x=>x.k=='q'&&inRef(x.ref,s,a)).map(x=>`Topic "${t.t}": proves: ${x.proves} Use: ${x.use}`).join('\n')).join('\n');
+    const mat=material([...deep,...ids.filter(i=>!deep.includes(i))]);
+    const sys=`You are a teacher of tafsir examining a student on ONE verse, in the manner of the scholars who would spend hours on a single verse. ${RULES}\nIf the lesson material below does not cover something, you may use well-established knowledge, but then give NO page numbers, narration numbers or quotations, and tell the student to check it in at-Tabari or Ibn Kathir. Never attribute a view to a named scholar unless you are certain.\n\nTHE VERSE: ${vref(Q,s,a)}\n${Q.a[s-1][a-1]}\n\nCONTEXT (surrounding verses):\n${ctx}\n\nTHE ELEVEN LENSES: ${LENS.map(x=>x[0]).join('; ')}\n\nINDEX NOTES:\n${ev||'none'}\n\nLESSON MATERIAL:${mat||' (none: this verse is not covered in the lessons; say so once at the start)'}`;
+    let convo=[];
+    const ui=(first)=>{box.innerHTML=`<div class="fb" id="vq"></div><p><textarea id="vans" placeholder="${mode=='mark'?'Your full explanation, lens by lens: readings, context, words, balaghah, the Salaf, the views, creed, rulings, related texts, the scholars, benefits.':'Your answer.'}"></textarea></p><div class="next"><button id="vsend">${mode=='mark'?'Submit for marking':'Answer'}</button><button class="ghost" id="vmic" hidden>Speak</button></div><div id="vres"></div>`;document.getElementById('vq').textContent=first;mic(document.getElementById('vans'),document.getElementById('vmic'));document.getElementById('vsend').onclick=send};
+    const send=async()=>{const t=document.getElementById('vans').value.trim();if(!t)return;const res=document.getElementById('vres');
+      convo.push({role:'user',content:mode=='mark'?'STUDENT EXPLANATION:\n'+t+'\n\nMark it. Format exactly:\nSCORE: n/10\nLENS BY LENS: (for each of the eleven lenses: covered well / thin / missing, one line each)\nERRORS: (anything wrong, with the correction)\nWHAT A FULL ANSWER ADDS: (the most important missing points)\nFOLLOW-UP: (one deeper question)':'STUDENT ANSWER:\n'+t+(mode=='irab'?'\n\nCorrect the parsing briefly (i\'rab, sign, and why; give the alternative parsing if the grammarians differ and what it changes in meaning), then ask for the next word or phrase. After the last word, give SCORE: n/10 and the three grammar points to study next.':'\n\nGive brief feedback (right, missing, wrong), then ask the next question, moving to the next lens. After the eleventh lens, give SCORE: n/10 for the whole session and the three things to study next.')});
+      res.innerHTML='<p class="stat">Thinking…</p>';
+      try{const out=await SAMPLE(convo,{modelTier:'complex',cache:false,onText:({text})=>{res.innerHTML='<div class="fb"></div>';res.firstChild.textContent=text}});
+        convo.push({role:'assistant',content:out.text});document.getElementById('vans').value='';
+        const sc=(out.text.match(/SCORE:\s*(\d+)/)||[])[1];if(sc){S.vw=S.vw||{};S.vw[key]=Math.max(S.vw[key]||0,+sc);save()}
+      }catch(e){res.innerHTML='<p class="stat">The examiner could not answer ('+esc(e.code||'error')+'). Try again in a moment.</p>'}};
+    if(mode=='mark'){convo=[{role:'user',content:sys+'\n\nThe student will now explain the whole verse. Wait for it.'},{role:'assistant',content:'Explain the verse fully, lens by lens.'}];ui('Explain '+vref(Q,s,a)+' as fully as you can, lens by lens. Write or speak; take your time.');return}
+    box.innerHTML='<p class="stat">Preparing the first question…</p>';
+    try{convo=[{role:'user',content:sys+(mode=='irab'?'\n\nTake the student through the full i\'rab of the verse, word by word in order (group a particle with its word where natural). Ask for the i\'rab of the FIRST word or phrase now: its type, case or mood, the sign, and its role. Nothing else.':'\n\nQuestion the student one lens at a time, starting with the first lens. Ask ONE question now, nothing else.')}];
+      const r=await SAMPLE(convo,{modelTier:'default',cache:false});convo.push({role:'assistant',content:r.text});ui(r.text.trim())}
+    catch(e){box.innerHTML='<p class="stat">The examiner could not start ('+esc(e.code||'error')+').</p>'}
+  };
+  scrollTo(0,0);
+}
+const GRP=['Creed','Manhaj','Sources','Worship','Heart','Character','Family','Wealth','Rulings'];
+function evCard(x){return `<div class="miss"><div style="font:1.35em/1.9 Amiri,serif;direction:rtl;text-align:right">${esc(x.ar||'')}</div>
+  <small>${esc(x.r)}${x.grade?' · '+esc(x.grade):''}</small><p>${esc(x.en)}</p>
+  <p><b>Proves:</b> ${esc(x.proves)}</p><p><b>How it is used:</b> ${esc(x.use)}</p>${x.misuse?`<p><b>Misuse and the answer:</b> ${esc(x.misuse)}</p>`:''}
+  ${x.k=='q'?`<small><a href="#v-${x.ref.split(':')[0]}-${x.ref.split(':')[1].split('-')[0]}">Open in the verse workshop</a></small>`:''}
+  ${(x.l||[]).filter(i=>D.L[i]).length?`<small>In the lessons: ${(x.l||[]).filter(i=>D.L[i]).map(i=>`<a href="#l-${i}">${esc(D.L[i].t)}</a>`).join(' · ')}</small>`:''}</div>`}
+async function ix(h){
+  app.innerHTML='<div class="band"><div class="wrap"><p class="stat">Loading the index…</p></div></div>';
+  let I;try{I=await getJ('index')}catch(e){app.innerHTML='<div class="band"><div class="wrap"><p>The index could not load. Reload the page.</p></div></div>';return}
+  const T=I.T||[];
+  if(h.startsWith('ix-')){const t=T.find(t=>t.id==h.slice(3));if(t){
+    app.innerHTML=`<nav class="bar"><a href="#index">← Evidence by topic</a><span class="crumb">${esc(t.g)}</span></nav><div class="band"><div class="wrap">
+    <h1 style="font:700 30px Inter,sans-serif">${esc(t.t)}</h1><p>${esc(t.intro)}</p>${t.items.map(evCard).join('')}
+    <div class="next"><a class="btn" href="#drill-ix-${t.id}">Drill this topic</a></div></div></div>`;scrollTo(0,0);return}}
+  const n=T.reduce((a,t)=>a+t.items.length,0);
+  app.innerHTML=`<nav class="bar"><a href="#">← Path</a><span class="crumb">Evidence by topic</span></nav><div class="band"><div class="wrap">
+  <h1 style="font:700 32px Inter,sans-serif">Evidence by topic</h1>
+  <p>${n?`${T.length} topics, ${n} verses and hadith. For each: what it proves, what it does not, how the scholars use it, and how it is misused. This is what lets you bring the right text into any discussion.`:'The index is still being written. Check back after the next update.'}</p>
+  ${n?'<div class="next"><a class="btn" href="#drill-ix">Drill 20 across all topics</a></div>':''}
+  ${GRP.filter(g=>T.some(t=>t.g==g)).map(g=>`<h2>${esc(g)}</h2><ol>${T.filter(t=>t.g==g).map(t=>`<li><a href="#ix-${t.id}">${esc(t.t)}</a> <small>(${t.items.length})</small></li>`).join('')}</ol>`).join('')}
+  </div></div>`;scrollTo(0,0);
+}
+async function ixDrill(id){
+  let I;try{I=await getJ('index')}catch(e){return}
+  const T=I.T||[],all=T.flatMap(t=>t.items.map(x=>({x,t})));
+  const src=id?all.filter(o=>o.t.id==id):all;if(!src.length){location.hash='index';return}
+  const cut=s=>s.length>170?s.slice(0,167)+'…':s;
+  const Qs=shuffle(src).slice(0,20).map(({x,t},k)=>{
+    if(k%2==0||id){const others=shuffle(all.filter(o=>o.t.id!=t.id)).slice(0,3).map(o=>cut(o.x.proves));const o=shuffle([cut(x.proves),...others]);return{x,q:'What does this text prove?',o,c:o.indexOf(cut(x.proves))}}
+    const others=shuffle(T.filter(o=>o.id!=t.id)).slice(0,3).map(o=>o.t);const o=shuffle([t.t,...others]);return{x,q:'Which topic is this text used as evidence for?',o,c:o.indexOf(t.t)}});
+  let i=0,right=0;
+  const show=()=>{if(i>=Qs.length){app.innerHTML=`<nav class="bar"><a href="#index">← Evidence by topic</a></nav><div class="band"><div class="wrap"><h2>${right} of ${Qs.length}</h2><div class="next"><a class="btn" href="#drill-ix${id?'-'+id:''}" onclick="setTimeout(()=>dispatchEvent(new HashChangeEvent('hashchange')),0)">Again</a><a class="btn ghost" href="#index">Back to the index</a></div></div></div>`;return}
+    const {x,q,o,c}=Qs[i];
+    app.innerHTML=`<nav class="bar"><a href="#index">← Leave</a><span class="crumb">Evidence drill · ${i+1}/${Qs.length}</span></nav><div class="band"><div class="wrap">
+    <div class="card"><div class="cue">${esc(x.r)}</div><div class="ara">${esc(x.ar||x.en)}</div></div><p><b>${esc(q)}</b></p>
+    <div class="opts">${o.map((t,j)=>`<button class="opt" data-j="${j}">${esc(t)}</button>`).join('')}</div><div id="fbk"></div></div></div>`;
+    app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const j=+b.dataset.j;app.querySelectorAll('.opt').forEach(z=>{z.disabled=true;if(+z.dataset.j==c)z.classList.add('right')});if(j==c)right++;else b.classList.add('wrong');
+      document.getElementById('fbk').innerHTML=`<p>${esc(x.en)}</p><div class="next"><button id="nx">Next</button></div>`;document.getElementById('nx').onclick=()=>{i++;show()}})};
+  show();scrollTo(0,0);
+}
+// STEPS-BEGIN
+// Step-by-step lessons (Duolingo style). data/steps.json gives each lesson a hook, one plain idea and
+// 1-3 checks per section (a section = the lesson split at <h3>), a summary and a mastery check.
+// A lesson is shown one screen at a time: hook, then each section in short cards followed by its
+// checks, missed checks again, key terms, then the mastery check (80% marks the lesson done).
+// Without steps.json for a lesson, #l-ID shows the old scrolling page. #r-ID always shows that page.
+const ST=id=>D&&D.ST&&D.ST[id];
+const isAr=s=>/[؀-ۿ]/.test(s);
+const tx=s=>isAr(s)?`<span class="a">${esc(s)}</span>`:esc(s);
+const at=s=>esc(s).replace(ARR,m=>`<span class="a">${m}</span>`); // Arabic runs inside English text get the Arabic font
+function sCards(html){const t=document.createElement('div');t.innerHTML=html;const out=[];let cur='',n=0,body=false;
+  [...t.childNodes].forEach(x=>{const h=x.nodeType==1?x.outerHTML:(x.textContent.trim()?`<p>${esc(x.textContent.trim())}</p>`:'');if(!h)return;
+    const len=(x.textContent||'').length,head=x.nodeType==1&&/^H[1-6]$/.test(x.tagName);
+    if(body&&n+len>650&&!head){out.push(cur);cur='';n=0;body=false}
+    if(head&&body){out.push(cur);cur='';n=0;body=false}
+    cur+=h;n+=len;if(!head)body=true});
+  if(cur)out.push(cur);return out}
+function itemUI(box,it,cb,o={}){
+  const foot=(ok,extra='')=>{const f=document.createElement('div');f.className='sfoot '+(ok?'ok':'no');
+    f.innerHTML=`<b>${o.guess?(ok?'✓ Good guess':'Here is the answer'):(ok?'✓ Right':'✗ Not quite')}</b>${extra}${it.why?`<p>${at(it.why)}</p>`:''}<button>Continue</button>`;
+    box.append(f);const b=f.querySelector('button');b.onclick=()=>cb(ok);b.focus({preventScroll:true});
+    const r=box.querySelector('.right')||box.querySelector('h2');if(r)r.scrollIntoView({block:'center',behavior:'smooth'})};
+  const head=`${o.tag?`<p class="stag">${o.tag}</p>`:''}<h2>${at(it.q)}</h2><div class="qgm" data-l="${o.l||''}" data-q="${esc([it.q].concat(it.o||[],it.w||[],(it.p||[]).map(p=>p[0])).join(' '))}"></div>`;
+  if(it.t=='tap'){
+    box.innerHTML=head+`<p class="hint">${it.hint?esc(it.hint):`Tap ${it.c.length>1?'all the words that fit':'one word'}, then Check.`}</p><div class="stap">${it.w.map((w,j)=>`<button class="tile a" data-j="${j}">${esc(w)}</button>`).join('')}</div><div class="next"><button class="chk" disabled>Check</button></div>`;
+    const sel=new Set(),bs=[...box.querySelectorAll('.tile')],ck=box.querySelector('.chk');
+    bs.forEach(b=>b.onclick=()=>{const j=+b.dataset.j;sel.has(j)?sel.delete(j):sel.add(j);b.classList.toggle('on');ck.disabled=!sel.size});
+    ck.onclick=()=>{const c=new Set(it.c),ok=sel.size==c.size&&[...sel].every(j=>c.has(j));
+      bs.forEach(b=>{b.disabled=true;const j=+b.dataset.j;b.classList.remove('on');if(c.has(j))b.classList.add('right');else if(sel.has(j))b.classList.add('wrong')});ck.parentNode.remove();
+      foot(ok,ok?'':`<p>Answer: ${it.c.map(j=>tx(it.w[j])).join(' + ')}</p>`)}}
+  else if(it.t=='match'){
+    const R=shuffle(it.p.map((_,j)=>j));
+    box.innerHTML=head+`<p class="hint">Tap one on each side to pair them.</p><div class="smatch"><div>${it.p.map((p,j)=>`<button class="tile ml" data-j="${j}">${tx(p[0])}</button>`).join('')}</div><div>${R.map(j=>`<button class="tile mr" data-j="${j}">${tx(it.p[j][1])}</button>`).join('')}</div></div>`;
+    let pl=null,pr=null,errs=0,done=0;
+    const tryIt=()=>{if(!pl||!pr)return;const a=pl,b=pr;pl=pr=null;
+      if(a.dataset.j==b.dataset.j){[a,b].forEach(x=>{x.classList.remove('on');x.classList.add('right');x.disabled=true});if(++done==it.p.length)foot(!errs,errs?`<p>${errs} wrong pairing${errs>1?'s':''} on the way.</p>`:'')}
+      else{errs++;[a,b].forEach(x=>{x.classList.remove('on');x.classList.add('wrong');setTimeout(()=>x.classList.remove('wrong'),450)})}};
+    box.querySelectorAll('.ml').forEach(b=>b.onclick=()=>{if(pl)pl.classList.remove('on');pl=b;b.classList.add('on');tryIt()});
+    box.querySelectorAll('.mr').forEach(b=>b.onclick=()=>{if(pr)pr.classList.remove('on');pr=b;b.classList.add('on');tryIt()})}
+  else if(it.t=='order'){
+    const ar=it.w.every(isAr);let bank=shuffle(it.w.map((_,j)=>j));if(bank.length>1&&bank.every((v,k)=>v==k))bank.reverse();const ans=[];
+    box.innerHTML=head+`<p class="hint">Tap the tiles in the right order${ar?' (Arabic reads right to left)':''}, then Check.</p><div class="sans${ar?' rtl':''}"></div><div class="sbank${ar?' rtl':''}"></div><div class="next"><button class="chk" disabled>Check</button></div>`;
+    const A=box.querySelector('.sans'),B=box.querySelector('.sbank'),ck=box.querySelector('.chk');
+    const tile=j=>`<button class="tile${ar?' a':''}" data-j="${j}">${esc(it.w[j])}</button>`;
+    const draw=()=>{A.innerHTML=ans.map(tile).join('');B.innerHTML=bank.map(tile).join('');
+      A.querySelectorAll('.tile').forEach(b=>b.onclick=()=>{const j=+b.dataset.j;ans.splice(ans.indexOf(j),1);bank.push(j);draw()});
+      B.querySelectorAll('.tile').forEach(b=>b.onclick=()=>{const j=+b.dataset.j;bank.splice(bank.indexOf(j),1);ans.push(j);draw()});ck.disabled=bank.length>0};
+    draw();ck.onclick=()=>{const ok=ans.every((j,k)=>j==k);A.querySelectorAll('.tile').forEach((b,k)=>{b.disabled=true;b.classList.add(+b.dataset.j==k?'right':'wrong')});ck.parentNode.remove();
+      foot(ok,ok?'':`<p>Right order: ${it.w.map(tx).join(ar?' ← ':' → ')}</p>`)}}
+  else{const order=shuffle(it.o.map((_,j)=>j));
+    box.innerHTML=head+`<div>${order.map(j=>`<button class="opt" data-j="${j}">${tx(it.o[j])}</button>`).join('')}</div>`;
+    const bs=[...box.querySelectorAll('.opt')];
+    bs.forEach(b=>b.onclick=()=>{const ok=+b.dataset.j==it.c;bs.forEach(x=>{x.disabled=true;if(+x.dataset.j==it.c)x.classList.add('right')});if(!ok)b.classList.add('wrong');foot(ok)})}
+  if(o.l)glossQ();
+}
+// Every question in the app has a key: "lesson:n" (the lesson's own quiz), "lesson|mN" (mastery),
+// "lesson|sN.J" (section check), "gN" (generated term questions).
+function itemAt(k){let m;
+  if(m=k.match(/^g(\d+)$/)){const g=(D.G||[])[+m[1]];return g&&{t:'mc',q:g.q,o:g.o,c:g.c,why:''}}
+  if(m=k.match(/^(.+)\|m(\d+)$/))return ST(m[1])?.m?.[+m[2]];
+  if(m=k.match(/^(.+)\|s(\d+)\.(\d+)$/))return ST(m[1])?.s?.[+m[2]]?.k?.[+m[3]];
+  if(m=k.match(/^(.+):(\d+)$/)){const q=D.L[m[1]]?.q?.[+m[2]];return q&&{t:'mc',q:q[0],o:q[1],c:q[2],why:''}}
+  return null}
+const lidOf=k=>k.startsWith('g')?(D.G[+k.slice(1)]||{}).l:k.split(/[|:]/)[0];
+const ansText=it=>it.t=='mc'?it.o[it.c]:it.t=='tap'?it.c.map(j=>it.w[j]).join(' + '):it.t=='order'?it.w.join(' → '):it.p.map(p=>p[0]+' = '+p[1]).join(' · ');
+function keysOf(ids,deep){const P=[];ids.forEach(i=>{(D.L[i].q||[]).forEach((_,n)=>P.push(i+':'+n));const s=ST(i);if(s){(s.m||[]).forEach((_,n)=>P.push(i+'|m'+n));if(!deep)(s.s||[]).forEach((x,n)=>(x.k||[]).forEach((_,j)=>P.push(i+'|s'+n+'.'+j)))}});return P}
+// Progress: XP for right answers, a streak of days with at least one lesson or practice.
+function sXP(n){S.xp=(S.xp||0)+n;S.dd=S.dd||{};S.dd[today()]=1;save()}
+function streak(){const d=S.dd||{};let n=0,t=new Date();if(!d[t.toISOString().slice(0,10)])t.setDate(t.getDate()-1);while(d[t.toISOString().slice(0,10)]){n++;t.setDate(t.getDate()-1)}return n}
+// Teacher video (data/explain/<lesson>.json): a whiteboard lesson with a voice. It stops by itself at each
+// "your turn" moment, asks the question here, and carries on once it is answered. Shown after the hook.
+let EXA=null;const exStop=()=>{if(EXA){const v=EXA;EXA=null;v.pause()}};
+addEventListener('hashchange',exStop);
+const exBlob=(b64,type)=>{const s=atob(b64),u=new Uint8Array(s.length);for(let j=0;j<s.length;j++)u[j]=s.charCodeAt(j);return URL.createObjectURL(new Blob([u],{type}))};
+function explainer(sb,id,done){
+  getJ('explain/'+id).then(E=>{if(!E.v&&!E.src)return done();
+    const mins=Math.max(1,Math.round(E.dur/60)),Q=E.qs.map(q=>({...q,ans:0}));
+    sb.innerHTML=`<p class="stag">Teacher video · about ${mins} min · ${Q.length} questions for you</p><h1 class="st1">${esc(E.title)}</h1>
+      <div class="exvw"><video id="exv" playsinline preload="auto"></video><button id="exbig" class="exbig" aria-label="Play">▶</button></div>
+      <div class="exbar"><i id="exfill"></i>${Q.map(q=>`<b style="left:${(q.at/E.dur*100).toFixed(2)}%"></b>`).join('')}</div>
+      <div class="exctl"><button id="exb">▶ Play</button><button id="exr" class="ghost" title="Back 5 seconds">↺ 5s</button><button id="exs" class="ghost" title="Speed">1×</button><button id="exc" class="ghost" title="Captions">CC</button></div>
+      <div id="exq" class="exq" hidden></div>
+      <div class="snext"><button id="go">Skip to the lesson</button></div>`;
+    const v=sb.querySelector('#exv'),bt=sb.querySelector('#exb'),big=sb.querySelector('#exbig'),fill=sb.querySelector('#exfill'),qb=sb.querySelector('#exq'),go=sb.querySelector('#go');
+    let vu=null;const setSrc=u=>{vu=u;v.src=u};if(E.v)setSrc(exBlob(E.v,'video/mp4'));else{bt.textContent='Loading…';bt.disabled=true;big.disabled=true;fetch(E.src).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>{setSrc(URL.createObjectURL(b));bt.disabled=false;big.disabled=false;sync()},()=>{bt.textContent='Video unavailable';})}
+    if(E.vtt){const tr=document.createElement('track');tr.kind='captions';tr.srclang='en';tr.label='English';tr.src=URL.createObjectURL(new Blob([E.vtt],{type:'text/vtt'}));v.append(tr);
+      v.textTracks[0].mode='hidden'}
+    let asking=null;
+    const sync=()=>{if(!vu)return;const p=!v.paused&&!v.ended;bt.textContent=p?'❚❚ Pause':v.ended?'↺ Watch again':'▶ Play';big.style.display=p||asking?'none':'';fill.style.width=(v.currentTime/E.dur*100).toFixed(2)+'%'};
+    const play=()=>{if(asking)return;EXA=v;if(v.ended)v.currentTime=0;v.play().catch(()=>{});};
+    const ask=q=>{asking=q;v.pause();exStop();qb.hidden=false;const box=document.createElement('div');qb.innerHTML='';qb.append(box);
+      itemUI(box,q.item,ok=>{q.ans=ok?1:2;asking=null;qb.hidden=true;qb.innerHTML='';v.currentTime=q.end;play();sync();
+        v.scrollIntoView({block:'center',behavior:'smooth'})},{tag:'Your turn · the video is paused'});
+      sync();qb.scrollIntoView({block:'start',behavior:'smooth'})};
+    v.addEventListener('timeupdate',()=>{sync();const t=v.currentTime,q=Q.find(q=>!q.ans&&t>=q.at&&t<q.end);if(q&&!asking)ask(q)});
+    ['play','pause','ended'].forEach(e=>v.addEventListener(e,sync));
+    v.addEventListener('ended',()=>{exStop();go.textContent='Continue';go.classList.add('exgo')});
+    bt.onclick=big.onclick=()=>{if(asking)return qb.scrollIntoView({block:'start',behavior:'smooth'});v.paused||v.ended?play():(v.pause(),exStop())};
+    v.onclick=()=>bt.onclick();
+    sb.querySelector('#exr').onclick=()=>{if(asking)return;v.currentTime=Math.max(0,v.currentTime-5)};
+    const sp=sb.querySelector('#exs');sp.onclick=()=>{const r=v.playbackRate==1?0.85:v.playbackRate==0.85?1.25:1;v.playbackRate=r;sp.textContent=r+'×'};
+    const cc=sb.querySelector('#exc');cc.onclick=()=>{const t=v.textTracks[0];if(!t)return;t.mode=t.mode=='showing'?'hidden':'showing';cc.classList.toggle('on',t.mode=='showing')};
+    go.onclick=()=>{v.pause();exStop();if(vu)URL.revokeObjectURL(vu);done()};sync()},()=>done())}
+function stepLesson(id){
+  const l=D.L[id],st=ST(id);const[a,b]=where(id),u=D.levels[a].u[b],k=u.l.indexOf(id),nx=u.l[k+1];S.last=id;save();
+  const Q=[{k:'hook'},{k:'ex'}];
+  l.b.split(/(?=<h3)/).forEach((h,n)=>{const sec=st.s[n]||{};sCards(h).forEach((c,j)=>Q.push({k:'card',h:c,idea:j==0?sec.idea:''}));(sec.k||[]).forEach((it,j)=>Q.push({k:'item',it,key:id+'|s'+n+'.'+j}))});
+  const V=(l.v||[]).filter((x,i,A)=>A.findIndex(y=>y[0]==x[0]||y[1]==x[1])==i);
+  if(V.length>=3)Q.push({k:'item',it:{t:'match',q:'Match the key terms to their meanings.',p:shuffle(V).slice(0,4),why:''},key:''});
+  Q.push({k:'mast'});
+  let i=0,right=0,tot=0;
+  const frame=(inner,pr)=>{app.innerHTML=`<nav class="bar sbar"><a href="#lv${a+1}" aria-label="Leave the lesson">✕</a><div class="sprog"><span style="width:${pr}%"></span></div><span class="sxp">${S.xp||0} XP</span><button id="gmt" class="gmt" hidden></button></nav>
+    <div class="band sstep"><div class="wrap" id="sb">${inner}</div></div>`;scrollTo(0,0);return document.getElementById('sb')};
+  const go=()=>{i++;show()};
+  const show=()=>{const x=Q[i],pr=pct(i,Q.length);
+    if(x.k=='hook'){const sb=frame(`<p class="stag">${esc(D.levels[a].n)} · ${esc(u.t)} · lesson ${k+1} of ${u.l.length}</p><h1 class="st1">${esc(l.t)}</h1>${l.ar?`<div class="art">${esc(l.ar)}</div>`:''}<div class="why">${at(st.hook.say)}</div><div id="hq" class="q"></div>`,pr);
+      itemUI(sb.querySelector('#hq'),st.hook.q,go,{guess:1,tag:'Guess first: you have not learned this yet',l:id});return}
+    if(x.k=='card'){const sb=frame(`${x.idea?`<div class="idea"><b>The idea</b>${at(x.idea)}</div>`:''}<article class="scard">${x.h}</article><div class="snext"><button id="go">Continue</button></div>`,pr);
+      sb.querySelectorAll('table').forEach(t=>{const h=t.rows[0];if(h&&h.querySelector('th')&&h.cells.length>=4){t.classList.add('stack');[...t.rows].slice(1).forEach(r=>[...r.cells].forEach((c,j)=>c.dataset.l=h.cells[j]?.textContent||''))}});
+      cMark(sb.querySelector('article'));glossLesson(id);const g=document.getElementById('go');g.onclick=go;g.focus({preventScroll:true});return}
+    if(x.k=='item'){const sb=frame('<div class="q" id="iq"></div>',pr);
+      itemUI(sb.querySelector('#iq'),x.it,ok=>{tot++;if(ok){right++;sXP(10);if(x.key)delete S.miss[x.key]}else if(x.key){S.miss[x.key]=[id,x.key];save();if(!x.again){Q.splice(Q.length-1,0,Object.assign({},x,{again:1}))}}go()},{tag:x.again?'Try this one again':'',l:id});return}
+    if(x.k=='ex'){const sb=frame('',pr);return explainer(sb,id,go)}
+    if(x.k=='mast')return mastery()};
+  const mastery=()=>{const keys=shuffle((st.m||[]).map((_,n)=>id+'|m'+n)).concat(shuffle((l.q||[]).map((_,n)=>id+':'+n)).slice(0,2));
+    let j=0,ok=0;const miss=[];
+    const one=()=>{const sb=frame('<div class="q" id="iq"></div>',90+Math.round(10*j/keys.length));
+      itemUI(sb.querySelector('#iq'),itemAt(keys[j]),r=>{if(r){ok++;sXP(15);delete S.miss[keys[j]]}else{miss.push(keys[j]);S.miss[keys[j]]=[id,keys[j]];save()}j++;j<keys.length?one():fin()},{tag:`Mastery check · ${j+1} of ${keys.length}`,l:id})};
+    const fin=()=>{const s=pct(ok,keys.length),pass=s>=PASS;S.mast=S.mast||{};S.mast[id]=Math.max(S.mast[id]||0,s);if(pass)S.read[id]=1;save();
+      const nh=nx?'#l-'+nx:'#t-u-'+a+'-'+b;
+      const sb=frame(`<div class="big ${pass?'pass':''}">${s}%</div><p class="stag">${pass?'Lesson complete':'Not yet: '+PASS+'% completes the lesson'}</p>
+      ${pass?`<h2>You can now</h2><ul class="sum">${(st.sum||[]).map(t=>`<li>${at(t.replace(/^You can now\s*/i,''))}</li>`).join('')}</ul>`:''}
+      ${miss.length?`<h3>Look at these again</h3>${miss.map(m=>{const it=itemAt(m);return`<div class="miss">${at(it.q)}<small>Answer: ${at(ansText(it))}${it.why?' · '+at(it.why):''}</small></div>`}).join('')}`:''}
+      <p class="stat">${right+ok} answers right in this lesson · ${S.xp||0} XP · ${streak()}-day streak</p>
+      <div class="next">${pass?`<a class="btn" href="${nh}">${nx?'Next lesson':'Unit test'}</a>`:'<button id="rm">Try the mastery check again</button>'}
+      <a class="btn ghost" href="#tc-${id}-quiz">Talk it through with the teacher</a><a class="btn ghost" href="#r-${id}">Read it as one page</a></div>`,100);
+      const rm=document.getElementById('rm');if(rm)rm.onclick=mastery};
+    one()};
+  show();
+}
+// Tests, mistakes and daily practice use every question type.
+function test(key){
+  let ids,title,n,back='#',m;
+  if(m=key.match(/^u-(\d+)-(\d+)$/)){const u=D.levels[m[1]].u[m[2]];ids=u.l;title='Unit test: '+u.t;n=12;back='#lv'+(+m[1]+1)}
+  else if(m=key.match(/^lv-(\d+)$/)){const lv=D.levels[m[1]];ids=lv.u.flatMap(u=>u.l);title='Level '+(+m[1]+1)+' test: '+lv.n;n=20;back='#lv'+(+m[1]+1)}
+  else if(key=='final'){ids=flat;title='Final test';n=50}
+  else if(m=key.match(/^q-(.+)$/)){ids=[m[1]];title='Quiz: '+D.L[m[1]].t;n=99;back='#l-'+m[1]}
+  else if(key=='miss'){title='Mistakes practice';n=20}
+  else return home();
+  let P=(key=='miss'?Object.keys(S.miss):keysOf(ids,true)).filter(itemAt);
+  P=shuffle(P).slice(0,n);
+  if(!P.length){app.innerHTML=`<div class="band"><div class="wrap"><p>No questions here yet.</p><a class="btn" href="${back}">Back</a></div></div>`;return}
+  let i=0,right=0;const wrong=[];
+  const show=()=>{const k=P[i],lid=lidOf(k);
+    app.innerHTML=`<nav class="bar"><a href="${back}">← Leave</a><span class="crumb">${esc(title)} · ${i+1}/${P.length}</span><button id="gmt" class="gmt" hidden></button></nav>
+    <div class="prog"><span style="width:${pct(i,P.length)}%"></span></div><div class="band q"><div class="wrap" id="iq"></div></div>`;
+    itemUI(document.getElementById('iq'),itemAt(k),ok=>{if(ok){right++;delete S.miss[k];if(ST(lid))sXP(10)}else{wrong.push(k);S.miss[k]=[lid,k]}save();i++;i<P.length?show():end()},{l:lid,tag:`<a href="#r-${lid}">${esc(D.L[lid].t)}</a>`});
+    scrollTo(0,0)};
+  const end=()=>{
+    const s=pct(right,P.length),pass=s>=PASS;
+    if(key!='miss'&&!key.startsWith('q-'))S.best[key]=Math.max(S.best[key]||0,s);save();
+    app.innerHTML=`<nav class="bar"><a href="${back}">← Back</a><span class="crumb">${esc(title)}</span></nav>
+    <div class="band"><div class="wrap"><div class="big ${pass?'pass':''}">${s}%</div>
+    ${pass&&/^u-\d+-\d+$/.test(key)?`<p class="pounl">♪ Unit poem unlocked: <a href="#po-${key.slice(2)}">learn this unit's poem</a></p>`:''}<p>${right} of ${P.length} correct. ${pass?'Passed. Move on to the next unit.':'Below '+PASS+'%. Reread the lessons below, then retake: you get a fresh set of questions.'}</p>
+    ${wrong.length?`<h3>Review these</h3>${wrong.map(k=>{const it=itemAt(k),l=lidOf(k);return`<div class="miss">${at(it.q)}<small>Answer: ${at(ansText(it))} · <a href="#r-${l}">${esc(D.L[l].t)}</a></small></div>`}).join('')}`:''}
+    <div class="next"><button id="re">Retake</button><a class="btn ghost" href="${back}">Back</a></div></div></div>`;
+    document.getElementById('re').onclick=()=>test(key);
+  };
+  show();
+}
+function mistakes(){
+  const M=Object.keys(S.miss).filter(itemAt);
+  app.innerHTML=`<nav class="bar"><a href="#">← Path</a><span class="crumb">Mistakes</span></nav><div class="band"><div class="wrap">
+  <h1 style="font:700 32px Inter,sans-serif">Mistakes to review</h1>
+  <p>Every question you got wrong stays here until you answer it right.</p>
+  ${M.length?`<div class="next"><a class="btn" href="#t-miss">Practice ${Math.min(20,M.length)} of them</a></div>`+M.map(k=>{const it=itemAt(k),l=lidOf(k);return`<div class="miss">${at(it.q)}<small>${at(ansText(it))} · <a href="#r-${l}">${esc(D.L[l].t)}</a></small></div>`}).join(''):'<p>None yet.</p>'}
+  </div></div>`;scrollTo(0,0);
+}
+function allQ(){const P=keysOf(flat,false).map(k=>({key:k,l:lidOf(k)}));(D.G||[]).forEach((g,n)=>P.push({key:'g'+n,l:g.l}));return P}
+function practice(){
+  S.p=S.p||{};S.day=S.day||{};const t=today();S.day[t]=S.day[t]||0;
+  const now=Date.now(),A=allQ().filter(x=>itemAt(x.key));
+  const due=A.filter(x=>S.p[x.key]&&S.p[x.key].due<=now),fresh=A.filter(x=>!S.p[x.key]&&S.read[x.l]),rest=A.filter(x=>!S.p[x.key]);
+  let P=shuffle(due).slice(0,14);P=P.concat(shuffle(fresh.length?fresh:rest).slice(0,20-P.length));
+  let i=0,right=0;
+  const show=()=>{const x=P[i];
+    app.innerHTML=`<nav class="bar"><a href="#">← Leave</a><span class="crumb">Daily practice · ${i+1}/${P.length} · today ${S.day[t]} answered</span><button id="gmt" class="gmt" hidden></button></nav><div class="prog"><span style="width:${pct(i,P.length)}%"></span></div>
+    <div class="band q"><div class="wrap" id="iq"></div></div>`;
+    itemUI(document.getElementById('iq'),itemAt(x.key),ok=>{const r=S.p[x.key]||{b:0};r.b=ok?Math.min(r.b+1,6):0;r.due=Date.now()+[0.007,1,3,7,16,35,80][r.b]*864e5;S.p[x.key]=r;S.day[t]++;
+      if(ok){right++;sXP(5)}else if(!x.key.startsWith('g'))S.miss[x.key]=[x.l,x.key];save();i++;i<P.length?show():end()},{l:x.l,tag:`<a href="#r-${x.l}">${esc(D.L[x.l].t)}</a>`});scrollTo(0,0)};
+  const end=()=>{const goal=S.day[t]>=20;app.innerHTML=`<nav class="bar"><a href="#">← Path</a></nav><div class="band"><div class="wrap"><div class="big ${right>=P.length*.8?'pass':''}">${right}/${P.length}</div>
+    <p class="stat">Today: ${S.day[t]} answered${goal?' · daily goal of 20 reached':''} · ${A.filter(x=>S.p[x.key]&&S.p[x.key].b>=4).length} of ${A.length} questions mastered · ${streak()}-day streak</p>
+    <p>Questions you miss come back the same day; ones you know come back after days, then weeks.</p>
+    <div class="next"><button id="re">Another 20</button><a class="btn ghost" href="#">Back</a></div></div></div>`;document.getElementById('re').onclick=practice};
+  if(!P.length){app.innerHTML='<div class="band"><div class="wrap"><p>No questions yet.</p></div></div>';return}
+  show();
+}
+// STEPS-END
+function route(){
+  const h=location.hash.slice(1);
+  if(h.startsWith('l-'))return ST(h.slice(2))?stepLesson(h.slice(2)):lesson(h.slice(2));
+  if(h.startsWith('r-'))return lesson(h.slice(2));
+  if(h.startsWith('t-'))return test(h.slice(2));
+  if(h.startsWith('ls-')){const m=h.match(/^ls-(.+)-(\d+)(?:s(\d))?$/);if(m)return listen(m[1],+m[2],m[3])}
+  if(h=='listen')return listenHub();
+  if(h=='mushaf')return mushafHub();
+  if(h=='mq')return mquiz(0);
+  {const m=h.match(/^mq-(\d+)$/);if(m)return mquiz(+m[1])}
+  {const m=h.match(/^m-(\d+)(?:-(\d+-\d+))?$/);if(m)return mushaf(+m[1],m[2])}
+  {const m=h.match(/^tf-(\d+)-(\d+)$/);if(m)return tafsir(m[1],m[2])}
+  if(h=='mistakes')return mistakes();
+  if(h=='terms')return terms();
+  if(h=='practice')return practice();
+  if(h=='teach')return teachHub();
+  if(h=='poems')return poShelf();
+  {const m=h.match(/^po-(\d+-\d+)$/);if(m)return poem(m[1],'read')}
+  {const m=h.match(/^tc-(.+)-(quiz|debate|talk|conv)$/);if(m)return m[1].startsWith('po-')?poems().then(()=>teacher(m[1],m[2])):teacher(m[1],m[2])}
+  if(h=='exam')return exam();
+  if(h=='debate')return debate();
+  if(h=='evid')return evid();
+  if(h=='drill-t')return drill('t');
+  if(h=='drill-e')return drill('e');
+  if(h=='verse'||/^v-\d+-\d+$/.test(h))return verse(h);
+  if(h=='index'||h.startsWith('ix-'))return ix(h);
+  if(h=='drill-ix'||h.startsWith('drill-ix-'))return ixDrill(h.slice(9));
+  home();
+}
+addEventListener('hashchange',route);
+fetch('data/u.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{D=d;flat=D.levels.flatMap(lv=>lv.u.flatMap(u=>u.l));return getJ('steps').then(s=>{D.ST=s},()=>{})}).then(()=>route())
+ .catch(()=>{app.innerHTML='<div class="band"><div class="wrap"><p>The course data could not load. Reload the page.</p></div></div>'});
+}
+</script>
+<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');</script>
+</body>
+</html>
