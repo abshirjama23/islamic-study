@@ -219,7 +219,8 @@ function home(){
   <a class="btn cont" href="#l-${nextUnread()}">${done?'Continue':'Start'}: ${esc(D.L[nextUnread()].t)}</a>
   </div></header>
   <section class="band lv"><div class="wrap"><h2>Every day</h2><p class="d">15 to 30 minutes. Words first, then one or two of the others.</p>
-   <div class="tools daily"><a href="#words"><b>Words</b>${(()=>{const d=wDueN();return `${wKnown()} known · ${d?d+' to review':'new words waiting'}`})()}. The most common words of the Qur'an, each shown in a verse.</a>
+   <div class="tools daily"><a href="#gym"><b>Word gym</b>${(()=>{const d=gDue().length;return `${gMast()} mastered · ${d?d+' to review':'new words waiting'}`})()}. Memorise words for real: tested, spelled from memory, found in verses and built into sentences. Timed challenge and a daily boss test.</a>
+   <a href="#words"><b>Words (flashcards)</b>${(()=>{const d=wDueN();return `${wKnown()} known · ${d?d+' to review':'new words waiting'}`})()}. The most common words of the Qur'an, each shown in a verse.</a>
    <a href="#ctx"><b>Meaning in context</b>One word, several meanings: choose what it means in each verse, then in new everyday sentences.</a>
    <a href="#speak"><b>Speak</b>Say sentences in Arabic, drill verbs out loud, hold a conversation, repeat after a voice, listen and answer. Mistakes corrected.</a>
    <a href="#bare"><b>Read without harakat</b>Verses with the vowels taken off: read them out loud, then check.${S.br&&S.br[today()]?` ${S.br[today()]} today.`:''}</a>
@@ -1212,14 +1213,142 @@ function bareRead(){getJ('quran').then(Q=>{const src=S.bsrc||'all';let s,a,t,off
       o.innerHTML='';const f=document.createElement('div');f.className='fb';f.textContent=r.text.trim()+'\n\n(Explained by AI. Check it against a translation if anything seems off.)';o.append(f)}catch(e){o.innerHTML='<p class="stat">Could not explain it. Try again.</p>'}};
   scrollTo(0,0)})}
 
+// ===== Word gym: tested memorisation, spelling, gaps in verses, building sentences =====
+const GIV=[0,1,2,4,8,16,35,70];// days until the next review after reaching each stage
+const GST=['New','Meaning','Recall','Spelling','In a verse','Easy sentence','Hard sentence','Mastered'];
+const GCSS=document.createElement('style');GCSS.textContent=`
+.gopts{display:grid;gap:10px;margin:14px 0}.gopts button{text-align:left;font:600 17px Inter,sans-serif;padding:14px 16px;border-radius:12px;background:var(--card);color:var(--ink);border:2px solid var(--line)}
+.gopts.ar button{font:400 28px/1.6 Amiri,serif;direction:rtl;text-align:right}
+.gopts button.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,transparent)}.gopts button.no{border-color:var(--red);background:color-mix(in srgb,var(--red) 12%,transparent)}
+.gtiles{display:flex;flex-wrap:wrap;gap:8px;direction:rtl;justify-content:center;margin:12px 0}.gtiles button{font:400 26px/1.5 Amiri,serif;padding:6px 14px;border-radius:10px;background:var(--card);color:var(--ink);border:2px solid var(--line);min-width:46px}
+.gtiles button:disabled{opacity:.25}.gans{min-height:66px;border:2px dashed var(--line);border-radius:12px;padding:8px;display:flex;flex-wrap:wrap;gap:8px;direction:rtl;justify-content:flex-start;align-items:center}
+.gans button{font:400 26px/1.5 Amiri,serif;padding:6px 12px;border-radius:10px;background:var(--lap2);color:var(--ink);border:2px solid var(--lap)}
+.gans.word{justify-content:center;font:400 40px/1.6 Amiri,serif}.gans.word button{padding:2px 3px;border:0;background:none;font:inherit}
+.gtop{display:flex;justify-content:space-between;align-items:center;font:600 14px Inter,sans-serif;color:var(--mute);margin:6px 0}.gtop b{color:var(--lap)}
+.gtime{height:6px;border-radius:3px;background:var(--line);overflow:hidden}.gtime i{display:block;height:100%;background:var(--red);width:100%;transition:width linear}
+.gfb{font:600 16px Inter,sans-serif;margin:10px 0}.gfb.ok{color:var(--ok)}.gfb.no{color:var(--red)}.gmodel{font:400 26px/1.8 Amiri,serif;direction:rtl;text-align:right}
+.gst{display:inline-block;width:9px;height:9px;border-radius:50%;margin-left:2px;background:var(--line)}.gst.on{background:var(--lap)}
+.gstat{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}.gstat div{border:1px solid var(--line);border-radius:10px;padding:8px;text-align:center;font:600 13px Inter,sans-serif;color:var(--mute)}.gstat b{display:block;font:700 22px Inter,sans-serif;color:var(--ink)}
+.gmode{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.gmode label{font:600 15px Inter,sans-serif;border:1px solid var(--line);border-radius:20px;padding:6px 12px}
+.gmeta{font:14px Inter,sans-serif;color:var(--mute)}`;document.head.appendChild(GCSS);
+let GSENT=null;const gSent=()=>GSENT||(GSENT=getJ('sent').catch(()=>({})));
+function gSay(t){if(!t)return;if(TTS)return sayAr(t);try{const u=new SpeechSynthesisUtterance(t);u.lang='ar-SA';u.rate=.8;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+const gCan=()=>!!(TTS||window.speechSynthesis);
+function gForm(w){return w[0].split(' – ')[0].trim()}
+function gClusters(s){return s.match(/[^\u064B-\u065F\u0670\u0653-\u0655][\u064B-\u065F\u0670\u0653-\u0655]*/g)||[]}
+function gInit(W){S.wg=S.wg||{};if(!S.wgseed){const now=Date.now();Object.entries(S.vw||{}).forEach(([k,v])=>{if(v.b>=2&&!S.wg[k])S.wg[k]={lv:2,d:now}});S.wgseed=1;save()}}
+function gKnown(){return Object.values(S.wg||{}).filter(v=>v.lv>=3).length}
+function gMast(){return Object.values(S.wg||{}).filter(v=>v.lv>=7).length}
+function gDue(){const n=Date.now();return Object.entries(S.wg||{}).filter(([k,v])=>!String(k).startsWith('L')&&v.d<=n).map(([k])=>+k)}
+// distractors: same group first, then any; never the same bare form or the same meaning
+function gOthers(W,k,n,f){const w=W.w[k],bad=x=>x===k||nA(gForm(W.w[x]))===nA(gForm(w))||W.w[x][1]===w[1]||(f&&!f(x));
+  const same=shuffle(W.w.map((_,i)=>i).filter(i=>W.w[i][2]===w[2]&&!bad(i))),rest=shuffle(W.w.map((_,i)=>i).filter(i=>W.w[i][2]!==w[2]&&!bad(i)));return same.concat(rest).slice(0,n)}
+// the kinds of question a word gets at each stage
+function gKind(W,Q,SE,k,lv){const w=W.w[k],se=SE[k]||[];
+  if(lv<=0)return'mean';if(lv==1)return'recall';if(lv==2)return'spell';
+  if(lv==3)return w[3]?'gap':(se[0]?'build-e':'spell');
+  if(lv==4)return se[0]?'build-e':(w[3]?'gap':'recall');
+  if(lv==5)return se[1]?'build-h':(se[0]?'build-e':'recall');
+  if(lv==6)return se[1]?'build-h':'recall';
+  return shuffle(['mean','recall','spell',w[3]?'gap':'spell',se[0]?'build-e':'recall',se[1]?'build-h':'recall',se.length?'trans':'recall',gCan()?'hear':'spell'])[0]}
+let GT=null;function gClock(sec,onOut){clearTimeout(GT);const bar=document.querySelector('.gtime i');if(!S.gch||!bar)return;bar.style.transition='none';bar.style.width='100%';requestAnimationFrame(()=>{bar.style.transition=`width ${sec}s linear`;bar.style.width='0%'});GT=setTimeout(onOut,sec*1000)}
+addEventListener('hashchange',()=>clearTimeout(GT));
+function gym(){Promise.all([WJ(),gSent()]).then(([W,SE])=>{gInit(W);const V=S.wg,now=Date.now(),due=gDue(),per=S.gnew||8,tn=(S.gnd||{})[today()]||0;
+  const fresh=W.w.map((_,i)=>i).filter(i=>!V[i]&&(SE[i]||[]).length!==undefined).slice(0,Math.max(0,per-tn));
+  const lvN=s=>W.w.filter((_,i)=>(V[i]||{lv:-1}).lv>=s).length,best=S.gbb||0;
+  const lessonDeck=flat.filter(i=>S.read[i]&&(D.L[i].v||[]).length);
+  app.innerHTML=`<nav class="bar"><a href="#">← Home</a><span class="crumb">Word gym</span></nav><article class="band"><div class="wrap">
+   <h1>Word gym <span class="ar">حِفْظُ الكَلِمَاتِ</span></h1>
+   <p>No more "I knew it" buttons: every word is <b>tested</b>. Each word climbs seven stages: pick its meaning, recall the Arabic, spell it from letters, find it in a real verse, then build an easy and a hard sentence with it. Get one wrong and it drops a stage and comes back sooner.</p>
+   <div class="gstat"><div><b>${lvN(1)}</b>started</div><div><b>${lvN(3)}</b>can spell</div><div><b>${lvN(5)}</b>use in sentences</div><div><b>${lvN(7)}</b>mastered</div></div>
+   <div class="mz"><div class="mzp"><span>Mastered</span><i><u style="width:${pct(lvN(7),W.w.length)}%"></u></i><small>${lvN(7)} of ${W.w.length}</small></div></div>
+   <div class="gmode"><label><input type="checkbox" id="gch" ${S.gch?'checked':''}> Challenge: timed answers</label>
+    <label>New words a day <select id="gper">${[5,8,10,15,20].map(n=>`<option ${n==per?'selected':''}>${n}</option>`).join('')}</select></label></div>
+   <div class="next"><button id="ggo" ${due.length+fresh.length?'':'disabled'}>${due.length+fresh.length?`Train: ${due.length} to review, ${fresh.length} new`:'All done for today'}</button>
+    <button class="ghost" id="gboss" ${lvN(3)>=10?'':'disabled'}>Daily boss test${best?` · best ${best}%`:''}</button></div>
+   ${lvN(3)<10?`<p class="gmeta">The boss test opens once you can spell 10 words. 20 hard questions on your words; pass at 90%.</p>`:`<p class="gmeta">Boss test: 20 hard questions on words you have reached, pass at 90%. ${S.gbd&&S.gbd[today()]?'Passed today ✓':''}</p>`}
+   <p class="gmeta">The grammar terms and texts from your lessons are trained in the <a href="#mg">Mastery gym</a>.</p>
+   <h3>Your words</h3>
+   ${[...new Set(W.w.map(w=>w[2]))].map(g=>{const ix=W.w.map((w,i)=>[w,i]).filter(([w])=>w[2]==g);return`<details class="ls"><summary>${esc(g)} · ${ix.filter(([,i])=>(V[i]||{}).lv>=7).length} of ${ix.length} mastered</summary><table class="vocab">${ix.map(([w,i])=>{const s=(V[i]||{lv:-1}).lv;return`<tr><td>${esc(w[0])}</td><td>${esc(w[1])}<br><span title="${GST[Math.max(0,s)]}">${[1,2,3,4,5,6,7].map(n=>`<span class="gst ${s>=n?'on':''}"></span>`).join('')}</span> <small class="gmeta">${s<0?'not started':GST[s]}</small></td></tr>`}).join('')}</table></details>`}).join('')}
+  </div></article>`;
+  document.getElementById('gch').onchange=e=>{S.gch=e.target.checked;save()};
+  document.getElementById('gper').onchange=e=>{S.gnew=+e.target.value;save();gym()};
+  document.getElementById('ggo').onclick=()=>gRun(shuffle(due).slice(0,40),fresh,W,SE);
+  document.getElementById('gboss').onclick=()=>gBoss(W,SE);scrollTo(0,0)})}
+// one question; cb(correct)
+function gAsk(box,W,Q,SE,k,kind,cb,o={}){const w=W.w[k],f=gForm(w),se=SE[k]||[];let done=false;const fin=(ok,model)=>{if(done)return;done=true;clearTimeout(GT);
+    const fb=document.createElement('div');fb.className='gfb '+(ok?'ok':'no');fb.innerHTML=(ok?'✓ Right':'✗ Not quite')+(model?`<div class="gmodel">${model}</div>`:'')+`<div class="gmeta">${esc(f)} = ${esc(w[1])}</div>`;box.appendChild(fb);
+    const nx=document.createElement('div');nx.className='next';nx.innerHTML=`<button id="gnx">Next</button>${gCan()?'<button class="ghost" id="gsy">▶ Hear it</button>':''}${o.override&&!ok?'<button class="ghost" id="gov">My order was also correct</button>':''}`;box.appendChild(nx);
+    if(!ok||kind.startsWith('build'))gSay(o.say||f);document.getElementById('gnx').onclick=()=>cb(ok);const sy=document.getElementById('gsy');if(sy)sy.onclick=()=>gSay(o.say||f);
+    const ov=document.getElementById('gov');if(ov)ov.onclick=()=>cb(true);document.getElementById('gnx').focus()};
+  const timer=S.gch?'<div class="gtime"><i></i></div>':'';
+  const mc=(cue,main,opts,right,arab)=>{box.innerHTML=`${timer}<div class="card"><div class="cue">${cue}</div>${main}<div class="gopts ${arab?'ar':''}">${opts.map((x,n)=>`<button data-n="${n}">${esc(x)}</button>`).join('')}</div></div>`;
+    box.querySelectorAll('.gopts button').forEach(b=>b.onclick=()=>{if(done)return;const ok=+b.dataset.n===right;b.classList.add(ok?'ok':'no');box.querySelectorAll('.gopts button')[right].classList.add('ok');fin(ok)});gClock(arab?12:10,()=>{box.querySelectorAll('.gopts button')[right].classList.add('ok');fin(false)})};
+  if(kind==='mean'||kind==='hear'){const ot=gOthers(W,k,3),opts=shuffle([k,...ot]);
+    mc(kind==='hear'?'Listen: which meaning did you hear?':'What does it mean?',kind==='hear'?'<div class="next"><button class="ghost" id="gpl">▶ Play again</button></div>':`<div class="wbig">${esc(w[0])}</div>`,opts.map(i=>W.w[i][1]),opts.indexOf(k),false);
+    if(kind==='hear'){gSay(f);document.getElementById('gpl').onclick=()=>gSay(f)}return}
+  if(kind==='recall'){const ot=gOthers(W,k,3),opts=shuffle([k,...ot]);mc('Which Arabic word means this?',`<p class="pot">${esc(w[1])}</p>`,opts.map(i=>gForm(W.w[i])),opts.indexOf(k),true);return}
+  if(kind==='trans'){const s=se[Math.random()<.5?0:se.length-1],ot=gOthers(W,k,6).map(i=>(SE[i]||[])[0]).filter(Boolean).slice(0,2),opts=shuffle([s,...ot]);
+    mc('What does this sentence mean?',`<div class="ara" style="font:400 28px/1.9 Amiri,serif;direction:rtl;text-align:right">${esc(s.ar)}</div>`,opts.map(x=>x.en),opts.indexOf(s),false);return}
+  if(kind==='gap'){const[s,a,i]=w[3],[t]=ayToks(Q,s,a),right=t[i],pool=gOthers(W,k,8,x=>!!W.w[x][3]).map(x=>{const[s2,a2,i2]=W.w[x][3];return ayToks(Q,s2,a2)[0][i2]}).filter(x=>x&&nA(x)!==nA(right));
+    const opts=shuffle([right,...[...new Set(pool)].slice(0,3)]),[tt,off]=ayToks(Q,s,a);
+    mc(`Fill the gap. The missing word means “${esc(w[1])}”.`,`<p class="mqa" style="font:400 26px/2 Amiri,serif;direction:rtl;text-align:right">${tt.slice(off).map((x,j)=>j+off==i?'<span style="border-bottom:3px solid var(--lap);padding:0 22px"> </span>':esc(x)).join(' ')}</p><p class="gmeta">${vref2(Q,s,a)}</p>`,opts,opts.indexOf(right),true);return}
+  // tiles: spell a word, or build a sentence
+  const sent=kind.startsWith('build'),s=sent?se[kind==='build-h'?se.length-1:0]:null;
+  const parts=sent?s.ar.split(' '):gClusters(f.replace(/\s+/g,''));
+  const decoy=sent?(gOthers(W,k,4).map(i=>(SE[i]||[])[0]).filter(Boolean).flatMap(x=>x.ar.split(' ')).filter(x=>!parts.includes(x))):gOthers(W,k,4).flatMap(i=>gClusters(gForm(W.w[i]).replace(/\s+/g,''))).filter(x=>!parts.includes(x));
+  const tiles=shuffle(parts.concat(shuffle([...new Set(decoy)]).slice(0,sent?2:3)));let pick=[];
+  box.innerHTML=`${timer}<div class="card"><div class="cue">${sent?'Build the sentence in Arabic':'Spell the word: tap the letters in order'}</div>${sent?`<p class="pot" style="font-size:22px">${esc(s.en)}</p>${s.n?`<p class="gmeta">Hint: ${esc(s.n)}</p>`:''}`:`<p class="pot">${esc(w[1])}</p>`}
+    <div class="gans ${sent?'':'word'}" id="gans"></div><div class="gtiles" id="gtl">${tiles.map((x,n)=>`<button data-n="${n}">${esc(x)}</button>`).join('')}</div>
+    <div class="next"><button id="gchk">Check</button><button class="ghost" id="gclr">Clear</button></div></div>`;
+  const ans=document.getElementById('gans'),tl=document.getElementById('gtl');
+  const draw=()=>{ans.innerHTML=pick.map((n,j)=>`<button data-j="${j}">${esc(tiles[n])}</button>`).join('');tl.querySelectorAll('button').forEach(b=>b.disabled=pick.includes(+b.dataset.n));
+    ans.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(done)return;pick.splice(+b.dataset.j,1);draw()})};
+  tl.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(done)return;pick.push(+b.dataset.n);draw();if(!sent&&pick.length===parts.length)check()});
+  document.getElementById('gclr').onclick=()=>{if(done)return;pick=[];draw()};
+  const check=()=>{if(done)return;const got=pick.map(n=>tiles[n]),ok=got.length===parts.length&&got.every((x,j)=>x===parts[j]);
+    o.say=sent?s.ar:f;o.override=sent;fin(ok,ok?'':esc(sent?s.ar:f))};
+  document.getElementById('gchk').onclick=check;gClock(sent?(kind==='build-h'?60:45):25,()=>fin(false,esc(sent?s.ar:f)))}
+function gGrade(k,ok,isNew){S.wg=S.wg||{};const o=S.wg[k]||{lv:0,d:0},lv=ok?Math.min(7,o.lv+1):Math.max(0,o.lv-1);S.wg[k]={lv,d:Date.now()+(ok?GIV[lv]*864e5-36e5:0)};if(isNew){S.gnd=S.gnd||{};S.gnd[today()]=(S.gnd[today()]||0)+1}save()}
+function gRun(due,fresh,W,SE){getJ('quran').then(Q=>{const seq=[];fresh.forEach(k=>seq.push({k,learn:1}));due.forEach(k=>seq.push({k}));
+  // new words are met, then asked, then asked again a few items later at the next stage
+  const items=[];shuffle(seq).forEach(x=>{items.push(x);if(x.learn)items.push({k:x.k,q:1})});
+  let i=0,ok=0,tot=0,combo=0,bestC=0,ups=0;const wrong=new Set(),newSet=new Set(fresh),again=[];
+  const next=()=>{if(i>=items.length){if(again.length){items.push(...again.splice(0));}else return end()}
+    const it=items[i],w=W.w[it.k];if(it.learn){app.innerHTML=`<nav class="bar"><a href="#gym">← Word gym</a><span class="crumb">New word</span></nav><div class="band sstep"><div class="wrap"><div class="card"><div class="cue">New word</div><div class="wbig">${esc(w[0])}</div><p class="pot">${esc(w[1])}</p>${w[3]?`<p class="mqa">${ayHtml(Q,...w[3])}</p><p class="gmeta">${vref2(Q,w[3][0],w[3][1])}</p>`:''}${(SE[it.k]||[])[0]?`<p class="gmodel">${esc(SE[it.k][0].ar)}</p><p class="gmeta">${esc(SE[it.k][0].en)}</p>`:''}</div><div class="next"><button id="gok">Got it, test me</button>${gCan()?'<button class="ghost" id="gsy">▶ Hear it</button>':''}</div></div></div>`;
+      gSay(gForm(w));const sy=document.getElementById('gsy');if(sy)sy.onclick=()=>gSay(gForm(w));document.getElementById('gok').onclick=()=>{i++;next()};scrollTo(0,0);return}
+    const lv=(S.wg[it.k]||{lv:0}).lv,kind=gKind(W,Q,SE,it.k,lv);
+    app.innerHTML=`<nav class="bar"><a href="#gym">← Word gym</a><span class="crumb">${i+1} / ${items.length+again.length}</span></nav><div class="prog"><span style="width:${pct(i,items.length)}%"></span></div><div class="band sstep"><div class="wrap"><div class="gtop"><span>Stage: ${GST[Math.max(1,lv)]}</span><span>${combo>1?`<b>🔥 ${combo} in a row</b>`:''}</span></div><div id="gq"></div></div></div>`;
+    gAsk(document.getElementById('gq'),W,Q,SE,it.k,kind,good=>{tot++;if(good){ok++;combo++;bestC=Math.max(bestC,combo);sXP(S.gch?2:1)}else combo=0;
+      if(!wrong.has(it.k)){const before=(S.wg[it.k]||{lv:0}).lv;gGrade(it.k,good,newSet.has(it.k)&&!it.q&&!S.wg[it.k]);if(good&&(S.wg[it.k].lv>before))ups++}
+      if(!good){wrong.add(it.k);again.push({k:it.k})}i++;next()});scrollTo(0,0)};
+  const end=()=>{const acc=pct(ok,tot);app.innerHTML=`<nav class="bar"><a href="#gym">← Word gym</a></nav><div class="band"><div class="wrap"><h1>Session done</h1><div class="gstat"><div><b>${acc}%</b>accuracy</div><div><b>${ok}/${tot}</b>right</div><div><b>${bestC}</b>best streak</div><div><b>${ups}</b>stages up</div></div><p>Words you missed came back until you got them, and they will return sooner. ${gMast()} words mastered so far.</p><div class="next"><a class="btn" href="#gym">Back to the gym</a></div></div></div>`};
+  next()})}
+function gBoss(W,SE){getJ('quran').then(Q=>{const pool=W.w.map((_,i)=>i).filter(i=>(S.wg[i]||{lv:0}).lv>=3);const hard=['recall','spell','gap','build-e','build-h','trans','hear'];
+  const qs=shuffle(pool).slice(0,20).map(k=>{const se=SE[k]||[],ok=hard.filter(h=>(h!=='gap'||W.w[k][3])&&(!h.startsWith('build')&&h!=='trans'||se.length)&&(h!=='hear'||gCan()));return{k,kind:shuffle(ok)[0]}});
+  let i=0,ok=0;const next=()=>{if(i>=qs.length){const s=pct(ok,qs.length),pass=s>=90;S.gbb=Math.max(S.gbb||0,s);if(pass){S.gbd=S.gbd||{};S.gbd[today()]=1;sXP(20)}save();
+      app.innerHTML=`<nav class="bar"><a href="#gym">← Word gym</a></nav><div class="band"><div class="wrap"><div class="big ${pass?'pass':''}">${s}%</div><p>${pass?'Boss beaten. Come back tomorrow for a new one.':'Not yet: 90% needed. The words you missed have dropped a stage so the gym will drill them.'}</p><div class="next"><a class="btn" href="#gym">Back to the gym</a><button class="ghost" onclick="location.hash='gym';setTimeout(()=>document.getElementById('gboss')?.click(),400)">Try again</button></div></div></div>`;return}
+    const q=qs[i];app.innerHTML=`<nav class="bar"><a href="#gym">← Leave</a><span class="crumb">Boss · ${i+1}/${qs.length}</span></nav><div class="prog"><span style="width:${pct(i,qs.length)}%"></span></div><div class="band sstep"><div class="wrap"><div class="gtop"><span>Boss test · pass at 90%</span><span><b>${ok} right</b></span></div><div id="gq"></div></div></div>`;
+    gAsk(document.getElementById('gq'),W,Q,SE,q.k,q.kind,good=>{if(good)ok++;else gGrade(q.k,false);i++;next()});scrollTo(0,0)};next()})}
+// words from a lesson's vocabulary: meaning, recall, spelling
+function gLesson(id){const l=D.L[id];if(!l||!(l.v||[]).length)return gym();const V=l.v.map(([x,e])=>[x,e,'lesson',null,0]),W={w:V};S.wg=S.wg||{};
+  const key=n=>'L'+id+':'+n;let i=0,ok=0;const order=shuffle(V.map((_,n)=>n)),qs=[];
+  order.forEach(n=>{const lv=(S.wg[key(n)]||{lv:0}).lv;qs.push({n,kind:lv<=0?'mean':lv==1?'recall':'spell'})});
+  getJ('quran').then(Q=>{const next=()=>{if(i>=qs.length){app.innerHTML=`<nav class="bar"><a href="#gym">← Word gym</a></nav><div class="band"><div class="wrap"><h1>${ok} of ${qs.length}</h1><p>Each word that you got right moved up a stage. Do this deck again tomorrow until every word is spelled from memory.</p><div class="next"><a class="btn" href="#l-${id}">Back to the lesson</a><a class="btn ghost" href="#gym">Word gym</a></div></div></div>`;return}
+    const q=qs[i];app.innerHTML=`<nav class="bar"><a href="#gym">← Leave</a><span class="crumb">${esc(l.t.slice(0,30))} · ${i+1}/${qs.length}</span></nav><div class="prog"><span style="width:${pct(i,qs.length)}%"></span></div><div class="band sstep"><div class="wrap"><div id="gq"></div></div></div>`;
+    gAsk(document.getElementById('gq'),W,Q,{},q.n,q.kind,good=>{if(good)ok++;const o=S.wg[key(q.n)]||{lv:0};S.wg[key(q.n)]={lv:good?Math.min(3,o.lv+1):Math.max(0,o.lv-1),d:0};save();i++;next()});scrollTo(0,0)};next()})}
+
 function route(){
   const h=location.hash.slice(1);
+  if(h.startsWith('mg')&&window.mgRoute)return mgRoute(h);
   if(h.startsWith('l-'))return ST(h.slice(2))?stepLesson(h.slice(2)):lesson(h.slice(2));
   if(h.startsWith('r-'))return lesson(h.slice(2));
   if(h.startsWith('t-'))return test(h.slice(2));
   if(h.startsWith('ls-')){const m=h.match(/^ls-(.+)-(\d+)(?:s(\d))?$/);if(m)return listen(m[1],+m[2],m[3])}
   if(h=='listen')return listenHub();
   if(h=='words')return wordsHub();
+  if(h=='gym')return gym();
+  {const m=h.match(/^gym-l-(.+)$/);if(m)return gLesson(m[1])}
   if(h=='ctx')return ctxHub();
   if(h=='ctx-go')return ctxGo();
   if(h=='ctx-ai')return ctxAI();
@@ -1254,7 +1383,8 @@ fetch('data/ar.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{D=d;trimCour
 </script>
 <style>body{padding-bottom:calc(78px + env(safe-area-inset-bottom))}#tbk{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom));z-index:99;padding:12px 18px;border-radius:26px;background:#1f1a16;color:#fff;border:0;font:600 16px -apple-system,'Segoe UI',sans-serif;box-shadow:0 4px 16px rgba(0,0,0,.28)}</style><button id='tbk' type='button'>&#8962; All apps</button><script>(function(){var b=document.getElementById('tbk'),m='h';function u(){var h=location.hash;m=(h&&h!=='#'&&!/^#lv\d+$/.test(h))?'t':'h';b.innerHTML=m==='t'?'&#9776; Topics':'&#8962; All apps';b.setAttribute('aria-label',m==='t'?'Back to all topics':'Back to all apps')}b.onclick=function(){if(m==='h'){location.href='../';return}var a=document.querySelector('nav.bar a[href^="#"]');var t=a?a.getAttribute('href'):'#';if(t==='#'||t===''){location.hash='';window.scrollTo(0,0)}else location.hash=t};addEventListener('hashchange',u);u()})()</script>
 <script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');</script>
-<script src="extras.js?v15-2026-12-20" data-app="arabic"></script>
-<script src="immerse.js?v15-2026-12-20"></script>
+<script src="extras.js?v16-2026-12-20" data-app="arabic"></script>
+<script src="mastery.js?v16-2026-12-20"></script>
+<script src="immerse.js?v16-2026-12-20"></script>
 </body>
 </html>
