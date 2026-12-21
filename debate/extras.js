@@ -85,4 +85,48 @@ function tafLinks(){var root=document.getElementById('app')||document.body;
     var a=document.createElement('a');a.className='tfk';a.href=(APP==='quran'?'':'../quran/')+'#tf-'+su+'-'+ay;a.textContent='Ibn Kathir on '+su+':'+ay+' \u2192';
     var host=c.parentElement||bq;host.appendChild(document.createElement('br'));host.appendChild(a)})}
 var tft=null;new MutationObserver(function(){clearTimeout(tft);tft=setTimeout(tafLinks,80)}).observe(document.getElementById('app')||document.body,{childList:true,subtree:true});setTimeout(tafLinks,300);
+// Reading progress bar in lessons + "continue where you left off"
+var RK='rp:'+APP,RP={pos:{},last:null};try{RP=JSON.parse(localStorage.getItem(RK)||'')||RP}catch(e){}RP.pos=RP.pos||{};
+function rpSave(){try{localStorage.setItem(RK,JSON.stringify(RP))}catch(e){}}
+var RCSS=document.createElement('style');RCSS.textContent=
+'#rpb{position:fixed;top:0;left:0;right:0;height:6px;z-index:150;background:rgba(0,0,0,.07);pointer-events:none}'+
+'#rpb span{display:block;height:100%;width:0;background:linear-gradient(90deg,#c08a2e,#a8412b);transition:width .12s}'+
+'#rpp{position:fixed;top:10px;right:10px;z-index:150;font:600 12px -apple-system,"Segoe UI",sans-serif;color:#5b5047;background:rgba(250,246,238,.92);border:1px solid #e2d3b6;padding:2px 8px;border-radius:10px;pointer-events:none}'+
+'#rpgo{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom));z-index:99;padding:12px 16px;border-radius:26px;background:#7a2e1d;color:#fff;border:0;font:600 15px -apple-system,"Segoe UI",sans-serif;box-shadow:0 4px 16px rgba(0,0,0,.28)}'+
+'.rpcard{display:block;margin:14px 0 6px;padding:14px 16px;border-radius:14px;background:#fff8ea;border:1px solid #d9b26f;color:#2a2520;text-decoration:none;font:16px -apple-system,"Segoe UI",sans-serif;box-shadow:0 2px 8px rgba(0,0,0,.08)}'+
+'.rpcard small{display:block;color:#7a2e1d;font-weight:700;letter-spacing:.03em;text-transform:uppercase;font-size:12px}'+
+'.rpcard b{display:block;margin:4px 0 8px;font:700 18px Georgia,serif}'+
+'.rpcard i,.rpall i{display:block;height:8px;border-radius:4px;background:#eadfca;overflow:hidden}.rpcard i span,.rpall i span{display:block;height:100%;background:linear-gradient(90deg,#c08a2e,#a8412b)}'+
+'.rpcard em{display:block;margin-top:6px;font-style:normal;color:#6b6158;font-size:14px}'+
+'.rpall{margin:10px 0 4px;font:600 14px -apple-system,"Segoe UI",sans-serif}.rpall i{height:10px;margin-top:5px;background:rgba(255,255,255,.35)}';
+document.head.appendChild(RCSS);
+function rpId(){var m=location.hash.slice(1).match(/^l-(.+)$/);return m?m[1]:null}
+function rpFrac(){var h=document.documentElement.scrollHeight-innerHeight;return h>40?Math.min(1,Math.max(0,scrollY/h)):1}
+var rpCur=null,rpT=null;
+function rpTick(){var id=rpId();var bar=document.getElementById('rpb');
+  if(!id){if(bar)bar.remove();var p0=document.getElementById('rpp');if(p0)p0.remove();return}
+  if(!bar){bar=document.createElement('div');bar.id='rpb';bar.innerHTML='<span></span>';document.body.appendChild(bar);var pp=document.createElement('div');pp.id='rpp';document.body.appendChild(pp)}
+  var f=rpFrac(),pc=Math.round(f*100);bar.firstChild.style.width=pc+'%';document.getElementById('rpp').textContent=pc+'% read';
+  if(id===rpCur){clearTimeout(rpT);rpT=setTimeout(function(){var g2=Math.max(RP.pos[id]||0,f>=0.97?1:f);RP.pos[id]=g2;RP.last={id:id,t:ttl(),f:g2,at:Date.now()};rpSave()},250)}
+  var g=document.getElementById('rpgo');if(g&&f>0.05&&Math.abs(f-(+g.dataset.f))<0.04)g.remove()}
+addEventListener('scroll',rpTick,{passive:true});
+function rpGo(f,tries){var h=document.documentElement.scrollHeight-innerHeight;if(h>40)scrollTo(0,Math.round(f*h));if(tries>0)setTimeout(function(){rpGo(f,tries-1)},350)}
+function rpLesson(){var id=rpId();var old=document.getElementById('rpgo');if(old)old.remove();
+  if(!id){rpCur=null;return}
+  if(rpCur===id)return;rpCur=id;var f=RP.pos[id]||0,auto=false;
+  try{var j=JSON.parse(localStorage.getItem(RK+':go')||'null');if(j&&j.id===id&&Date.now()-j.at<15000)auto=true;localStorage.removeItem(RK+':go')}catch(e){}
+  if(f>0.03&&f<0.97){if(auto){rpGo(f,3)}else{var b=document.createElement('button');b.id='rpgo';b.dataset.f=f;b.textContent='\u2193 Continue where you left off \u00b7 '+Math.round(f*100)+'%';b.onclick=function(){rpGo(f,2);b.remove()};document.body.appendChild(b);setTimeout(function(){if(b.parentNode)b.remove()},20000)}}
+  RP.last={id:id,t:ttl(),f:f,at:Date.now()};rpSave();setTimeout(rpTick,50)}
+function rpHome(){var app=document.getElementById('app');if(!app||rpId())return;
+  var h=location.hash.slice(1);if(h&&!/^lv\d+$/.test(h))return;
+  var hdr=app.querySelector('header.top .wrap')||app.querySelector('header .wrap');if(!hdr||hdr.querySelector('.rpall,.rpcard'))return;
+  var sub=hdr.querySelector('p.sub'),m=sub&&sub.textContent.match(/(\d+) of (\d+) lessons read/);
+  if(m){var d=document.createElement('div');d.className='rpall';var pc=Math.round(100*(+m[1])/Math.max(1,+m[2]));d.innerHTML='Overall progress: '+m[1]+' of '+m[2]+' lessons \u00b7 '+pc+'%<i><span style="width:'+pc+'%"></span></i>';sub.parentNode.insertBefore(d,sub.nextSibling)}
+  var L=RP.last;if(L&&L.id&&L.t){var f=RP.pos[L.id]!=null?RP.pos[L.id]:L.f||0;if(f<0.97){var a=document.createElement('a');a.className='rpcard';a.href='#l-'+L.id;var pc2=Math.round(f*100);
+    a.innerHTML='<small>Continue where you left off</small><b>'+esc(L.t)+'</b><i><span style="width:'+pc2+'%"></span></i><em>'+pc2+'% read \u00b7 tap to jump back to your place</em>';
+    a.onclick=function(){try{localStorage.setItem(RK+':go',JSON.stringify({id:L.id,at:Date.now()}))}catch(e){}};
+    var cont=hdr.querySelector('a.btn.cont');if(cont)hdr.insertBefore(a,cont);else hdr.appendChild(a)}}}
+var rpM=null;new MutationObserver(function(){clearTimeout(rpM);rpM=setTimeout(function(){rpLesson();rpHome();rpTick()},90)}).observe(document.getElementById('app')||document.body,{childList:true});
+addEventListener('hashchange',function(){if(!rpId())rpCur=null});
+addEventListener('pagehide',function(){var id=rpId();if(id&&id===rpCur){RP.pos[id]=Math.max(RP.pos[id]||0,rpFrac());rpSave()}});
 })();
