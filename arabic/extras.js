@@ -92,10 +92,10 @@ var RCSS=document.createElement('style');RCSS.textContent=
 '#rpb{position:fixed;top:0;left:0;right:0;height:6px;z-index:150;background:rgba(0,0,0,.07);pointer-events:none}'+
 '#rpb span{display:block;height:100%;width:0;background:linear-gradient(90deg,#c08a2e,#a8412b);transition:width .12s}'+
 '#rpp{position:fixed;top:10px;right:10px;z-index:150;font:600 12px -apple-system,"Segoe UI",sans-serif;color:#5b5047;background:rgba(250,246,238,.92);border:1px solid #e2d3b6;padding:2px 8px;border-radius:10px;pointer-events:none}'+
-'#rpgo{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom));z-index:99;padding:12px 16px;border-radius:26px;background:#7a2e1d;color:#fff;border:0;font:600 15px -apple-system,"Segoe UI",sans-serif;box-shadow:0 4px 16px rgba(0,0,0,.28)}'+
+'#rpgo{position:fixed;left:50%;transform:translateX(-50%);white-space:nowrap;bottom:calc(76px + env(safe-area-inset-bottom));z-index:99;padding:12px 16px;border-radius:26px;background:#7a2e1d;color:#fff;border:0;font:600 15px -apple-system,"Segoe UI",sans-serif;box-shadow:0 4px 16px rgba(0,0,0,.28)}'+
 '.rpcard{display:block;margin:14px 0 6px;padding:14px 16px;border-radius:14px;background:#fff8ea;border:1px solid #d9b26f;color:#2a2520;text-decoration:none;font:16px -apple-system,"Segoe UI",sans-serif;box-shadow:0 2px 8px rgba(0,0,0,.08)}'+
 '.rpcard small{display:block;color:#7a2e1d;font-weight:700;letter-spacing:.03em;text-transform:uppercase;font-size:12px}'+
-'.rpcard b{display:block;margin:4px 0 8px;font:700 18px Georgia,serif}'+
+'.rpcard b{display:block;margin:4px 0 8px;font:700 18px Georgia,serif;color:#2a2520}'+
 '.rpcard i,.rpall i{display:block;height:8px;border-radius:4px;background:#eadfca;overflow:hidden}.rpcard i span,.rpall i span{display:block;height:100%;background:linear-gradient(90deg,#c08a2e,#a8412b)}'+
 '.rpcard em{display:block;margin-top:6px;font-style:normal;color:#6b6158;font-size:14px}'+
 '.rpall{margin:10px 0 4px;font:600 14px -apple-system,"Segoe UI",sans-serif}.rpall i{height:10px;margin-top:5px;background:rgba(255,255,255,.35)}';
