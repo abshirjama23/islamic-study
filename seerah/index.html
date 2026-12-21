@@ -1152,7 +1152,8 @@ function ask(box,it,kind,cb,timed){var done=false,fast=/-fast$/.test(kind)||time
 function readIds(){return flat.filter(function(i){return S.read[i]})}
 function due(){var n=Date.now(),m=M();return items().filter(function(x){return m[x.key]&&m[x.key].d<=n})}
 function freshList(){var R={},m=M();readIds().forEach(function(i){R[i]=1});var f=items().filter(function(x){return R[x.l]&&!m[x.key]});
-  return f.sort(function(a,b){return a.o2-b.o2||('veq'.indexOf(a.t)-'veq'.indexOf(b.t))})}
+  f.sort(function(a,b){return a.o2-b.o2});var by={v:[],q:[],e:[]};f.forEach(function(x){by[x.t].push(x)});var out=[];
+  while(by.v.length||by.q.length||by.e.length)['q','v','e'].forEach(function(t){if(by[t].length)out.push(by[t].shift())});return out}
 function stats(){var m=M(),c=[0,0,0,0];Object.keys(m).forEach(function(k){var l=m[k].lv;if(l>=1)c[0]++;if(l>=3)c[1]++;if(l>=5)c[2]++;if(l>=7)c[3]++});return c}
 function hub(){var A=items(),d=due(),per=S.mgn||12,tn=(S.mgd||{})[day()]||0,f=freshList().slice(0,Math.max(0,per-tn)),c=stats(),rd=readIds().length,sp=S.mgsp||{};
   app.innerHTML='<nav class="bar"><a href="#">← Home</a><span class="crumb">Mastery gym</span></nav><article class="band"><div class="wrap">'+
@@ -1163,7 +1164,7 @@ function hub(){var A=items(),d=due(),per=S.mgn||12,tn=(S.mgd||{})[day()]||0,f=fr
   '<button class="ghost" id="mgsp" '+(c[1]>=8?'':'disabled')+'>60-second sprint'+(sp.b?' · best '+sp.b:'')+'</button></div>'+
   '<p class="mgm">The sprint measures how automatic you are: as many right answers as you can in 60 seconds, on items you already know. Walking-level knowledge is fast <i>and</i> right. '+(c[1]<8?'It opens once 8 items reach "can produce".':'')+'</p>'+
   '<label class="mgm">New items a day <select id="mgper">'+[6,12,20,30].map(function(n){return'<option '+(n==per?'selected':'')+'>'+n+'</option>'}).join('')+'</select></label>'+
-  '<h3>By lesson</h3>'+readIds().slice(-30).reverse().map(function(id){var its=A.filter(function(x){return x.l===id}),a=its.filter(function(x){return lvOf(x)>=7}).length,s=its.filter(function(x){return lvOf(x)>=1}).length;return its.length?'<p><a href="#mg-l-'+id+'">'+E(D.L[id].t)+'</a><br><span class="mgm">'+s+' of '+its.length+' started · '+a+' automatic</span><span class="mgbar" style="display:block"><i style="width:'+P(a,its.length)+'%"></i></span></p>':''}).join('')+
+  '<p class="mgm">Each lesson also ends with <b>Say what you learnt</b>: you explain it out loud before the next one opens. <a href="#say-set">Claude marking'+(localStorage.getItem('say_claude_key')?' (on)':' (off)')+'</a></p>'+'<h3>By lesson</h3>'+readIds().slice(-30).reverse().map(function(id){var its=A.filter(function(x){return x.l===id}),a=its.filter(function(x){return lvOf(x)>=7}).length,s=its.filter(function(x){return lvOf(x)>=1}).length;return its.length?'<p><a href="#mg-l-'+id+'">'+E(D.L[id].t)+'</a><br><span class="mgm">'+s+' of '+its.length+' started · '+a+' automatic</span><span class="mgbar" style="display:block"><i style="width:'+P(a,its.length)+'%"></i></span></p>':''}).join('')+
   '</div></article>';
   document.getElementById('mgper').onchange=function(e){S.mgn=+e.target.value;sv();hub()};
   document.getElementById('mggo').onclick=function(){run(sh(d).slice(0,40),f)};document.getElementById('mgsp').onclick=sprint;scrollTo(0,0)}
@@ -1174,7 +1175,7 @@ function run(dueL,fresh,title){var q=[],newK={};fresh.forEach(function(x){newK[x
   function next(){if(i>=q.length)return end();var it=q[i],lv=Math.max(0,lvOf(it)),k=resolve(it,kindOf(it,lv));
     app.innerHTML='<nav class="bar"><a href="#mg">← Mastery gym</a><span class="crumb">'+(title?E(title)+' · ':'')+(i+1)+' / '+q.length+'</span></nav><div class="prog"><span style="width:'+P(i,q.length)+'%"></span></div><div class="band"><div class="wrap"><div class="mgtop"><span>'+(lvOf(it)<0?'New · ':'')+'Stage: '+NAMES[Math.max(1,lv)]+' · '+({v:'Term',q:'Idea',e:'Proof text'})[it.t]+'</span><span>'+(streak>1?'<b>🔥 '+streak+' in a row</b>':'')+'</span></div><div id="mgq"></div><p class="mgm" style="margin-top:14px">From: '+E(D.L[it.l].t)+'</p></div></div>';
     ask(document.getElementById('mgq'),it,k,function(good){tot++;if(good){ok++;streak++;best=Math.max(best,streak);xp(2)}else streak=0;
-      if(!missed[it.key]){var before=lvOf(it);var nl=grade(it,good);if(newK[it.key]){S.mgd=S.mgd||{};S.mgd[day()]=(S.mgd[day()]||0)+1;delete newK[it.key];sv()}if(good&&nl>before)ups++}
+      if(!missed[it.key]){var before=lvOf(it);var nl=grade(it,good);if(newK[it.key]){S.mgd=S.mgd||{};S.mgd[day()]=(S.mgd[day()]||0)+1;delete newK[it.key];sv();if(good)q.splice(Math.min(q.length,i+5),0,it)}if(good&&nl>before)ups++}
       if(!good){missed[it.key]=1;q.splice(Math.min(q.length,i+4),0,it)}i++;next()});scrollTo(0,0)}
   function end(){app.innerHTML='<nav class="bar"><a href="#mg">← Mastery gym</a></nav><div class="band"><div class="wrap"><h1>Done</h1><div class="mgs"><div><b>'+P(ok,tot)+'%</b>accuracy</div><div><b>'+ok+'/'+tot+'</b>right</div><div><b>'+best+'</b>best streak</div><div><b>'+ups+'</b>stages up</div></div><p>Anything you missed came back until you got it and will return sooner. '+stats()[3]+' items are now automatic.</p><div class="next"><a class="btn" href="#mg">Back to the gym</a></div></div></div>'}
   if(!q.length){hub();return}next()}
@@ -1190,18 +1191,103 @@ function sprint(){var known=items().filter(function(x){return lvOf(x)>=3}),score
   if(!known.length)return hub();next()}
 function lessonDeck(id){var its=items().filter(function(x){return x.l===id});if(!its.length)return hub();var m=M(),n=Date.now();
   run(its.filter(function(x){return!m[x.key]||m[x.key].d<=n||m[x.key].lv<3}),[],D.L[id].t)}
-window.mgRoute=function(h){ITEMS=null;if(h==='mg')return hub();var m=h.match(/^mg-l-(.+)$/);if(m&&D.L[m[1]])return lessonDeck(m[1]);return hub()};
+// ---- "Say what you learnt": explain the lesson out loud before the next one unlocks ----
+var SK='say_claude_key';
+css.textContent+='.say{margin:26px 0 10px;padding:16px;border:2px solid var(--lap);border-radius:16px;background:var(--lap2)}.say h3{margin-top:0}.say textarea{width:100%;box-sizing:border-box;min-height:150px;font:16px/1.5 Inter,sans-serif;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}'+
+'.saymic{font-size:17px}.saymic.on{background:var(--red);color:#fff}.sayr{margin-top:12px}.sayr ul{margin:6px 0 12px 18px;padding:0}.sayr li{margin:4px 0}.sayr h4{margin:14px 0 4px;font:700 15px Inter,sans-serif}.sayok{color:var(--ok)}.sayno{color:var(--red)}'+
+'.saylock{opacity:.55}.saybig{font:700 30px Inter,sans-serif}.sayset input{width:100%;box-sizing:border-box;padding:10px;border-radius:10px;border:1px solid var(--line);font:15px monospace;background:var(--bg);color:var(--ink)}';
+function txt(h){var d=document.createElement('div');d.innerHTML=h||'';d.querySelectorAll('script,style').forEach(function(x){x.remove()});return d.textContent.replace(/\s+/g,' ').trim()}
+var STOP={};('the a an and or of to in on for is are was were be been being it its this that these those with as by at from but not no so if then than which who whom what when where why how all any some can could would should may might must will shall do does did done has have had he she they them his her their our we you your i me my one also only such into about over under more most other there here very just upon because while both each between through during after before same own out up down off again even ever every many much made make makes said says say like well yet both neither either whose whether lesson').split(' ').forEach(function(w){STOP[w]=1});
+function stem(w){w=w.toLowerCase().replace(/[^a-z\u0600-\u06ff']/g,'').replace(/'s$/,'');if(/[\u0600-\u06ff]/.test(w))return bare(w).replace(/^ال/,'');return w.replace(/(ically|ation|ments?|ness|ings?|edly|ies|ied|ed|es|ly|s)$/,'')}
+function toks(s){return String(s).split(/[\s,.;:!?()\[\]"“”'‘’\/—–-]+/).map(stem).filter(function(w){return w.length>=4&&!STOP[w]})}
+function points(id){var l=D.L[id],p=[];(l.q||[]).forEach(function(q){if(q&&q[1]&&q[1][q[2]]!=null)p.push({q:q[0],a:q[1][q[2]]})});
+  if(!p.length)(l.v||[]).forEach(function(v){p.push({q:'What is '+v[0]+'?',a:v[1]})});return p}
+function localCheck(id,said){var have={},words=said.trim().split(/\s+/).filter(Boolean).length;toks(said).forEach(function(w){have[w]=1});
+  var pts=points(id).map(function(p){var t=toks(p.a).filter(function(w,i,a){return a.indexOf(w)===i});if(!t.length)t=toks(p.q);var hit=t.filter(function(w){return have[w]}).length;return{p:p,ok:t.length?hit/t.length>=0.5:false}});
+  var got=pts.filter(function(x){return x.ok}).length,need=Math.max(40,Math.min(120,Math.round(txt(D.L[id].b).split(' ').length/12)));
+  return{pts:pts,got:got,tot:pts.length,words:words,need:need,pass:words>=need&&(!pts.length||got/pts.length>=0.6)}}
+function sayState(id){S.say=S.say||{};return S.say[id]=S.say[id]||{p:0,n:0,b:0}}
+function prompt4(id,said){var l=D.L[id];return'You are a strict but kind teacher checking whether a student has really understood a lesson, from a transcript of them explaining it out loud in their own words. The transcript comes from speech-to-text, so ignore misspellings and misheard Arabic terms; judge the ideas.\n\nRules:\n- Judge ONLY against the lesson text below. Do not add rulings, quotes, hadith, references or scholars that are not in it. Never invent a quote, hadith number or source.\n- Where the lesson reports a difference of opinion, the student passes if they report it fairly; they need not pick a side.\n- "pass" only if they gave the main point of the lesson, most of the key points, and made no serious error. A vague summary does not pass.\n- corrections: things they said that the lesson contradicts or that are inaccurate: quote what they said, then what the lesson says.\n- missing: key points from the lesson they left out, each in one short sentence.\n- deepen: 1-3 ways to understand the topic more deeply (a link between ideas, the reason behind a ruling, the strongest objection and its answer) drawn from the lesson.\n- speaking: 1-3 tips on how they explained it (structure, precision of terms, evidence before claim, filler, confidence). You only have text, so do not comment on pronunciation or accent.\n- next_try: one sentence telling them exactly what to add next time.\n- Plain English, short sentences, at most 4 items per list. Score 0-100.\n\nLESSON TITLE: '+l.t+'\nLESSON TEXT:\n'+txt(l.b).slice(0,16000)+'\n\nKEY POINTS (from the lesson quiz):\n'+points(id).map(function(p,i){return(i+1)+'. '+p.q+' -> '+p.a}).join('\n')+'\n\nSTUDENT EXPLANATION (transcript):\n'+said}
+var SCHEMA={type:'object',properties:{verdict:{type:'string',enum:['pass','not_yet']},score:{type:'integer'},understood:{type:'array',items:{type:'string'}},missing:{type:'array',items:{type:'string'}},
+  corrections:{type:'array',items:{type:'object',properties:{you_said:{type:'string'},actually:{type:'string'}},required:['you_said','actually'],additionalProperties:false}},
+  deepen:{type:'array',items:{type:'string'}},speaking:{type:'array',items:{type:'string'}},next_try:{type:'string'}},
+  required:['verdict','score','understood','missing','corrections','deepen','speaking','next_try'],additionalProperties:false};
+async function askClaude(pr){var key=localStorage.getItem(SK);
+  if(!key){var smp=null;try{smp=typeof SAMPLE!=='undefined'&&SAMPLE?SAMPLE:await window.claude.use('sample')}catch(e){}if(!smp)return null;
+    var r=await smp([{role:'user',content:pr+'\n\nReply with ONLY a JSON object with keys verdict ("pass" or "not_yet"), score, understood, missing, corrections (array of {you_said, actually}), deepen, speaking, next_try.'}],{modelTier:'complex',cache:false});
+    return JSON.parse(r.text.slice(r.text.indexOf('{'),r.text.lastIndexOf('}')+1))}
+  async function go(fb){var body={model:'claude-opus-5-5',max_tokens:8000,output_config:{effort:'medium',format:{type:'json_schema',schema:SCHEMA}},messages:[{role:'user',content:pr}]};
+    var h={'content-type':'application/json','Authorization':'Bearer '+key,'anthropic-version':'2026-10-21','anthropic-dangerous-direct-browser-access':'true'};
+    if(fb){body.fallbacks='default';h['anthropic-beta']='server-side-fallback-2026-07-01'}
+    var res=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:h,body:JSON.stringify(body)});var j=await res.json().catch(function(){return{}});
+    if(!res.ok){var e=new Error((j.error&&j.error.message)||('HTTP '+res.status));e.status=res.status;throw e}
+    if(j.stop_reason!=='end_turn'){throw new Error('Claude stopped early ('+j.stop_reason+')')}
+    var t=(j.content||[]).filter(function(b){return b.type==='text'}).map(function(b){return b.text}).join('');return JSON.parse(t)}
+  try{return await go(true)}catch(e){if(e.status===400&&/fallback|beta/i.test(e.message))return await go(false);throw e}}
+function li(a){return a&&a.length?'<ul>'+a.map(function(x){return'<li>'+E(x)+'</li>'}).join('')+'</ul>':''}
+function lockNext(id){var b=document.getElementById('done');if(!b)return;var st=sayState(id);
+  if(st.p){b.disabled=false;b.classList.remove('saylock');if(b.dataset.t)b.textContent=b.dataset.t;return}
+  if(!b.dataset.t)b.dataset.t=b.textContent;b.disabled=true;b.classList.add('saylock');b.textContent='🔒 Explain it first (below)'}
+function sayBox(id,host){var st=sayState(id),hasKey=!!localStorage.getItem(SK),SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  var sec=document.createElement('section');sec.className='say';sec.id='say';
+  sec.innerHTML='<h3>Say what you learnt'+(st.p?' <span class="sayok">✓ passed</span>':'')+'</h3>'+
+   '<p>Before the next lesson opens, explain this one out loud in your own words, as if teaching a friend: the main point, the evidence, who holds which view and why. No notes. Tap the box, then the <b>🎤 on your keyboard</b>, and talk.</p>'+
+   '<textarea id="sayt" placeholder="Tap here, then the microphone on your keyboard, and explain the lesson…">'+E(st.last||'')+'</textarea>'+
+   '<p class="mgm" id="saywc"></p><div class="next">'+(SR?'<button class="ghost saymic" id="saymic">🎤 Speak</button>':'')+'<button id="saygo">Check me</button></div>'+
+   '<p class="mgm">'+(hasKey?'Marked by Claude (about 3 to 6 US cents a check, on your own key). ':'Checked on your phone against the lesson\'s key points. For full feedback from Claude on what you got wrong and how you explain, <a href="#say-set">add your Claude key</a> or use the button that appears after checking. ')+'Attempts: '+st.n+(st.b?' · best '+st.b+'%':'')+'</p><div class="sayr" id="sayr"></div>';
+  host.parentNode.insertBefore(sec,host);lockNext(id);
+  var ta=sec.querySelector('#sayt'),wc=sec.querySelector('#saywc'),need=localCheck(id,'').need;
+  function count(){var n=ta.value.trim().split(/\s+/).filter(Boolean).length;wc.textContent=n+' words'+(n<need?' · aim for at least '+need:'')}ta.oninput=count;count();
+  if(SR){var rec=null,mb=sec.querySelector('#saymic'),base='';mb.onclick=function(){if(rec){rec.stop();return}
+    try{rec=new SR()}catch(e){mb.remove();return}rec.lang=(document.documentElement.lang||'en')=='ar'?'en-GB':'en-GB';rec.continuous=true;rec.interimResults=true;base=ta.value?ta.value.trim()+' ':'';
+    rec.onresult=function(ev){var s='';for(var i=0;i<ev.results.length;i++)s+=ev.results[i][0].transcript;ta.value=base+s;count()};
+    rec.onerror=function(ev){if(/not-allowed|service-not-allowed/.test(ev.error)){mb.remove();wc.textContent='This app can\'t open the microphone directly here: use the 🎤 on your keyboard instead.'}};
+    rec.onend=function(){rec=null;mb.classList.remove('on');mb.textContent='🎤 Speak'};
+    try{rec.start();mb.classList.add('on');mb.textContent='■ Stop'}catch(e){mb.remove()}}}
+  sec.querySelector('#saygo').onclick=async function(){var said=ta.value.trim(),out=sec.querySelector('#sayr'),btn=this;if(said.split(/\s+/).length<8){out.innerHTML='<p class="sayno">Say a bit more first: explain the whole lesson.</p>';return}
+    st.n++;st.last=said;sv();var lc=localCheck(id,said),ai=null,err='';btn.disabled=true;out.innerHTML='<p class="mgm">Checking…</p>';
+    try{ai=await askClaude(prompt4(id,said))}catch(e){err=e.message||'error'}btn.disabled=false;
+    var pass,score,h='';
+    if(ai){pass=String(ai.verdict).toLowerCase()==='pass';score=Math.max(0,Math.min(100,+ai.score||0));
+      h='<div class="saybig '+(pass?'sayok':'sayno')+'">'+(pass?'✓ You\'ve got it':'Not yet')+' · '+score+'%</div>'+
+       (ai.understood.length?'<h4>What you got right</h4>'+li(ai.understood):'')+
+       (ai.corrections.length?'<h4>You said this, but it is this</h4><ul>'+ai.corrections.map(function(c){return'<li>You said: <i>'+E(c.you_said)+'</i><br>Actually: <b>'+E(c.actually)+'</b></li>'}).join('')+'</ul>':'')+
+       (ai.missing.length?'<h4>You left out</h4>'+li(ai.missing):'')+(ai.deepen.length?'<h4>Understand it more deeply</h4>'+li(ai.deepen):'')+
+       (ai.speaking.length?'<h4>How you explained it</h4>'+li(ai.speaking):'')+(ai.next_try?'<p><b>Next try:</b> '+E(ai.next_try)+'</p>':'')}
+    else{pass=lc.pass;score=lc.tot?Math.round(100*lc.got/lc.tot):0;
+      h=(err?'<p class="sayno">Claude could not mark this ('+E(err)+'). Checked on the phone instead.</p>':'')+
+       '<div class="saybig '+(pass?'sayok':'sayno')+'">'+(pass?'✓ Passed':'Not yet')+' · '+lc.got+' of '+lc.tot+' key points</div>'+
+       (lc.words<lc.need?'<p class="sayno">Only '+lc.words+' words: explain more fully (at least '+lc.need+').</p>':'')+
+       (lc.pts.some(function(x){return x.ok})?'<h4>You covered</h4><ul>'+lc.pts.filter(function(x){return x.ok}).map(function(x){return'<li>'+E(x.p.a)+'</li>'}).join('')+'</ul>':'')+
+       (lc.pts.some(function(x){return!x.ok})?'<h4>You did not mention</h4><ul>'+lc.pts.filter(function(x){return!x.ok}).map(function(x){return'<li>'+E(x.p.q)+' <b>'+E(x.p.a)+'</b></li>'}).join('')+'</ul>':'')+
+       '<p class="mgm">The phone check only looks for the key ideas in your words. It cannot tell if you said something wrong.</p>'+
+       '<div class="next"><button class="ghost" id="saycl">Get full feedback from Claude</button></div><textarea id="saypr" rows="4" readonly hidden></textarea>'}
+    st.b=Math.max(st.b||0,score);if(pass&&!st.p){st.p=1;xp(10)}sv();out.innerHTML=h;lockNext(id);
+    if(pass)out.insertAdjacentHTML('beforeend','<div class="next"><button id="saynx">Next lesson →</button></div>'),document.getElementById('saynx').onclick=function(){document.getElementById('done').click()};
+    var cl=document.getElementById('saycl');if(cl)cl.onclick=async function(){var t=prompt4(id,said)+'\n\nGive your verdict (PASS or NOT YET), then each list under a heading.',pr=document.getElementById('saypr');
+      try{await navigator.clipboard.writeText(t);cl.textContent='Copied: paste it into Claude ✓';window.open('https://claude.ai/new','_blank')}catch(e){pr.hidden=false;pr.value=t;pr.focus();pr.select();cl.textContent='Copy the text below and paste it into Claude'}};
+    out.scrollIntoView({block:'start',behavior:'smooth'})}}
+function saySettings(){var k=localStorage.getItem(SK)||'';
+  app.innerHTML='<nav class="bar"><a href="javascript:history.back()">← Back</a><span class="crumb">Claude marking</span></nav><div class="band"><div class="wrap sayset"><h1>Claude marking</h1>'+
+  '<p>Without a key, "Say what you learnt" is checked on your phone: it sees which key ideas you mentioned, but it cannot tell you what you got wrong or how to explain better. With your own Claude API key, Claude reads your explanation against the lesson and tells you what you got right, what you said wrongly and what it actually is, what you left out, how to understand it more deeply, and how to explain it better.</p>'+
+  '<p><b>Cost:</b> it is paid per use on your Claude Console account (separate from a Claude.ai plan), roughly 3 to 6 US cents a check with Claude Opus 5.5. Set a monthly spend limit in the Console.</p>'+
+  '<p><b>Getting a key:</b> sign in at platform.claude.com, add credit, then create an API key. Paste it here yourself. It is kept only on this phone, shared by all the study apps on this site, and sent only to Anthropic.</p>'+
+  '<p><input id="sayk" type="password" autocomplete="off" placeholder="sk-ant-…" value="'+E(k)+'"></p><div class="next"><button id="saysv">Save</button>'+(k?'<button class="ghost" id="sayrm">Remove key</button>':'')+'</div><p class="mgm" id="saymsg"></p></div></div>';
+  document.getElementById('saysv').onclick=function(){var v=document.getElementById('sayk').value.trim();if(v)localStorage.setItem(SK,v);else localStorage.removeItem(SK);document.getElementById('saymsg').textContent=v?'Saved on this phone.':'Removed.'};
+  var rm=document.getElementById('sayrm');if(rm)rm.onclick=function(){localStorage.removeItem(SK);saySettings()};scrollTo(0,0)}
+
+window.mgRoute=function(h){if(h==='say-set')return saySettings();ITEMS=null;if(h==='mg')return hub();var m=h.match(/^mg-l-(.+)$/);if(m&&D.L[m[1]])return lessonDeck(m[1]);return hub()};
 // home card + a button at the end of each lesson
 function deco(){var ap=document.getElementById('app');if(!ap||!D)return;var h=location.hash.slice(1);
   if(!h||/^lv\d+$/.test(h)){var hdr=ap.querySelector('header.top .wrap');if(hdr&&!hdr.querySelector('.mgcard')){var d=due().length,c=stats(),a=document.createElement('a');a.className='mgcard';a.href='#mg';
     a.innerHTML='<b>Mastery gym'+(d?' · '+d+' to review':'')+'</b>Drill what you have read until it is automatic: terms, proof texts and ideas, tested and spaced. '+c[3]+' items automatic.';var cont=hdr.querySelector('a.btn.cont');if(cont&&cont.nextSibling)hdr.insertBefore(a,cont.nextSibling);else hdr.appendChild(a)}}
-  var lm=h.match(/^(?:l|r)-(.+)$/);if(lm&&D.L[lm[1]]){var nx=ap.querySelector('article .next');if(nx&&!nx.querySelector('.mglk')){var its=items().filter(function(x){return x.l===lm[1]}).length;if(its){var b=document.createElement('a');b.className='btn ghost mglk';b.href='#mg-l-'+lm[1];b.textContent='Lock it in ('+its+')';nx.insertBefore(b,nx.firstChild)}}}}
+  var sl=h.match(/^l-(.+)$/);if(sl&&D.L[sl[1]]&&!ap.querySelector('#say')){var dn=ap.querySelector('#done');if(dn&&dn.parentNode&&(D.L[sl[1]].q||D.L[sl[1]].v||[]).length)sayBox(sl[1],dn.parentNode)}var lm=h.match(/^(?:l|r)-(.+)$/);if(lm&&D.L[lm[1]]){var nx=ap.querySelector('article .next');if(nx&&!nx.querySelector('.mglk')){var its=items().filter(function(x){return x.l===lm[1]}).length;if(its){var b=document.createElement('a');b.className='btn ghost mglk';b.href='#mg-l-'+lm[1];b.textContent='Lock it in ('+its+')';nx.insertBefore(b,nx.firstChild)}}}}
 var dt=null;new MutationObserver(function(){clearTimeout(dt);dt=setTimeout(deco,60)}).observe(document.getElementById('app')||document.body,{childList:true});
 })();
 
 function route(){
   const h=location.hash.slice(1);
-  if(h.startsWith('mg')&&window.mgRoute)return mgRoute(h);
+  if((h.startsWith('mg')||h=='say-set')&&window.mgRoute)return mgRoute(h);
   if(h.startsWith('l-'))return ST(h.slice(2))?stepLesson(h.slice(2)):lesson(h.slice(2));
   if(h.startsWith('r-'))return lesson(h.slice(2));
   if(h.startsWith('t-'))return test(h.slice(2));
@@ -1236,6 +1322,6 @@ fetch('data/s.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{D=d;flat=D.le
 </script>
 <style>body{padding-bottom:calc(78px + env(safe-area-inset-bottom))}#tbk{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom));z-index:99;padding:12px 18px;border-radius:26px;background:#1f1a16;color:#fff;border:0;font:600 16px -apple-system,'Segoe UI',sans-serif;box-shadow:0 4px 16px rgba(0,0,0,.28)}</style><button id='tbk' type='button'>&#8962; All apps</button><script>(function(){var b=document.getElementById('tbk'),m='h';function u(){var h=location.hash;m=(h&&h!=='#'&&!/^#lv\d+$/.test(h))?'t':'h';b.innerHTML=m==='t'?'&#9776; Topics':'&#8962; All apps';b.setAttribute('aria-label',m==='t'?'Back to all topics':'Back to all apps')}b.onclick=function(){if(m==='h'){location.href='../';return}var a=document.querySelector('nav.bar a[href^="#"]');var t=a?a.getAttribute('href'):'#';if(t==='#'||t===''){location.hash='';window.scrollTo(0,0)}else location.hash=t};addEventListener('hashchange',u);u()})()</script>
 <script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');</script>
-<script src="extras.js?v17-2026-12-20" data-app="seerah"></script>
+<script src="extras.js?v18-2026-12-20" data-app="seerah"></script>
 </body>
 </html>
