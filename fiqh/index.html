@@ -184,6 +184,7 @@ ul.sum{font-size:18px;line-height:1.6}
 </head>
 <body>
 <div id="app"><div class="band"><div class="wrap"><p>Loading the course…</p></div></div></div>
+<script src="resume.js?v24-2026-12-21" data-app="fiqh" data-name="Fiqh" data-key="fq1"></script>
 <script>
 {
 const app=document.getElementById('app');
@@ -1109,7 +1110,7 @@ function kindOf(it,lv){
   return['emean','eref','order','gap','recite','eref-fast','recite','eref-fast'][Math.max(0,lv)]}
 function resolve(it,k){if(k==='mix')k=sh(['mean-fast','term','spell','say'])[0];if(k==='spell'&&clus(bare(it.x).replace(/\s+/g,'')).length>14)k='term';return k}
 function pool(it,n,f){var A=items().filter(function(x){return x.t===it.t&&x.key!==it.key&&(!f||f(x))});var near=A.filter(function(x){return Math.abs(x.o2-it.o2)<=12});return sh(near).concat(sh(A)).filter(function(x,i,a){return a.indexOf(x)===i}).slice(0,n)}
-var TT=null;function clock(sec,out){clearTimeout(TT);var b=document.querySelector('.mgtime i');if(!b)return;b.style.transition='none';b.style.width='100%';requestAnimationFrame(function(){requestAnimationFrame(function(){b.style.transition='width '+sec+'s linear';b.style.width='0%'})});TT=setTimeout(out,sec*1000)}
+var TT=null;function clock(sec,out){clearTimeout(TT);var b=document.querySelector('.mgtime i');if(!b)return;b.style.transition='none';b.style.width='100%';requestAnimationFrame(function(){requestAnimationFrame(function(){b.style.transition='width '+sec+'s linear';b.style.width='0%'})});TT=setTimeout(window.RZ?RZ.t(out):out,sec*1000)}
 addEventListener('hashchange',function(){clearTimeout(TT)});
 // ---- one question; cb(correct) ----
 function ask(box,it,kind,cb,timed){var done=false,fast=/-fast$/.test(kind)||timed;kind=kind.replace('-fast','');
@@ -1450,13 +1451,13 @@ function route(){
   if(h=='drill-ix'||h.startsWith('drill-ix-'))return ixDrill(h.slice(9));
   home();
 }
-addEventListener('hashchange',route);
-fetch('data/f.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{D=d;flat=D.levels.flatMap(lv=>lv.u.flatMap(u=>u.l));return getJ('steps').then(s=>{D.ST=s},()=>{})}).then(()=>route())
+RZ.init({get:()=>S,set:v=>{S=v},route:()=>route(),title:id=>D&&D.L[id]&&D.L[id].t,steps:id=>!!ST(id)});addEventListener('hashchange',()=>RZ.nav());
+fetch('data/f.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{D=d;flat=D.levels.flatMap(lv=>lv.u.flatMap(u=>u.l));return getJ('steps').then(s=>{D.ST=s},()=>{})}).then(()=>RZ.boot())
  .catch(()=>{app.innerHTML='<div class="band"><div class="wrap"><p>The course data could not load. Reload the page.</p></div></div>'});
 }
 </script>
 <style>body{padding-bottom:calc(78px + env(safe-area-inset-bottom))}#tbk{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom));z-index:99;padding:12px 18px;border-radius:26px;background:#1f1a16;color:#fff;border:0;font:600 16px -apple-system,'Segoe UI',sans-serif;box-shadow:0 4px 16px rgba(0,0,0,.28)}</style><button id='tbk' type='button'>&#8962; All apps</button><script>(function(){var b=document.getElementById('tbk'),m='h';function u(){var h=location.hash;m=(h&&h!=='#'&&!/^#lv\d+$/.test(h))?'t':'h';b.innerHTML=m==='t'?'&#9776; Topics':'&#8962; All apps';b.setAttribute('aria-label',m==='t'?'Back to all topics':'Back to all apps')}b.onclick=function(){if(m==='h'){location.href='../';return}var a=document.querySelector('nav.bar a[href^="#"]');var t=a?a.getAttribute('href'):'#';if(t==='#'||t===''){location.hash='';window.scrollTo(0,0)}else location.hash=t};addEventListener('hashchange',u);u()})()</script>
 <script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');</script>
-<script src="extras.js?v23-2026-12-20" data-app="fiqh"></script>
+<script src="extras.js?v24-2026-12-21" data-app="fiqh"></script>
 </body>
 </html>

@@ -191,6 +191,7 @@ ul.sum{font-size:18px;line-height:1.6}
 </head>
 <body>
 <div id="app"><div class="band"><div class="wrap"><p>Loading the course…</p></div></div></div>
+<script src="resume.js?v24-2026-12-21" data-app="arabic" data-name="Arabic for the Qur'an" data-key="ar1"></script>
 <script>
 {
 const app=document.getElementById('app');
@@ -1251,7 +1252,7 @@ function gKind(W,Q,SE,k,lv){const w=W.w[k],se=SE[k]||[];
   if(lv==5)return se[1]?'build-h':(se[0]?'build-e':'recall');
   if(lv==6)return se[1]?'build-h':'recall';
   return shuffle(['mean','recall','spell',w[3]?'gap':'spell',se[0]?'build-e':'recall',se[1]?'build-h':'recall',se.length?'trans':'recall',gCan()?'hear':'spell'])[0]}
-let GT=null;function gClock(sec,onOut){clearTimeout(GT);const bar=document.querySelector('.gtime i');if(!S.gch||!bar)return;bar.style.transition='none';bar.style.width='100%';requestAnimationFrame(()=>{bar.style.transition=`width ${sec}s linear`;bar.style.width='0%'});GT=setTimeout(onOut,sec*1000)}
+let GT=null;function gClock(sec,onOut){clearTimeout(GT);const bar=document.querySelector('.gtime i');if(!S.gch||!bar)return;bar.style.transition='none';bar.style.width='100%';requestAnimationFrame(()=>{bar.style.transition=`width ${sec}s linear`;bar.style.width='0%'});GT=setTimeout(RZ.t(onOut),sec*1000)}
 addEventListener('hashchange',()=>clearTimeout(GT));
 function gym(){Promise.all([WJ(),gSent()]).then(([W,SE])=>{gInit(W);const V=S.wg,now=Date.now(),due=gDue(),per=S.gnew||8,tn=(S.gnd||{})[today()]||0;
   const fresh=W.w.map((_,i)=>i).filter(i=>!V[i]&&(SE[i]||[]).length!==undefined).slice(0,Math.max(0,per-tn));
@@ -1386,7 +1387,7 @@ function kindOf(it,lv){
   return['emean','eref','order','gap','recite','eref-fast','recite','eref-fast'][Math.max(0,lv)]}
 function resolve(it,k){if(k==='mix')k=sh(['mean-fast','term','spell','say'])[0];if(k==='spell'&&clus(bare(it.x).replace(/\s+/g,'')).length>14)k='term';return k}
 function pool(it,n,f){var A=items().filter(function(x){return x.t===it.t&&x.key!==it.key&&(!f||f(x))});var near=A.filter(function(x){return Math.abs(x.o2-it.o2)<=12});return sh(near).concat(sh(A)).filter(function(x,i,a){return a.indexOf(x)===i}).slice(0,n)}
-var TT=null;function clock(sec,out){clearTimeout(TT);var b=document.querySelector('.mgtime i');if(!b)return;b.style.transition='none';b.style.width='100%';requestAnimationFrame(function(){requestAnimationFrame(function(){b.style.transition='width '+sec+'s linear';b.style.width='0%'})});TT=setTimeout(out,sec*1000)}
+var TT=null;function clock(sec,out){clearTimeout(TT);var b=document.querySelector('.mgtime i');if(!b)return;b.style.transition='none';b.style.width='100%';requestAnimationFrame(function(){requestAnimationFrame(function(){b.style.transition='width '+sec+'s linear';b.style.width='0%'})});TT=setTimeout(window.RZ?RZ.t(out):out,sec*1000)}
 addEventListener('hashchange',function(){clearTimeout(TT)});
 // ---- one question; cb(correct) ----
 function ask(box,it,kind,cb,timed){var done=false,fast=/-fast$/.test(kind)||timed;kind=kind.replace('-fast','');
@@ -1697,8 +1698,65 @@ function deco(){var ap=document.getElementById('app');if(!ap||!D)return;var h=lo
 var dt=null;new MutationObserver(function(){clearTimeout(dt);dt=setTimeout(deco,60)}).observe(document.getElementById('app')||document.body,{childList:true});
 })();
 
+// Word file for the practice partner ("study-bridge-v1"). Optional, and read-only towards progress:
+// it reads S to see which words were studied, and keeps what comes back in its own key (bridge:review).
+(function(){
+var BK='bridge:review',SC='study-bridge-v1',MAXF=3e6;
+function E(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function load(){try{var j=JSON.parse(localStorage.getItem(BK)||'null');if(j&&j.v===1&&j.i&&typeof j.i==='object')return j}catch(e){}return{v:1,i:{}}}
+function keep(R){try{localStorage.setItem(BK,JSON.stringify(R));return true}catch(e){return false}}
+function lem(t){return String(t||'').normalize('NFC').replace(/\u0671/g,'\u0627').replace(/\u0640/g,'').replace(/[\u064B-\u0650\u0652]+$/,'')}
+// the lessons leave the ل of "the" unmarked before moon letters (الهَمْزَةُ): the file writes its sukun, so every letter carries its mark
+function full(t){return String(t).replace(/(^|[\s(،]|[\s(][وفبك][َِ]|^[وفبك][َِ])ال(?=آ|[ء-ي][ً-ِْٰ])/g,'$1الْ')}
+// every studied word, in the shared format; roots only where the vowelled word matches the Quranic Arabic Corpus exactly
+function build(){return Promise.all([WJ(),gSent(),getJ('ayw').catch(function(){return null})]).then(function(r){var W=r[0].w,SE=r[1]||{},A=r[2],roots={},out=[],vw=S.vw||{},wg=S.wg||{};
+  if(A&&A.a)Object.keys(A.a).forEach(function(k){A.a[k].forEach(function(w){if(w.r&&w.l){var l=lem(w.l);(roots[l]=roots[l]||{})[w.r]=1}})});
+  function rt(ar){var x=roots[lem(ar.split(' \u2013 ')[0].trim())];x=x&&Object.keys(x);return x&&x.length===1?x[0]:''}
+  W.forEach(function(w,k){if(!vw[k]&&!(wg[k]&&wg[k].lv>=0))return;var se=(SE[k]||[])[0],o={id:'arabic:w:'+k,arabic:full(w[0]),english:w[1],source:"Common words of the Qur'an \u00b7 "+w[2]};
+    if(se){o.example=full(se.ar);o.meaning=se.en;if(se.n)o.extra=se.n}var q=w[2]==='Little words'?'':rt(w[0]);if(q)o.root=q;out.push(o)});
+  flat.forEach(function(id){if(!S.read[id])return;(D.L[id].v||[]).forEach(function(v,n){var o={id:'arabic:l:'+id+':'+n,arabic:full(v[0]),english:v[1],source:'Arabic lesson \u00b7 '+D.L[id].t},q=rt(v[0]);if(q)o.root=q;out.push(o)})});
+  return{schema:SC,items:out}})}
+function str(x,n){return typeof x==='string'?x.slice(0,n):''}
+// check a returned file; only the agreed fields are read, anything else in it is ignored
+function read(t){var j;try{j=JSON.parse(t)}catch(e){throw new Error('This file is not readable. Nothing was added.')}
+  if(!j||j.schema!==SC)throw new Error('This is not a practice partner file. Nothing was added.');if(!Array.isArray(j.results))throw new Error('This file has no results in it yet. Nothing was added.');
+  var it={},res=[],bad=0;(Array.isArray(j.items)?j.items:[]).slice(0,5000).forEach(function(x){if(x&&typeof x.id==='string'&&typeof x.arabic==='string'&&typeof x.english==='string')it[x.id]=x});
+  j.results.slice(0,20000).forEach(function(r){var d=r&&typeof r.date==='string'?Date.parse(r.date):NaN;if(!r||typeof r.id!=='string'||!/^(again|recalled)$/.test(r.result)||isNaN(d)||!(it[r.id]||/^arabic:[wl]:/.test(r.id))){bad++;return}
+    res.push({id:r.id.slice(0,120),a:r.result==='again',d:d,ms:Math.max(0,+r.ms||0),h:Math.max(0,Math.round(+r.hints||0))})});
+  res.sort(function(a,b){return a.d-b.d});return{items:it,res:res,bad:bad}}
+function merge(f,mine){var R=load(),know={},add={},off=0,dup=0;mine.items.forEach(function(x){know[x.id]=x});
+  f.res.forEach(function(r){var x=know[r.id]||f.items[r.id];if(!x)return;var o=R.i[r.id];if(o&&o.d>=r.d){dup++;return}
+    if(!o){if(!r.a)return;o=R.i[r.id]={n:0}}o.ar=str(x.arabic,200);o.en=str(x.english,300);o.src=str(x.source,200);o.ex=str(x.example,400);o.me=str(x.meaning,400);o.d=r.d;o.ms=r.ms;o.h=r.h;
+    if(r.a){o.n++;o.on=1;add[r.id]=1}else{if(o.on)off++;o.on=0;delete add[r.id]}});
+  return{R:R,added:Object.keys(add).length,off:off,dup:dup}}
+function list(R){return Object.keys(R.i).filter(function(k){return R.i[k].on}).sort(function(a,b){return R.i[b].n-R.i[a].n||R.i[b].d-R.i[a].d})}
+function share(txt){var name='arabic-words.json',f=null;try{f=new File([txt],name,{type:'application/json'})}catch(e){}
+  if(f&&/iPhone|iPad/.test(navigator.userAgent)&&navigator.canShare&&navigator.canShare({files:[f]}))return navigator.share({files:[f]}).then(function(){return'Shared.'},function(e){if(e&&e.name==='AbortError')return'Not shared.';throw e});
+  var a=document.createElement('a'),u=URL.createObjectURL(new Blob([txt],{type:'application/json'}));a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000);return Promise.resolve('Saved as '+name+'.')}
+window.brRoute=function(){app.innerHTML='<nav class="bar"><a href="#words">\u2190 Words</a><span class="crumb">Practice partner</span></nav><article class="band"><div class="wrap"><p>Loading\u2026</p></div></article>';
+  build().then(function(B){var R=load(),L=list(R);
+    app.innerHTML='<nav class="bar"><a href="#words">\u2190 Words</a><span class="crumb">Practice partner</span></nav><article class="band"><div class="wrap"><h1>Practice partner</h1>'+
+     '<p>Take the words you have already studied to your practice partner, then bring back the ones you missed. The file holds only words, meanings, examples and roots: no name, no scores, nothing you typed or said.</p>'+
+     '<div class="next"><button id="brx" '+(B.items.length?'':'disabled')+'>Save my '+B.items.length+' studied words</button><button class="ghost" id="bri">Bring back results</button><input type="file" id="brf" accept=".json,application/json" hidden></div>'+
+     '<p class="meta" id="brm" role="status">'+(B.items.length?'':'Study a few words first.')+'</p><h2>Words to review ('+L.length+')</h2><p class="meta">A separate list. It does not change your progress, stages or review dates.</p><div id="brl"></div></div></article>';
+    var $=function(i){return document.getElementById(i)},say=function(t){$('brm').textContent=t};
+    function draw(){R=load();L=list(R);app.querySelector('h2').textContent='Words to review ('+L.length+')';$('brl').innerHTML=L.length?L.map(function(k){var o=R.i[k];return'<div class="card" data-k="'+E(k)+'"><div class="wbig" lang="ar" dir="rtl">'+E(o.ar)+'</div>'+(o.ex?'<p class="mqa">'+E(o.ex)+'</p>':'')+
+       '<div class="brb" hidden><p class="pot">'+E(o.en)+'</p>'+(o.me?'<p>'+E(o.me)+'</p>':'')+'<p class="meta">'+E(o.src)+' \u00b7 missed '+o.n+' time'+(o.n===1?'':'s')+'</p></div><div class="next"><button class="brs">Show meaning</button><button class="ghost brk" hidden>I know it now</button></div></div>'}).join(''):'<p>Nothing to review. Words you miss with your practice partner will appear here.</p>';
+      $('brl').querySelectorAll('.card').forEach(function(c){c.querySelector('.brs').onclick=function(){c.querySelector('.brb').hidden=false;this.hidden=true;c.querySelector('.brk').hidden=false};c.querySelector('.brk').onclick=function(){var Q=load();if(Q.i[c.dataset.k])Q.i[c.dataset.k].on=0;keep(Q);draw()}})}
+    draw();
+    $('brx').onclick=function(){share(JSON.stringify(B,null,1)).then(say,function(){say('Could not save the file here.')})};
+    $('bri').onclick=function(){$('brf').click()};
+    $('brf').onchange=function(e){var f=e.target.files[0];e.target.value='';if(!f)return;if(f.size>MAXF)return say('This file is too large. Nothing was added.');
+      f.text().then(function(t){var p=read(t),m=merge(p,B);if(!keep(m.R))throw new Error('There is no space to save this on the phone. Nothing was added.');draw();
+        say(m.added+' word'+(m.added===1?'':'s')+' to review.'+(m.off?' '+m.off+' cleared because you remembered '+(m.off===1?'it':'them')+' since.':'')+(m.dup?' '+m.dup+' already brought in before.':'')+(p.bad?' '+p.bad+' line'+(p.bad===1?'':'s')+' could not be read.':''))}).catch(function(x){say(x.message||'This file could not be read. Nothing was added.')})};
+    scrollTo(0,0)}).catch(function(){app.querySelector('.wrap').innerHTML='<p>The word lists could not load. Try again.</p>'})};
+// a quiet link at the bottom of the Words screen
+new MutationObserver(function(){if(location.hash!=='#words'||app.querySelector('.brln'))return;var g=app.querySelector('#wgo'),w=g&&g.closest('.wrap');if(!w)return;var p=document.createElement('p');p.className='brln';p.innerHTML='<a href="#bridge">Practice partner: take your words out, bring missed words back</a>'+(list(load()).length?' \u00b7 '+list(load()).length+' to review':'');w.appendChild(p)}).observe(app,{childList:true});
+})();
+
 function route(){
   const h=location.hash.slice(1);
+  if(h=='bridge')return brRoute();
   if((h.startsWith('mg')||h=='say-set'||h=='ab'||h.startsWith('ab-'))&&window.mgRoute)return mgRoute(h);
   if(h.startsWith('l-'))return ST(h.slice(2))?stepLesson(h.slice(2)):lesson(h.slice(2));
   if(h.startsWith('r-'))return lesson(h.slice(2));
@@ -1735,14 +1793,14 @@ function route(){
   if(h=='drill-ix'||h.startsWith('drill-ix-'))return ixDrill(h.slice(9));
   home();
 }
-addEventListener('hashchange',route);
-fetch('data/ar.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{D=d;trimCourse();flat=D.levels.flatMap(lv=>lv.u.flatMap(u=>u.l));return getJ('steps').then(s=>{D.ST=s},()=>{})}).then(()=>route())
+RZ.init({get:()=>S,set:v=>{S=v},route:()=>route(),title:id=>D&&D.L[id]&&D.L[id].t,steps:id=>!!ST(id)});addEventListener('hashchange',()=>RZ.nav());
+fetch('data/ar.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{D=d;trimCourse();flat=D.levels.flatMap(lv=>lv.u.flatMap(u=>u.l));return getJ('steps').then(s=>{D.ST=s},()=>{})}).then(()=>RZ.boot())
  .catch(()=>{app.innerHTML='<div class="band"><div class="wrap"><p>The course data could not load. Reload the page.</p></div></div>'});
 }
 </script>
 <style>body{padding-bottom:calc(78px + env(safe-area-inset-bottom))}#tbk{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom));z-index:99;padding:12px 18px;border-radius:26px;background:#1f1a16;color:#fff;border:0;font:600 16px -apple-system,'Segoe UI',sans-serif;box-shadow:0 4px 16px rgba(0,0,0,.28)}</style><button id='tbk' type='button'>&#8962; All apps</button><script>(function(){var b=document.getElementById('tbk'),m='h';function u(){var h=location.hash;m=(h&&h!=='#'&&!/^#lv\d+$/.test(h))?'t':'h';b.innerHTML=m==='t'?'&#9776; Topics':'&#8962; All apps';b.setAttribute('aria-label',m==='t'?'Back to all topics':'Back to all apps')}b.onclick=function(){if(m==='h'){location.href='../';return}var a=document.querySelector('nav.bar a[href^="#"]');var t=a?a.getAttribute('href'):'#';if(t==='#'||t===''){location.hash='';window.scrollTo(0,0)}else location.hash=t};addEventListener('hashchange',u);u()})()</script>
 <script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');</script>
-<script src="extras.js?v23-2026-12-20" data-app="arabic"></script>
-<script src="immerse.js?v23-2026-12-20"></script>
+<script src="extras.js?v24-2026-12-21" data-app="arabic"></script>
+<script src="immerse.js?v24-2026-12-21"></script>
 </body>
 </html>

@@ -115,8 +115,9 @@ function rpLesson(){var id=rpId();var old=document.getElementById('rpgo');if(old
   if(!id){rpCur=null;return}
   if(rpCur===id)return;rpCur=id;var f=RP.pos[id]||0,auto=false;
   try{var j=JSON.parse(localStorage.getItem(RK+':go')||'null');if(j&&j.id===id&&Date.now()-j.at<15000)auto=true;localStorage.removeItem(RK+':go')}catch(e){}
-  if(f>0.03&&f<0.97){if(auto){rpGo(f,3)}else{var b=document.createElement('button');b.id='rpgo';b.dataset.f=f;b.textContent='\u2193 Continue where you left off \u00b7 '+Math.round(f*100)+'%';b.onclick=function(){rpGo(f,2);b.remove()};document.body.appendChild(b);setTimeout(function(){if(b.parentNode)b.remove()},20000)}}
-  RP.last={id:id,t:ttl(),f:f,at:Date.now()};rpSave();setTimeout(rpTick,50)}
+  var RZ=window.RZ,pl=RZ&&RZ.pct(id);if(pl!=null&&pl>0.03)f=Math.min(f,pl);
+  if(RZ&&RZ.here(id)){/* already back at the exact paragraph */}else if((RP.pos[id]||0)<0.97&&f>0.03){if(auto){if(!(RZ&&RZ.go(id)))rpGo(f,3)}else{var b=document.createElement('button');b.id='rpgo';b.dataset.f=f;b.textContent='\u2193 Continue where you left off \u00b7 '+Math.round(f*100)+'%';b.onclick=function(){if(!(RZ&&RZ.go(id)))rpGo(f,2);b.remove()};document.body.appendChild(b);setTimeout(function(){if(b.parentNode)b.remove()},20000)}}
+  RP.last={id:id,t:ttl(),f:RP.pos[id]||0,at:Date.now()};rpSave();setTimeout(rpTick,50)}
 function rpHome(){var app=document.getElementById('app');if(!app||rpId())return;
   var h=location.hash.slice(1);if(h&&!/^lv\d+$/.test(h))return;
   var hdr=app.querySelector('header.top .wrap')||app.querySelector('header .wrap');if(!hdr||hdr.querySelector('.rpall,.rpcard'))return;

@@ -4,17 +4,25 @@
 main{max-width:640px;margin:0 auto;padding:28px 16px 40px}h1{font-family:Georgia,serif;color:#7a2e1d;margin:0 0 6px;font-size:28px}
 p{margin:0 0 18px;color:#6b6158}.c{display:flex;gap:14px;align-items:center;background:#fff;border:1px solid #e4d9c6;border-radius:14px;padding:12px 14px;margin:0 0 10px;text-decoration:none;color:inherit}
 .i{flex:none;width:48px;height:48px;border-radius:12px;background:var(--k);color:#f6efe2;font:700 20px Georgia,serif;display:grid;place-items:center}
-b{display:block;font-size:16px}small{color:#6b6158;font-size:13px}.how{background:#f6efe2;border-left:4px solid #d9b26f;padding:12px 14px;border-radius:6px;font-size:14px;margin-top:18px}</style></head>
+b{display:block;font-size:16px}small{color:#6b6158;font-size:13px}.how{background:#f6efe2;border-left:4px solid #d9b26f;padding:12px 14px;border-radius:6px;font-size:14px;margin-top:18px}.go{background:#7a2e1d;color:#fff;border-color:#7a2e1d;padding:14px 16px}.go small{color:#f3dfc9}main>p b{display:inline;font-size:inherit}.at{display:block;color:#7a2e1d!important;font-weight:600;margin-top:3px}</style></head>
 <body><main><h1>Islamic study apps</h1><p>Open any app, then tap <b>Share</b> → <b>Add to Home Screen</b> to keep it as an app.</p>
+<div id="go"></div>
 <a class="c" href="path/" style="--k:#7a2e1d"><span class="i">Pa</span><span><b>The path of knowledge</b><small>Where to start and what to study next</small></span></a>
-<a class="c" href="arabic/" style="--k:#7a2e1d"><span class="i">Ar</span><span><b>Arabic for the Qur'an</b><small>Read and understand the Qur'an's Arabic, from letters to fluent meaning</small></span></a>
-<a class="c" href="quran/" style="--k:#1f4e5f"><span class="i">Qt</span><span><b>Qur'an & Tafsir</b><small>The Qur'an with classical tafsir, verse by verse</small></span></a>
-<a class="c" href="aqidah/" style="--k:#2f5d3a"><span class="i">Aq</span><span><b>Aqidah</b><small>Creed in the Athari way, with the debates answered</small></span></a>
-<a class="c" href="hadith/" style="--k:#6b4a1f"><span class="i">Hd</span><span><b>Hadith</b><small>52 lessons in seven levels, up to Bulugh al-Maram</small></span></a>
-<a class="c" href="fiqh/" style="--k:#4a3b6b"><span class="i">Fq</span><span><b>Fiqh</b><small>Hanbali fiqh with the other three schools named</small></span></a>
-<a class="c" href="usul/" style="--k:#5b2b4a"><span class="i">Uf</span><span><b>Usul al-Fiqh</b><small>How rulings are derived</small></span></a>
-<a class="c" href="seerah/" style="--k:#8a5a14"><span class="i">Sr</span><span><b>Seerah & History</b><small>The Prophet's life and the history after him</small></span></a>
-<a class="c" href="manners/" style="--k:#2b5f63"><span class="i">Mh</span><span><b>Manners & the Heart</b><small>Adab, character and the heart</small></span></a>
-<a class="c" href="debate/" style="--k:#3d3d3d"><span class="i">Db</span><span><b>Debate & Other Faiths</b><small>Calm, scholarly answers to other views</small></span></a>
+<a class="c" href="arabic/" data-s="arabic" style="--k:#7a2e1d"><span class="i">Ar</span><span><b>Arabic for the Qur'an</b><small>Read and understand the Qur'an's Arabic, from letters to fluent meaning</small></span></a>
+<a class="c" href="quran/" data-s="quran" style="--k:#1f4e5f"><span class="i">Qt</span><span><b>Qur'an & Tafsir</b><small>The Qur'an with classical tafsir, verse by verse</small></span></a>
+<a class="c" href="aqidah/" data-s="aqidah" style="--k:#2f5d3a"><span class="i">Aq</span><span><b>Aqidah</b><small>Creed in the Athari way, with the debates answered</small></span></a>
+<a class="c" href="hadith/" data-s="hadith" style="--k:#6b4a1f"><span class="i">Hd</span><span><b>Hadith</b><small>52 lessons in seven levels, up to Bulugh al-Maram</small></span></a>
+<a class="c" href="fiqh/" data-s="fiqh" style="--k:#4a3b6b"><span class="i">Fq</span><span><b>Fiqh</b><small>Hanbali fiqh with the other three schools named</small></span></a>
+<a class="c" href="usul/" data-s="usul" style="--k:#5b2b4a"><span class="i">Uf</span><span><b>Usul al-Fiqh</b><small>How rulings are derived</small></span></a>
+<a class="c" href="seerah/" data-s="seerah" style="--k:#8a5a14"><span class="i">Sr</span><span><b>Seerah & History</b><small>The Prophet's life and the history after him</small></span></a>
+<a class="c" href="manners/" data-s="manners" style="--k:#2b5f63"><span class="i">Mh</span><span><b>Manners & the Heart</b><small>Adab, character and the heart</small></span></a>
+<a class="c" href="debate/" data-s="debate" style="--k:#3d3d3d"><span class="i">Db</span><span><b>Debate & Other Faiths</b><small>Calm, scholarly answers to other views</small></span></a>
 <div class="how"><b>Tip:</b> after you open an app once with internet, its lessons keep working offline. The ask and voice features only work in the Claude version.</div>
-</main></body></html>
+</main><script>
+(function(){function g(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}}
+function draw(){var L=g('rz:last'),go=document.getElementById('go');go.innerHTML='';
+document.querySelectorAll('.c[data-s]').forEach(function(c){var s=g('rz:'+c.dataset.s),o=c.querySelector('.at');if(o)o.remove();if(!s||!s.t)return;var e=document.createElement('small');e.className='at';e.textContent='You were at: '+s.t+(s.d?' · '+s.d:'');c.lastElementChild.appendChild(e)});
+var c=L&&document.querySelector('.c[data-s="'+String(L.a).replace(/[^a-z]/g,'')+'"]');if(!c)return;var a=document.createElement('a');a.className='c go';a.href=c.getAttribute('href');a.innerHTML='<span><small>Continue</small><b></b><small></small></span>';
+var x=a.firstChild.children;x[1].textContent=L.t||L.n;x[2].textContent=L.t?L.n+(L.d?' · '+L.d:''):'Open it where you left off';go.appendChild(a)}
+draw();addEventListener('pageshow',draw)})();
+</script></body></html>
