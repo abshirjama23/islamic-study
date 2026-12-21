@@ -1,4 +1,4 @@
-const C='arabic-v18-2026-12-20';
+const C='arabic-v19-2026-12-20';
 const PRE=["./", "index.html", "extras.js", "icon-180.png", "icon-192.png", "icon-512.png", "immerse.js", "manifest.webmanifest", "data/ar.json", "data/gloss.json", "data/immerse.json", "data/index.json", "data/listen.json", "data/poems.json", "data/quran.json", "data/sent.json", "data/steps.json", "data/words.json", "data/poemaud/0-0.json", "data/poemaud/0-1.json", "data/poemaud/0-2.json", "data/poemaud/1-0.json", "data/poemaud/1-1.json", "data/poemaud/1-2.json", "data/poemaud/2-0.json", "data/poemaud/2-1.json", "data/poemaud/3-0.json", "data/poemaud/3-1.json", "data/poemaud/3-2.json", "data/poemaud/4-0.json", "data/poemaud/4-1.json", "data/poemaud/5-0.json", "data/poemaud/5-1.json", "data/poemaud/5-2.json"];
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>Promise.all(PRE.map(u=>c.add(u).catch(()=>{})))))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('arabic-')&&k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
