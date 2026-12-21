@@ -1277,18 +1277,152 @@ function saySettings(){var k=localStorage.getItem(SK)||'';
   document.getElementById('saysv').onclick=function(){var v=document.getElementById('sayk').value.trim();if(v)localStorage.setItem(SK,v);else localStorage.removeItem(SK);document.getElementById('saymsg').textContent=v?'Saved on this phone.':'Removed.'};
   var rm=document.getElementById('sayrm');if(rm)rm.onclick=function(){localStorage.removeItem(SK);saySettings()};scrollTo(0,0)}
 
-window.mgRoute=function(h){if(h==='say-set')return saySettings();ITEMS=null;if(h==='mg')return hub();var m=h.match(/^mg-l-(.+)$/);if(m&&D.L[m[1]])return lessonDeck(m[1]);return hub()};
+// ---- Ayah breakdown: root, added pieces, pattern and job of each word, built from the Quranic Arabic Corpus data ----
+var ISAR=/\/arabic\//.test(location.pathname),AYW=null;
+var FM={1:['فَعَلَ','the plain, basic meaning of the root'],2:['فَعَّلَ','often doing it a lot, or making someone do it (عَلِمَ to know → عَلَّمَ to teach)'],3:['فَاعَلَ','often doing it with or against someone else, or trying to (جَاهَدَ to strive against)'],
+ 4:['أَفْعَلَ','often causing it to happen (نَزَلَ to come down → أَنْزَلَ to send down)'],5:['تَفَعَّلَ','often taking the Form 2 action on yourself, step by step (ذَكَّرَ to remind → تَذَكَّرَ to take heed)'],6:['تَفَاعَلَ','often doing it to each other (تَسَاءَلَ to ask one another)'],
+ 7:['اِنْفَعَلَ','often having it happen to you, a passive sense (قَلَبَ to turn over → اِنْقَلَبَ to be turned back)'],8:['اِفْتَعَلَ','often doing it for yourself, or with effort (كَسَبَ to earn → اِكْتَسَبَ to earn for yourself)'],9:['اِفْعَلَّ','turning a colour, or a defect (اِسْوَدَّ to turn black)'],10:['اِسْتَفْعَلَ','often seeking or asking for it (غَفَرَ to forgive → اِسْتَغْفَرَ to ask forgiveness); sometimes becoming so (اِسْتَقَامَ to be upright)']};
+var DV={act:'the doer: the one who does it (active participle)',pass:'the done-to: the one it is done to (passive participle)',vn:'the action itself (verbal noun)'};
+var CS={NOM:'raf‘ (nominative): usually the subject, the topic, or what is said about it, or a word describing one of these',ACC:'naṣb (accusative): often the object; also the noun after إِنَّ and its sisters or after لَا meaning "no … at all", the predicate of كَانَ, time and place words (عِنْدَ، بَيْنَ), or a word describing one of these',GEN:'jarr (genitive): after a preposition, the second word of a possessive pair (رَبِّ ٱلْعَالَمِينَ), or a word describing one of these',
+ IND:'marfū‘ verb: the normal present-tense form, when no particle changes it',SUBJ:'manṣūb verb: after أَنْ، لَنْ، كَيْ، the لِ of purpose, and similar',JUS:'majzūm verb: after لَمْ، لَمَّا، the لِ of command, لَا of forbidding, or in an "if" sentence'};
+var TN={g:'Word meaning',r:'Roots',p:'Added pieces',w:'Who and when',f:'Verb patterns',v:'Word types',c:'Grammar job'};
+var WHEN={PERF:'past form (māḍī): did it',IMPF:'present form (muḍāri‘): does it / is doing it',IMPV:'command form (amr): do it!'};
+css.textContent+='.abw{font:400 34px/1.9 Amiri,serif;direction:rtl;text-align:center;margin:6px 0}.abw .pre{color:#2a6fdb}.abw .suf{color:var(--ok)}.abw .hi{background:rgba(255,200,0,.35);border-radius:6px}'+
+ '.aba{font:400 25px/2 Amiri,serif;direction:rtl;text-align:right}.aba b{background:rgba(255,200,0,.35);font-weight:400;border-radius:6px}.abx{font:14px/1.6 Inter,sans-serif;margin:8px 0;padding:10px;border-radius:10px;background:var(--card)}.abx .ar{font:400 22px Amiri,serif}'+
+ '.abtier{margin:10px 0;padding:12px;border:1px solid var(--line);border-radius:12px}.abtier.lock{opacity:.6}.abk{display:inline-block;margin:4px;padding:6px 10px;border-radius:10px;border:1px solid var(--line);text-decoration:none;color:var(--ink);font:13px Inter,sans-serif}.abk.ok{border-color:var(--ok)}';
+function abData(){return AYW?Promise.resolve(AYW):getJ('ayw').then(function(d){AYW=d;return ISAR&&!window.__WGW?getJ('words').then(function(w){window.__WGW=w.w}).catch(function(){}):0}).then(function(){return AYW})}
+function AB(){S.ab=S.ab||{k:{},acc:{}};S.ab.k=S.ab.k||{};S.ab.acc=S.ab.acc||{};return S.ab}
+function wkey(w){return bare(w.l||w.t).replace(/[ٱأإآ]/g,'ا').replace(/[\s\u06DC-\u06ED]/g,'')}
+function otherRead(){var out={};if(!AYW||!AYW.ext)return out;Object.keys(AYW.ext).forEach(function(sk){var st;try{st=JSON.parse(localStorage.getItem(sk)||'{}')}catch(e){st={}}var rd=st.read||{};
+  Object.keys(AYW.ext[sk]).forEach(function(lid){if(rd[lid])AYW.ext[sk][lid].forEach(function(k){(out[k]=out[k]||[]).push(AYW.t&&AYW.t[sk+':'+lid]||lid)})})});return out}
+function studied(){var out={};if(!AYW)return out;Object.keys(AYW.src||{}).forEach(function(lid){if(S.read[lid]&&D.L[lid])AYW.src[lid].forEach(function(k){(out[k]=out[k]||[]).push(D.L[lid].t)})});
+  if(ISAR){var o=otherRead();Object.keys(o).forEach(function(k){out[k]=(out[k]||[]).concat(o[k])})}return out}
+function known(){var K={};if(ISAR&&S.wg&&window.__WGW)Object.keys(S.wg).forEach(function(i){if(S.wg[i].lv>=2&&__WGW[i])K[bare(__WGW[i][0]).replace(/[ٱأإآ]/g,'ا')]=1});
+  flat.forEach(function(id){if(S.read[id])(D.L[id].v||[]).forEach(function(v){bare(v[0]).split(/\s+/).forEach(function(x){if(x.length>1)K[x.replace(/[ٱأإآ]/g,'ا')]=1})})});return K}
+function ready(k,K){var ws=(AYW.a[k]||[]).filter(function(w){return w.r});if(!ws.length)return 0;return ws.filter(function(w){var a=wkey(w),b=bare(w.t).replace(/[ٱأإآ]/g,'ا');return K[a]||K[b]||K[b.replace(/^(و|ف)/,'')]||K[b.replace(/^(و|ف)?ال/,'')]}).length/ws.length}
+function passed(){var A=AB().k;return Object.keys(A).filter(function(k){return A[k].b>=80})}
+function weakest(){var a=AB().acc,best=null,lo=2;Object.keys(TN).forEach(function(t){var x=a[t]||[0,0],r=(x[0]+1)/(x[1]+2);if(x[1]>=3&&r<lo){lo=r;best=t}});return best}
+function abHub(){abData().then(function(){var st=studied(),K=known(),A=AB(),ps=passed(),wk=weakest(),now=Date.now();
+  var due=Object.keys(A.k).filter(function(k){return A.k[k].d<=now&&AYW.a[k]});
+  var mine=Object.keys(st).filter(function(k){return AYW.a[k]}).sort(function(a,b){return ready(b,K)-ready(a,K)});
+  var wgN=0;if(S.wg)Object.keys(S.wg).forEach(function(i){if(S.wg[i].lv>=2)wgN++});var arRead=flat.filter(function(i){return S.read[i]}).length;
+  var open1=!ISAR||wgN>=20||arRead>=10,open2=!ISAR||ps.length>=3,open3=ps.length>=10;
+  function chips(list,lim){return list.slice(0,lim).map(function(k){var x=A.k[k];return'<a class="abk '+(x&&x.b>=80?'ok':'')+'" href="#ab-k-'+k+'">'+k+(x?' · '+x.b+'%':'')+(st[k]?' ★':'')+(function(r){return r>0?' · '+r+'% known':''})(Math.round(100*ready(k,K)))+'</a>'}).join('')}
+  var acc=Object.keys(TN).map(function(t){var x=A.acc[t]||[0,0];return x[1]?'<div><b>'+P(x[0],x[1])+'%</b>'+TN[t]+'</div>':''}).join('');
+  app.innerHTML='<nav class="bar"><a href="#">← Home</a><span class="crumb">Ayah breakdown</span></nav><article class="band"><div class="wrap"><h1>Ayah breakdown</h1>'+
+   '<p>Take an ayah apart word by word: the root, the letters added to it and what each one changes, the pattern it is built on, who is doing what and when, and each word\'s job in the sentence. Then put it back together and say what it means. Answers come from the Quranic Arabic Corpus word data, not guesses.</p>'+
+   '<p class="mgm">The ayahs come from what you have studied: '+(ISAR?'the surahs you recite, then the proof texts of the lessons you have read in any of the study apps':'the proof texts of the lessons you have read here')+'. They are ordered by how many of their words you already know, and the questions lean on your weakest skill.</p>'+
+   (acc?'<div class="mgs">'+acc+'</div>':'')+(wk?'<p><b>Your weak spot: '+TN[wk]+'.</b> Today\'s challenges lean on it.</p>':'')+
+   (due.length?'<div class="next"><a class="btn" href="#ab-k-'+due[0]+'">Review due: '+due.length+' ayah'+(due.length>1?'s':'')+'</a></div>':'')+
+   (ISAR?'<div class="abtier '+(open1?'':'lock')+'"><b>1 · Ayahs you recite</b> (al-Fatihah and short surahs)<br>'+(open1?chips(AYW.t1||[],60):'<span class="mgm">Opens at 20 words at "Recall" in the Word gym ('+wgN+' now) or 10 Arabic lessons read ('+arRead+' now).</span>')+'</div>':'')+
+   '<div class="abtier '+(open2?'':'lock')+'"><b>'+(ISAR?'2 · ':'')+'From your lessons</b> <span class="mgm">(★ = quoted in a lesson you read)</span> ('+mine.length+' ayah'+(mine.length==1?'':'s')+')<br>'+(open2?(mine.length?chips(mine,80):'<span class="mgm">Read a lesson that quotes the Qur\'an and its ayahs appear here.</span>'):'<span class="mgm">Opens after you pass 3 ayahs in tier 1 at 80% ('+ps.length+' now).</span>')+'</div>'+
+   (open2||!ISAR?'<div class="abtier"><b>Root families and spot the change</b><br><span class="mgm">Work out new words from roots you have met; see what a pattern change does.</span><div class="next"><a class="btn ghost" href="#ab-rf">Start</a></div></div>':'')+(ISAR?'<div class="abtier '+(open3?'':'lock')+'"><b>3 · Unseen ayahs, against the clock</b><br>'+(open3?'<div class="next"><a class="btn" href="#ab-u">Start an unseen ayah</a></div>':'<span class="mgm">Opens after 10 ayahs passed ('+ps.length+' now).</span>')+'</div>':'')+
+   '</div></article>';scrollTo(0,0)})}
+function wordHtml(w,hi){return'<div class="abw">'+w.s.map(function(s,i){return'<span class="'+s[2]+(hi===i?' hi':'')+'">'+E(s[0])+'</span>'}).join('')+'</div>'}
+function explain(w){var h='<div class="abx"><span class="ar">'+E(w.t)+'</span> · '+E(w.g)+'<br>';
+  if(w.r)h+='Root <span class="ar">'+E(w.r)+'</span>'+(isAllah(w)?' (the corpus\'s view; some scholars hold the Name is not derived from a root)':'')+(w.l?' · dictionary form <span class="ar">'+E(w.l)+'</span>':'')+'<br>';
+  w.s.forEach(function(s){if(s[2]!=='stem'&&s[1])h+='<span class="ar">'+E(s[0])+'</span> = '+E(s[1])+'<br>'});
+  if(w.f&&w.f>1)h+=(w.a?'Pattern':'Built from verb pattern')+' <span class="ar">'+FM[w.f][0]+'</span> (Form '+w.f+'). Usual sense of this pattern: '+E(FM[w.f][1])+'. Not every word on it follows that: go by the meaning above.<br>';
+  if(w.a)h+='Who and when: '+E(w.who)+', '+(w.pv?'passive: ':'')+E(WHEN[w.a])+(w.m==='JUS'?' (after لَمْ or لَمَّا the meaning is past: "did not"; after لَا of forbidding: "do not")':w.m==='SUBJ'?' (after لَنْ the meaning is future: "will not")':'')+'<br>';if(w.dv)h+=E(DV[w.dv])+'<br>';
+  if(w.c||w.m)h+='Job: '+E(CS[w.c||w.m])+'<br>';return h+'</div>'}
+function qFor(w,t,all){var o,c,cue,main=wordHtml(w);function pick(arr,right,n){var u=[right];sh(arr).forEach(function(x){if(x&&u.indexOf(x)<0&&u.length<(n||4))u.push(x)});return sh(u)}
+  if(t==='g'){o=pick(all.filter(function(x){return x.r&&x.r!==w.r}).map(function(x){return x.g}),w.g);return{cue:'What does this word mean here?',main:main,o:o,c:o.indexOf(w.g),ar:false}}
+  if(t==='r'){var trap=bare(w.s.filter(function(s){return s[2]==='stem'})[0][0]).replace(/[ٱ]/g,'ا').replace(/[^\u0621-\u063A\u0641-\u064A]/g,'').slice(0,3).split('').join(' ');
+    var nr=function(s){return s.replace(/[أإآءؤئ]/g,'ء').replace(/ى/g,'ي')},useT=trap.length===5&&nr(trap)!==nr(w.r);
+    var rs=all.filter(function(x){return x.r&&x.r!==w.r}).map(function(x){return x.r});if(useT)rs.unshift(trap);o=pick(rs,w.r);if(useT&&o.indexOf(trap)<0){o[o.indexOf(w.r)===0?1:0]=trap;}
+    return{cue:'What is the root (the core letters)?',main:main,o:o,c:o.indexOf(w.r),ar:true}}
+  if(t==='p'){var ps=w.s.map(function(s,i){return[s,i]}).filter(function(x){return x[0][2]!=='stem'&&x[0][1]&&x[0][0]});var x=ps[Math.floor(Math.random()*ps.length)];
+    var wf=function(s){return s[2]==='pre'&&/^[وف]$/.test(bare(s[0]).replace(/[^\u0621-\u063A\u0641-\u064A]/g,''))},tw=wf(x[0]),bad={};
+    var labs=[];all.forEach(function(y){y.s.forEach(function(s){if(s[2]!=='stem'&&s[1]){labs.push(s[1]);if(tw&&wf(s))bad[s[1]]=1}})});['and','the','their (possessive: "of them")','they (male or mixed): the doers','for, to, belonging to','with, by, in','you (one man): the doer','surely, truly','we: the doers','me (the one it is done to)'].forEach(function(l){labs.push(l)});
+    if(tw)bad['and']=1;labs=labs.filter(function(l){return!bad[l]||l===x[0][1]});
+    o=pick(labs,x[0][1]);return{cue:'What does the highlighted part add to the word?',main:wordHtml(w,x[1]),o:o,c:o.indexOf(x[0][1]),ar:false}}
+  if(t==='w'){var r=w.who+' · '+(w.pv?'passive: ':'')+WHEN[w.a],twin=w.a==='IMPF'?{'she (or it)':'you (one man)','you (one man)':'she (or it)'}[w.who]:null,ws=['he (or it)','she (or it)','they (male or mixed)','we','I','you (one man)','you all (male or mixed)'].filter(function(x){return x!==w.who&&x!==twin});
+    var alts=[w.who+' · '+(w.pv?'passive: ':'')+WHEN[w.a==='PERF'?'IMPF':'PERF']].concat(sh(ws).slice(0,3).map(function(x){return x+' · '+(w.pv?'passive: ':'')+WHEN[w.a]}));o=pick(alts,r);
+    return{cue:'Who is doing it, and which form of the verb is it? (Look at the letters before and after the root.)',main:main,o:o,c:o.indexOf(r),ar:false}}
+  if(t==='f'){var fs=[1,2,3,4,5,6,7,8,10].filter(function(n){return n!==w.f});o=pick(sh(fs).slice(0,3).map(function(n){return FM[n][0]+'  (Form '+n+')'}),FM[w.f][0]+'  (Form '+w.f+')');
+    return{cue:'Which pattern (wazn) is this verb built on? Strip the person letters, then match the root letters to ف ع ل.',main:main+'<p class="mgm" style="text-align:center">Root: '+E(w.r)+'</p>',o:o,c:o.indexOf(FM[w.f][0]+'  (Form '+w.f+')'),ar:true}}
+  if(t==='v'){var right=w.dv?DV[w.dv]:'a verb';o=pick([DV.act,DV.pass,DV.vn,'a verb'],right);return{cue:'What kind of word is this?',main:main,o:o,c:o.indexOf(right),ar:false}}
+  var k=w.c||w.m,set=w.c?['NOM','ACC','GEN']:['IND','SUBJ','JUS'];o=set.map(function(x){return CS[x]});return{cue:'What is this word\'s grammatical state here?',main:main,o:o,c:set.indexOf(k),ar:false}}
+function isAllah(w){return String(w.l||'').replace(/[\u064B-\u0652\u0670]/g,'')==='الله'}
+function typesFor(w,lvl){var t=[];if(w.r){t.push('g');if(!isAllah(w))t.push('r')}if(w.s.some(function(s){return s[2]!=='stem'&&s[1]&&s[0]}))t.push('p');if(w.a&&w.who&&w.who!=='?')t.push('w');
+  if(lvl>=1&&w.f&&w.f>1)t.push('f');if(lvl>=1&&w.r&&(w.dv||w.a))t.push('v');if(lvl>=2&&(w.c||w.m))t.push('c');return t}
+function abRun(k,opt){abData().then(function(){var ws=AYW.a[k];if(!ws)return abHub();opt=opt||{};var A=AB(),lvl=Math.min(2,Math.floor(passed().length/5)),wk=weakest(),all=[];
+  Object.keys(AYW.a).slice(0,200).forEach(function(x){all=all.concat(AYW.a[x])});
+  var qs=[];ws.forEach(function(w,i){var ts=typesFor(w,lvl);if(!ts.length)return;var t=wk&&ts.indexOf(wk)>=0&&Math.random()<.6?wk:ts[Math.floor(Math.random()*ts.length)];qs.push([i,t])});
+  if(qs.length>12){var keep=qs.filter(function(q){return ws[q[0]].r});qs=sh(keep).slice(0,12).sort(function(a,b){return a[0]-b[0]})}
+  var i=0,ok=0,st=studied()[k],sec=opt.timed?20:0;
+  function ayah(hi){return'<div class="aba">'+ws.map(function(w,j){return j===hi?'<b>'+E(w.t)+'</b>':E(w.t)}).join(' ')+'</div>'}
+  function step(){if(i>=qs.length)return build();var q=qs[i],w=ws[q[0]],Q=qFor(w,q[1],all),done=false;
+    app.innerHTML='<nav class="bar"><a href="#ab">← Ayah breakdown</a><span class="crumb">'+k+' · '+(i+1)+'/'+qs.length+'</span></nav><div class="prog"><span style="width:'+P(i,qs.length)+'%"></span></div><div class="band"><div class="wrap">'+
+     (st?'<p class="mgm">From your lesson: '+E(st[0])+'</p>':'')+ayah(q[0])+(sec?'<div class="mgtime"><i></i></div>':'')+'<div class="card"><div class="cue">'+E(Q.cue)+' <span class="mgm">· '+TN[q[1]]+'</span></div>'+Q.main+'<div class="mgo '+(Q.ar?'ar':'')+'">'+Q.o.map(function(x,j){return'<button data-n="'+j+'">'+E(x)+'</button>'}).join('')+'</div></div><div id="abf"></div></div></div>';
+    var bs=app.querySelectorAll('.mgo button');function fin(good,j){if(done)return;done=true;clearTimeout(TT);if(j>=0)bs[j].classList.add(good?'ok':'no');bs[Q.c].classList.add('ok');var a=A.acc[q[1]]=A.acc[q[1]]||[0,0];a[1]++;if(good){a[0]++;ok++;xp(2)}sv();
+      document.getElementById('abf').innerHTML='<div class="mgfb '+(good?'ok':'no')+'">'+(good?'✓ Right':'✗ Not quite')+'</div>'+explain(w)+'<div class="next"><button id="abn">Next</button></div>';document.getElementById('abn').onclick=function(){i++;step()}}
+    bs.forEach(function(b){b.onclick=function(){fin(+b.dataset.n===Q.c,+b.dataset.n)}});if(sec)clock(sec,function(){fin(false,-1)});scrollTo(0,0)}
+  function build(){var seg=ws.slice(0,Math.min(ws.length,8)),pick=[],t=sh(seg.map(function(w,j){return j}));
+    app.innerHTML='<nav class="bar"><a href="#ab">← Ayah breakdown</a><span class="crumb">'+k+' · put it together</span></nav><div class="band"><div class="wrap"><h2>Put it back together</h2>'+ayah(-1)+
+     '<p>Tap the word meanings in the order of the Arabic'+(ws.length>8?' (first 8 words)':'')+'.</p><div id="abs" class="mga" style="direction:ltr;justify-content:flex-start"></div><div id="abt" class="mgt" style="direction:ltr">'+t.map(function(j){return'<button data-j="'+j+'" style="font:15px Inter,sans-serif">'+E(seg[j].g)+'</button>'}).join('')+'</div><div id="abr"></div></div></div>';
+    var T=document.getElementById('abt'),Sx=document.getElementById('abs');
+    T.querySelectorAll('button').forEach(function(b){b.onclick=function(){pick.push(+b.dataset.j);b.disabled=true;Sx.insertAdjacentHTML('beforeend','<button style="font:15px Inter,sans-serif">'+E(seg[+b.dataset.j].g)+'</button>');
+      if(pick.length===seg.length){var good=pick.every(function(x,n){return x===n});if(good)ok++;var tot=qs.length+1,score=P(ok,tot);finish(good,score)}}})}
+  function finish(good,score){var x=A.k[k]=A.k[k]||{b:0,n:0};x.n++;x.b=Math.max(x.b,score);var lv=x.lv||0;lv=score>=80?Math.min(8,lv+1):Math.max(0,lv-1);x.lv=lv;x.d=Date.now()+(score>=80?IV[Math.min(lv,8)]*864e5:36e5);sv();
+    document.getElementById('abr').innerHTML='<div class="mgfb '+(good?'ok':'no')+'">'+(good?'✓ In order':'✗ The order was: '+E(ws.slice(0,8).map(function(w){return w.g}).join(' · ')))+'</div>'+
+     '<div class="saybig '+(score>=80?'sayok':'sayno')+'">'+score+'%'+(score>=80?' · passed':' · try again soon')+'</div>'+
+     '<div id="aysh"></div><details><summary>Full breakdown</summary>'+ws.map(explain).join('')+'</details><div class="next"><a class="btn" href="#ab">Back</a><button class="ghost" id="aba">Again</button></div>';document.getElementById('aba').onclick=function(){abRun(k,opt)};aySay(ws,document.getElementById('aysh'),k)}
+  if(!qs.length)return build();step()})}
+
+function aySay(ws,host,k){var SR=window.SpeechRecognition||window.webkitSpeechRecognition,d=document.createElement('div');d.className='say';
+  d.innerHTML='<h3>Now say it</h3><p>Without looking at the breakdown, explain this ayah in your own words: what it says, and how two of its words are built (root, added pieces, pattern). Type it, or tap the 🎤 on your keyboard.</p><textarea id="aysa" placeholder="This ayah says…"></textarea><div class="next">'+(SR?'<button class="ghost" id="aymic">🎤 Speak</button>':'')+'<button id="aygo">Check me</button></div><div id="ayres"></div>';host.appendChild(d);
+  var ta=d.querySelector('#aysa');if(SR){var rec=null,mb=d.querySelector('#aymic');mb.onclick=function(){if(rec){rec.stop();return}try{rec=new SR()}catch(e){mb.remove();return}rec.lang='en-GB';rec.continuous=true;rec.interimResults=true;var base=ta.value?ta.value.trim()+' ':'';
+    rec.onresult=function(ev){var s='';for(var i=0;i<ev.results.length;i++)s+=ev.results[i][0].transcript;ta.value=base+s};rec.onerror=function(){mb.remove()};rec.onend=function(){rec=null;if(mb.isConnected)mb.textContent='🎤 Speak'};rec.start();mb.textContent='■ Stop'}}
+  d.querySelector('#aygo').onclick=function(){var said={};toks(ta.value).forEach(function(t){said[t]=1});var chk=[],got=[],miss=[];
+    ws.forEach(function(w){var t=toks(w.g);if(!t.length)return;chk.push(w);var hit=t.filter(function(x){return said[x]}).length;(hit/t.length>=.5?got:miss).push(w)});
+    var pass=chk.length&&got.length/chk.length>=.6&&ta.value.trim().split(/\s+/).length>=8,A=AB(),x=A.k[k]=A.k[k]||{b:0,n:0};if(pass)x.said=1;sv();
+    d.querySelector('#ayres').innerHTML='<div class="mgfb '+(pass?'ok':'no')+'">'+(pass?'✓ You explained it':'Not yet')+' · '+got.length+' of '+chk.length+' word meanings covered</div>'+
+     (miss.length?'<p><b>You left out:</b></p>'+miss.map(function(w){return'<div class="abx"><span class="ar">'+E(w.t)+'</span> · '+E(w.g)+(w.r?' · root <span class="ar">'+E(w.r)+'</span>':'')+'</div>'}).join(''):'')+
+     '<p class="mgm">This check matches the meaning of each word in what you said. It cannot hear your pronunciation, and it does not judge how well you explained the grammar: check that yourself against the full breakdown.</p>'}}
+function abUnseen(){abData().then(function(){var st=studied(),A=AB(),pool=(AYW.t3||[]).filter(function(k){return!st[k]&&!(A.k[k]&&A.k[k].b>=80)});if(!pool.length)pool=AYW.t3||[];var K=known();
+  pool.sort(function(a,b){return ready(b,K)-ready(a,K)});abRun(pool[Math.floor(Math.random()*Math.min(5,pool.length))],{timed:1})})}
+// ---- Root families and spot-the-change: built from the roots you have met in your ayahs ----
+function rootIndex(){var R={};Object.keys(AYW.a).forEach(function(k){AYW.a[k].forEach(function(w){if(!w.r||!w.l)return;var r=R[w.r]=R[w.r]||{};var key=w.l+'|'+(w.f||0)+'|'+(w.dv||w.a||'');if(!r[key])r[key]={w:w,k:k}})});return R}
+function metRoots(){var st=studied(),A=AB(),ks=Object.keys(st).concat(Object.keys(A.k)),out={};ks.forEach(function(k){(AYW.a[k]||[]).forEach(function(w){if(w.r)out[w.r]=1})});return Object.keys(out)}
+function rfRun(){abData().then(function(){var R=rootIndex(),met=metRoots().filter(function(r){return R[r]&&Object.keys(R[r]).length>=3}),qs=[],A=AB();
+  if(met.length<3)met=Object.keys(R).filter(function(r){return Object.keys(R[r]).length>=3});
+  sh(met).slice(0,10).forEach(function(r){var fam=Object.keys(R[r]).map(function(x){return R[r][x]}),glosses=fam.map(function(x){return x.w.g});
+    var tgt=fam[Math.floor(Math.random()*fam.length)],others=fam.filter(function(x){return x!==tgt}).slice(0,4);
+    var rest=[];Object.keys(R).forEach(function(r2){if(r2!==r){var f2=R[r2];Object.keys(f2).slice(0,1).forEach(function(x){rest.push(f2[x].w.g)})}});
+    var o=[tgt.w.g];sh(rest).forEach(function(g){if(o.length<4&&o.indexOf(g)<0&&glosses.indexOf(g)<0)o.push(g)});o=sh(o);
+    qs.push({type:'fam',r:r,fam:others,t:tgt,o:o,c:o.indexOf(tgt.w.g)});
+    var fs=fam.filter(function(x){return x.w.a&&x.w.f});var a=null,b=null;fs.forEach(function(x){fs.forEach(function(y){if(!a&&x.w.f!==y.w.f&&y.w.f>1){a=x;b=y}})});
+    if(a&&a.w.g!==b.w.g){var oc=[b.w.g,a.w.g];sh(rest).forEach(function(g){if(oc.length<4&&oc.indexOf(g)<0)oc.push(g)});oc=sh(oc);qs.push({type:'chg',r:r,a:a,b:b,o:oc,c:oc.indexOf(b.w.g)})}});
+  qs=sh(qs).slice(0,10);var i=0,ok=0;
+  function step(){if(i>=qs.length){app.innerHTML='<nav class="bar"><a href="#ab">← Ayah breakdown</a></nav><div class="band"><div class="wrap"><div class="saybig '+(ok>=qs.length*.8?'sayok':'sayno')+'">'+ok+' / '+qs.length+'</div><p>Root families turn every word you learn into a key for many more: once you know the root and the pattern, you can work out words you have never seen.</p><div class="next"><button id="rfa">Again</button><a class="btn ghost" href="#ab">Back</a></div></div></div>';document.getElementById('rfa').onclick=rfRun;return}
+    var q=qs[i],done=false,h;
+    if(q.type==='fam')h='<div class="cue">Root family · <span class="ar" style="font:400 24px Amiri,serif">'+E(q.r)+'</span></div><p>You have met these words from this root:</p>'+q.fam.map(function(x){return'<div class="abx"><span class="ar">'+E(x.w.t)+'</span> · '+E(x.w.g)+' <span class="mgm">('+x.k+')</span></div>'}).join('')+
+      '<p><b>Work it out:</b> what does this one mean? Use the root and the added letters.</p>'+wordHtml(q.t.w)+'<p class="mgm" style="text-align:center">'+E(q.t.k)+'</p>';
+    else h='<div class="cue">Spot the change · root <span class="ar" style="font:400 24px Amiri,serif">'+E(q.r)+'</span></div><div class="abx"><span class="ar">'+E(q.a.w.t)+'</span> · '+E(q.a.w.g)+' <span class="mgm">(Form '+q.a.w.f+', '+q.a.k+')</span></div>'+
+      '<p>Same root, now on the <span class="ar" style="font:400 22px Amiri,serif">'+FM[q.b.w.f][0]+'</span> pattern (Form '+q.b.w.f+'):</p>'+wordHtml(q.b.w)+'<p class="mgm" style="text-align:center">'+E(q.b.k)+'</p><p><b>What does this one mean?</b></p>';
+    app.innerHTML='<nav class="bar"><a href="#ab">← Ayah breakdown</a><span class="crumb">Roots · '+(i+1)+'/'+qs.length+'</span></nav><div class="band"><div class="wrap"><div class="card">'+h+'<div class="mgo">'+q.o.map(function(x,j){return'<button data-n="'+j+'">'+E(x)+'</button>'}).join('')+'</div></div><div id="rff"></div></div></div>';
+    var bs=app.querySelectorAll('.mgo button');bs.forEach(function(bt){bt.onclick=function(){if(done)return;done=true;var good=+bt.dataset.n===q.c;bt.classList.add(good?'ok':'no');bs[q.c].classList.add('ok');var a=A.acc[q.type==='fam'?'r':'g']=A.acc[q.type==='fam'?'r':'g']||[0,0];a[1]++;if(good){a[0]++;ok++;xp(2)}sv();
+      document.getElementById('rff').innerHTML='<div class="mgfb '+(good?'ok':'no')+'">'+(good?'✓ Right':'✗ Not quite')+'</div>'+explain(q.type==='fam'?q.t.w:q.b.w)+'<div class="next"><button id="rfn">Next</button></div>';document.getElementById('rfn').onclick=function(){i++;step()}}});scrollTo(0,0)}
+  if(!qs.length)return abHub();step()})}
+
+function abRoute(h){if(h==='ab')return abHub();if(h==='ab-rf')return rfRun();if(h==='ab-u')return abUnseen();var m=h.match(/^ab-k-(\d+:\d+)$/);if(m)return abRun(m[1]);
+  m=h.match(/^ab-l-(.+)$/);if(m)return abData().then(function(){var ks=(AYW.src||{})[m[1]]||[];var x=ks.filter(function(k){return AYW.a[k]});if(!x.length)return abHub();var A=AB();x.sort(function(a,b){return((A.k[a]||{}).b||0)-((A.k[b]||{}).b||0)});abRun(x[0])});return abHub()}
+
+window.mgRoute=function(h){if(h.startsWith('ab'))return abRoute(h);if(h==='say-set')return saySettings();ITEMS=null;if(h==='mg')return hub();var m=h.match(/^mg-l-(.+)$/);if(m&&D.L[m[1]])return lessonDeck(m[1]);return hub()};
 // home card + a button at the end of each lesson
 function deco(){var ap=document.getElementById('app');if(!ap||!D)return;var h=location.hash.slice(1);
   if(!h||/^lv\d+$/.test(h)){var hdr=ap.querySelector('header.top .wrap');if(hdr&&!hdr.querySelector('.mgcard')){var d=due().length,c=stats(),a=document.createElement('a');a.className='mgcard';a.href='#mg';
     a.innerHTML='<b>Mastery gym'+(d?' · '+d+' to review':'')+'</b>Drill what you have read until it is automatic: terms, proof texts and ideas, tested and spaced. '+c[3]+' items automatic.';var cont=hdr.querySelector('a.btn.cont');if(cont&&cont.nextSibling)hdr.insertBefore(a,cont.nextSibling);else hdr.appendChild(a)}}
-  var sl=h.match(/^l-(.+)$/);if(sl&&D.L[sl[1]]&&!ap.querySelector('#say')){var dn=ap.querySelector('#done');if(dn&&dn.parentNode&&(D.L[sl[1]].q||D.L[sl[1]].v||[]).length)sayBox(sl[1],dn.parentNode)}var lm=h.match(/^(?:l|r)-(.+)$/);if(lm&&D.L[lm[1]]){var dn2=ap.querySelector('#done'),nx=dn2?dn2.parentNode:ap.querySelector('article .next');if(nx&&!nx.querySelector('.mglk')){var its=items().filter(function(x){return x.l===lm[1]}).length;if(its){var b=document.createElement('a');b.className='btn ghost mglk';b.href='#mg-l-'+lm[1];b.textContent='Lock it in ('+its+')';nx.insertBefore(b,nx.firstChild)}}}}
+  var sl=h.match(/^l-(.+)$/);if(sl&&D.L[sl[1]]&&!ap.querySelector('#say')){var dn=ap.querySelector('#done');if(dn&&dn.parentNode&&(D.L[sl[1]].q||D.L[sl[1]].v||[]).length)sayBox(sl[1],dn.parentNode)}if(!h||/^lv\d+$/.test(h)){var hd2=ap.querySelector('header.top .wrap');if(hd2&&!hd2.querySelector('.abcard')){var c2=document.createElement('a');c2.className='mgcard abcard';c2.href='#ab';c2.innerHTML='<b>Ayah breakdown</b>'+(ISAR?'Take ayahs apart: root, added letters, pattern, who and when, each word\'s job. Built from what you recite and what you have studied.':'Break down the Arabic of the ayahs your lessons quote: root, added letters, pattern and grammar.');var mc=hd2.querySelector('.mgcard');if(mc&&mc.nextSibling)hd2.insertBefore(c2,mc.nextSibling);else hd2.appendChild(c2)}}
+  var al=h.match(/^l-(.+)$/);if(al&&D.L[al[1]]&&!ap.querySelector('.ablk')){var dn3=ap.querySelector('#done');if(dn3)abData().then(function(){var ks=((AYW.src||{})[al[1]]||[]).filter(function(k){return AYW.a[k]});if(ks.length&&!ap.querySelector('.ablk')){var b3=document.createElement('a');b3.className='btn ghost ablk';b3.href='#ab-l-'+al[1];b3.textContent='Break down its ayahs ('+ks.length+')';dn3.parentNode.insertBefore(b3,dn3.parentNode.firstChild)}}).catch(function(){})}
+  var lm=h.match(/^(?:l|r)-(.+)$/);if(lm&&D.L[lm[1]]){var dn2=ap.querySelector('#done'),nx=dn2?dn2.parentNode:ap.querySelector('article .next');if(nx&&!nx.querySelector('.mglk')){var its=items().filter(function(x){return x.l===lm[1]}).length;if(its){var b=document.createElement('a');b.className='btn ghost mglk';b.href='#mg-l-'+lm[1];b.textContent='Lock it in ('+its+')';nx.insertBefore(b,nx.firstChild)}}}}
 var dt=null;new MutationObserver(function(){clearTimeout(dt);dt=setTimeout(deco,60)}).observe(document.getElementById('app')||document.body,{childList:true});
 })();
 
 function route(){
   const h=location.hash.slice(1);
-  if((h.startsWith('mg')||h=='say-set')&&window.mgRoute)return mgRoute(h);
+  if((h.startsWith('mg')||h=='say-set'||h=='ab'||h.startsWith('ab-'))&&window.mgRoute)return mgRoute(h);
   if(h.startsWith('l-'))return ST(h.slice(2))?stepLesson(h.slice(2)):lesson(h.slice(2));
   if(h.startsWith('r-'))return lesson(h.slice(2));
   if(h.startsWith('t-'))return test(h.slice(2));
@@ -1323,6 +1457,6 @@ fetch('data/x.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{D=d;flat=D.le
 </script>
 <style>body{padding-bottom:calc(78px + env(safe-area-inset-bottom))}#tbk{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom));z-index:99;padding:12px 18px;border-radius:26px;background:#1f1a16;color:#fff;border:0;font:600 16px -apple-system,'Segoe UI',sans-serif;box-shadow:0 4px 16px rgba(0,0,0,.28)}</style><button id='tbk' type='button'>&#8962; All apps</button><script>(function(){var b=document.getElementById('tbk'),m='h';function u(){var h=location.hash;m=(h&&h!=='#'&&!/^#lv\d+$/.test(h))?'t':'h';b.innerHTML=m==='t'?'&#9776; Topics':'&#8962; All apps';b.setAttribute('aria-label',m==='t'?'Back to all topics':'Back to all apps')}b.onclick=function(){if(m==='h'){location.href='../';return}var a=document.querySelector('nav.bar a[href^="#"]');var t=a?a.getAttribute('href'):'#';if(t==='#'||t===''){location.hash='';window.scrollTo(0,0)}else location.hash=t};addEventListener('hashchange',u);u()})()</script>
 <script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');</script>
-<script src="extras.js?v20-2026-12-20" data-app="debate"></script>
+<script src="extras.js?v21-2026-12-20" data-app="debate"></script>
 </body>
 </html>
