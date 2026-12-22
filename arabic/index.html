@@ -191,7 +191,7 @@ ul.sum{font-size:18px;line-height:1.6}
 </head>
 <body>
 <div id="app"><div class="band"><div class="wrap"><p>Loading the course…</p></div></div></div>
-<script src="resume.js?v24-2026-12-21" data-app="arabic" data-name="Arabic for the Qur'an" data-key="ar1"></script>
+<script src="resume.js?v25-2026-12-21" data-app="arabic" data-name="Arabic for the Qur'an" data-key="ar1"></script>
 <script>
 {
 const app=document.getElementById('app');
@@ -1754,8 +1754,210 @@ window.brRoute=function(){app.innerHTML='<nav class="bar"><a href="#words">\u219
 new MutationObserver(function(){if(location.hash!=='#words'||app.querySelector('.brln'))return;var g=app.querySelector('#wgo'),w=g&&g.closest('.wrap');if(!w)return;var p=document.createElement('p');p.className='brln';p.innerHTML='<a href="#bridge">Practice partner: take your words out, bring missed words back</a>'+(list(load()).length?' \u00b7 '+list(load()).length+' to review':'');w.appendChild(p)}).observe(app,{childList:true});
 })();
 
+var RDX={"s":[["Verses you already know","Start with what you recite. You know the sound, so all your attention goes to the meaning."],["Stories in the Qur'an","Plain narrative and dialogue: the easiest Arabic to follow and the easiest to retell in your own words."],["Short hadith","Short hadith of the Prophet ﷺ from an-Nawawi's Forty: everyday sentences, commands and conditions."],["Reading the scholars","When the stories and hadith feel easy: the course lessons that read the scholars' own books with you."]],"sc":["arabic-52","arabic-53","arabic-102","arabic-103","arabic-101"],"r":[["fatihah",1,"Al-Fatihah","The surah you recite in every rak'ah."],["asr",1,"Al-'Asr","Three verses: time, loss, and the way out."],["ikhlas",1,"Al-Ikhlas","Who Allah is, in four verses."],["falaq",1,"Al-Falaq","Seeking refuge from what is outside you."],["nas",1,"An-Nas","Seeking refuge from the whisperer."],["kawthar",1,"Al-Kawthar and al-Kafirun","Two short surahs with simple commands."],["nasr",1,"An-Nasr","Victory, and what to do after it."],["quraysh",1,"Quraysh and al-Ma'un","Two short surahs about blessings and neglect."],["fil",1,"Al-Fil","The army of the elephant: a short story."],["qadr",1,"Al-Qadr","The Night of Decree."],["zalzalah",1,"Az-Zalzalah","The earth tells its news."],["duha",1,"Ad-Duha","Comfort for the Prophet, and three commands."],["sharh",1,"Ash-Sharh","With hardship comes ease."],["tin",1,"At-Tin","Oaths, and the best form of creation."],["alaq",1,"Al-'Alaq 1-5","The first verses revealed."],["ala",1,"Al-A'la","Glorify the name of your Lord."],["kursi",1,"Ayat al-Kursi","The greatest verse."],["baqend",1,"The end of al-Baqarah","The last two verses of al-Baqarah."],["yusuf-dream",2,"Yusuf tells his dream","A boy, a dream, and a father's warning."],["musa-fire",2,"Musa sees a fire","Musa and his family on the journey; the call at the valley."],["musa-madyan",2,"Musa at the well of Madyan","He helps two women water their flock."],["ibrahim-father",2,"Ibrahim and his father","A son calls his father gently."],["ibrahim-idols",2,"Ibrahim and the idols","He questions his people, then acts."],["ibrahim-fire",2,"Ibrahim and the fire","The people's answer, and the fire made cool."],["luqman",2,"Luqman advises his son","A father's advice, one point at a time."],["maryam",2,"Maryam and the birth of 'Isa","The angel's message and the palm tree."],["adam-sons",2,"The two sons of Adam","An offering, envy, and regret."],["sulayman-ant",2,"Sulayman and the ant","An army, an ant, and a prayer of thanks."],["hoopoe",2,"Sulayman and the hoopoe","A missing bird brings news from Saba'."],["cave",2,"The young men of the cave","Young men flee to a cave with their faith."],["cow",2,"Musa and the cow","His people ask question after question."],["h23",3,"Hadith 23: Purity is half of faith","Muslim 223"],["h40",3,"Hadith 40: Be a stranger in this world","Bukhari 6416"],["h13",3,"Hadith 13: Love for your brother what you love for yourself","Bukhari 13"],["h15",3,"Hadith 15: Say good or be silent","Muslim 47"],["h18",3,"Hadith 18: Fear Allah wherever you are","at-Tirmidhi 1987"],["h24",3,"Hadith 24: “I have forbidden oppression for Myself”","Muslim 2577"],["h11",3,"Hadith 11: Leave what makes you doubt","at-Tirmidhi 2518"],["h27",3,"Hadith 27: Righteousness is good character","Muslim 2553"],["h20",3,"Hadith 20: Shame","Bukhari 6120"],["h42",3,"Hadith 42: The breadth of forgiveness","at-Tirmidhi 3540"],["h34",3,"Hadith 34: Forbidding evil","Muslim 49"],["h6",3,"Hadith 6: The halal is clear, the haram is clear","Bukhari 52"],["h19",3,"Hadith 19: “Be mindful of Allah and He will protect you”","at-Tirmidhi 2516"],["h3",3,"Hadith 3: Islam is built on five","Bukhari 8"]]};
+// Reading path (2026-12-21): reading leads, the words and the grammar course support it.
+// RDX (the list of readings) is written in front of this file by build_site.py; the texts are in data/read.json.
+// Progress is kept in S.rd[id] = {s: step last open, r: how much was understood, a: check answers, h: harakat shown, d: day done}.
+(function(){
+var STEP=[['Read it','Read it out loud. Before looking anything up, say to yourself what you understood.'],
+ ['The words','Every word with its meaning. Read each line again, word by word.'],
+ ['The meaning','Now the full meaning. Compare it with what you understood.'],
+ ['Check','Some words from this reading: what does each mean here?'],
+ ['Without harakat','The same text with the vowels taken off. Read it out loud with the right vowels.'],
+ ['Say it back','Retell it in your own Arabic, out loud.']];
+var NS=STEP.length;
+function get(id){return (S.rd||{})[id]||{}}
+function put(id,o){S.rd=S.rd||{};var c=Object.assign({},get(id),o);S.rd[id]=c;save();return c}
+function done(id){return !!get(id).d}
+function nextR(){for(var i=0;i<RDX.r.length;i++)if(!done(RDX.r[i][0]))return RDX.r[i];return RDX.r[0]}
+function rd(){return getJ('read')}
+// a fixed order for each reading, so the check reopens exactly as it was
+function rng(s){var h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return function(){h+=0x6D2B79F5;var t=h;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296}}
+function mix(a,r){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(r()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+var gk=function(g){return String(g).toLowerCase().replace(/[\[\]().,;:!?"'-]/g,' ').replace(/\s+/g,' ').trim()};
+function cands(r){var all=[],seen={};r.v.forEach(function(v,vi){v[1].forEach(function(w,wi){var k=gk(w[1]);
+  if(k.length>1&&bare(w[0]).replace(/[^\u0621-\u064A]/g,'').length>=3&&!seen[k]){seen[k]=1;all.push({vi:vi,wi:wi,a:w[0],g:w[1],k:k})}})});return all}
+function checks(r){var R=rng(r.id),c=cands(r),pick=mix(c,R).slice(0,Math.min(4,c.length));
+  return pick.map(function(p){var other=mix(c.filter(function(x){return x.k!=p.k}),R).slice(0,3).map(function(x){return x.g});
+   var o=mix([p.g].concat(other),R);return{vi:p.vi,wi:p.wi,a:p.a,o:o,c:o.indexOf(p.g)}})}
+function line(r,v,mark){return v[1].map(function(w,i){return i===mark?'<mark>'+esc(w[0])+'</mark>':esc(w[0])}).join(' ')}
+function num(r,v){return r.k=='q'?' <span class="rdn">\uFD3F'+arN(v[0].split(':')[1])+'\uFD3E</span>':''}
+function plain(r){return r.v.map(function(v){return v[1].map(function(w){return w[0]}).join(' ')}).join(' ')}
+function body(r,n){var id=r.id,st=get(id),h='';
+ if(n==1){h=r.v.map(function(v){return '<p class="mqa">'+line(r,v)+num(r,v)+'</p>'}).join('')+(r.k=='h'?'<p class="meta">'+esc(r.d)+' ('+esc(r.ref)+')</p>':'');}
+ else if(n==2){h=r.v.map(function(v){return '<div class="mwbw">'+v[1].map(function(w){return '<span class="mwb"><span class="a">'+esc(w[0])+'</span><small>'+esc(w[1])+'</small></span>'}).join('')+(r.k=='q'?'<span class="mwb rdn"><span class="a">\uFD3F'+arN(v[0].split(':')[1])+'\uFD3E</span></span>':'')+'</div>'}).join('');}
+ else if(n==3){h=r.v.map(function(v){return '<p class="mqa rds">'+line(r,v)+num(r,v)+'</p><p>'+esc(v[2])+(r.k=='q'?' <small class="meta">'+esc(v[0])+'</small>':'')+'</p>'}).join('')+
+  '<h3>Before you saw the meaning, how much had you understood?</h3><div class="rdr">'+[['m','Most of it'],['s','Some of it'],['l','Very little']].map(function(x){return '<button class="ghost'+(st.r==x[0]?' on':'')+'" data-r="'+x[0]+'">'+x[1]+'</button>'}).join('')+'</div>'+
+  '<p class="meta" id="rdrm">'+(st.r=='l'?'That is normal at the start. Do step 2 again tomorrow before reading on: the second reading is where the words stick.':st.r?'Good. The check comes next.':'')+'</p>';}
+ else if(n==4){var Q=checks(r),A=st.a||{},right=0,all=0;
+  h=Q.map(function(q,i){var a=A[i];if(a!=null){all++;if(a==q.c)right++}
+   return '<div class="rdq"><p class="mqa rds">'+line(r,r.v[q.vi],q.wi)+'</p><h3>What does <span class="a">'+esc(q.a)+'</span> mean here?</h3><div class="rdo'+(a!=null?' done':'')+'" data-q="'+i+'">'+q.o.map(function(o,j){
+    var c=a==null?'':j==q.c?' right':j==a?' wrong':'';return '<button class="opt'+c+'" data-j="'+j+'">'+esc(o)+'</button>'}).join('')+'</div></div>'}).join('')+
+   (Q.length&&all==Q.length?'<p class="rdsc"><b>'+right+' of '+Q.length+' right.</b> '+(right==Q.length?'Well done.':'Look at the ones you missed in step 2, then carry on.')+' <button class="ghost" id="rdagain">Try again</button></p>':'');}
+ else if(n==5){var on=!!st.h;h='<div id="rdbare">'+r.v.map(function(v){var t=v[1].map(function(w){return w[0]}).join(' ');return '<p class="mqa">'+esc(on?t:bare(t))+num(r,v)+'</p>'}).join('')+'</div>'+
+  '<div class="next"><button class="ghost" id="rdh">'+(on?'Hide harakat':'Show harakat')+'</button></div><p class="meta">The vowels you add come from grammar: the case endings (nahw) and the word patterns (sarf). When one stops you, the lessons in step 6 explain it.</p>';}
+ else{var key=cands(r).slice(0,8);
+  h='<p>Cover the text. Retell it in Arabic in short sentences of your own: who, what happened, what was said. Then open step 3 again and see what you left out.</p>'+
+  (key.length?'<h3>Words to use</h3><div class="rdk">'+key.map(function(k){return '<span><b class="a">'+esc(k.a)+'</b><small>'+esc(k.g)+'</small></span>'}).join('')+'</div>':'')+
+  '<h3>Grammar in this reading</h3>'+(r.g.length?'':'<p class="meta">No course lesson works through these exact lines yet. These lessons cover the sentences and verbs you meet here:</p>')+'<ol class="rdg">'+(r.g.length?r.g:['arabic-33','arabic-60','arabic-61'].filter(function(g){return D.L[g]})).map(function(g){return '<li><a href="#l-'+g+'"><span class="dot '+(S.read[g]?'ok':'')+'"></span><span>'+esc(D.L[g].t)+'</span></a></li>'}).join('')+'</ol>'+
+  '<h3>Talk about it</h3><p class="meta">Copy a brief for your Fusha partner in ChatGPT: it asks you about this reading, has you retell it and corrects every sentence. Set it up once on the <a href="#talk">Talk</a> page.</p><div class="next"><button class="ghost" id="rdtalk">Copy the brief for this reading</button></div><textarea id="tkfb" hidden rows="6"></textarea>'+
+  '<div class="next"><button id="rddone">'+(st.d?'Done ('+esc(st.d)+'). Next reading':'Mark as done')+'</button></div>';}
+ return h}
+function show(r,n,d){put(r.id,{s:n});var st=d.s[r.st-1][0];
+ app.innerHTML='<nav class="bar"><a href="#rd">← Reading</a><span class="crumb">'+esc(st)+' · '+esc(r.t)+' · step '+n+' of '+NS+'</span></nav><div class="prog"><span style="width:'+pct(n,NS)+'%"></span></div>'+
+ '<article class="band rdp"><div class="wrap"><h1>'+esc(r.t)+'</h1><p class="meta">'+esc(r.k=='h'?r.d+' '+r.ref:r.ref)+'</p>'+
+ '<div class="rdt">'+STEP.map(function(s,i){return '<a href="#rd-'+r.id+'-'+(i+1)+'" class="'+(i+1==n?'on':'')+'">'+(i+1)+'. '+s[0]+'</a>'}).join('')+'</div>'+
+ '<h2>'+n+'. '+STEP[n-1][0]+'</h2><p class="meta">'+STEP[n-1][1]+'</p>'+body(r,n,d)+
+ '<div class="next">'+(TTS&&n!=4&&n!=6?'<button class="ghost" id="rdsay">▶ Hear it</button>':'')+(n<NS?'<a class="btn" href="#rd-'+r.id+'-'+(n+1)+'">Next: '+STEP[n][0]+'</a>':'')+'</div>'+
+ (n==1?'<p class="meta">Word and verse meanings: '+(r.k=='q'?'the same as the Qur\'an app\'s word-by-word reader.':'written for this reading and checked against the text.')+'</p>':'')+'</div></article>';
+ var $=function(x){return document.getElementById(x)};
+ if($('rdsay'))$('rdsay').onclick=function(){sayAr(plain(r))};
+ document.querySelectorAll('.rdr button').forEach(function(b){b.onclick=function(){put(r.id,{r:b.dataset.r});show(r,n,d)}});
+ document.querySelectorAll('.rdo').forEach(function(g){g.querySelectorAll('.opt').forEach(function(b){b.onclick=function(){if(g.classList.contains('done'))return;
+  var a=Object.assign({},get(r.id).a||{});a[g.dataset.q]=+b.dataset.j;put(r.id,{a:a});var q=checks(r)[+g.dataset.q];if(+b.dataset.j==q.c)sXP(1);var y=scrollY;show(r,n,d);scrollTo(0,y)}})});
+ if($('rdagain'))$('rdagain').onclick=function(){put(r.id,{a:{}});show(r,n,d)};
+ if($('rdh'))$('rdh').onclick=function(){put(r.id,{h:!get(r.id).h});var y=scrollY;show(r,n,d);scrollTo(0,y)};
+ if($('rdtalk'))$('rdtalk').onclick=function(){if(window.tkBrief)tkBrief(r,$('rdtalk'))};
+ if($('rddone'))$('rddone').onclick=function(){var was=done(r.id);put(r.id,{d:get(r.id).d||today(),s:1});if(!was)sXP(5);var nx=nextR();location.hash=nx[0]==r.id||done(nx[0])?'rd':'rd-'+nx[0]};
+ scrollTo(0,0)}
+window.rdRoute=function(h){if(h=='rd'){home();var e=document.getElementById('rdhome');if(e)e.scrollIntoView();return}
+ var m=h.match(/^rd-(.+)-([1-6])$/)||h.match(/^rd-(.+)$/);if(!m){home();return}
+ var id=m[1],n=+(m[2]||get(id).s||1);if(n<1||n>NS)n=1;
+ rd().then(function(d){var r=null;d.r.forEach(function(x){if(x.id==id)r=x});if(location.hash.slice(1)!=h)return;if(!r){home();return}show(r,n,d)})};
+
+// Home: the reading comes first; the grammar course follows as support.
+function section(){var cur=nextR()[0];return '<section class="band lv" id="rdhome"><div class="wrap"><h2>Read <span class="ar">القِرَاءَةُ</span></h2>'+
+ '<p class="d">Start here every day: one reading, 10 to 15 minutes, in six short steps. Read it, learn its words, check the meaning, read it without harakat, then say it back in your own Arabic. Do a reading again the next day if it was hard.</p>'+
+ RDX.s.map(function(s,i){var items=i==3?RDX.sc.map(function(g){return '<li><a href="#l-'+g+'"><span class="dot '+(S.read[g]?'ok':'')+'"></span><span>'+esc(D.L[g].t)+'</span></a></li>'}).join(''):
+  RDX.r.filter(function(x){return x[1]==i+1}).map(function(x){return '<li><a href="#rd-'+x[0]+'"'+(x[0]==cur?' class="rdcur"':'')+'><span class="dot '+(done(x[0])?'ok':'')+'"></span><span>'+esc(x[2])+' <small class="meta">· '+esc(x[3])+'</small></span></a></li>'}).join('');
+  return '<div class="unit" id="rs'+(i+1)+'"><h3>'+(i+1)+'. '+esc(s[0])+'</h3><p class="meta">'+esc(s[1])+'</p><ol>'+items+'</ol></div>'}).join('')+'</div></section>'}
+function patch(){var hd=app.querySelector('header.top');if(!hd||document.getElementById('rdhome'))return;
+ var n=RDX.r.length,dn=RDX.r.filter(function(x){return done(x[0])}).length,gd=flat.filter(function(i){return S.read[i]}).length,nx=nextR();
+ var sub=hd.querySelector('.sub');if(sub)sub.innerHTML='Learn Arabic by reading it. Every day starts with a reading: verses you know, then the stories of the Qur\'an, then short hadith. Words, speaking and the grammar course support what you read. '+dn+' of '+n+' readings done · '+gd+' of '+flat.length+' grammar lessons read.'+(S.xp?' 🔥 '+streak()+'-day streak · '+S.xp+' XP.':'');
+ var stp=hd.querySelector('.steps');if(stp){stp.style.gridTemplateColumns='repeat(4,minmax(0,1fr))';stp.innerHTML=RDX.s.map(function(s,i){var L=i==3?RDX.sc:RDX.r.filter(function(x){return x[1]==i+1}).map(function(x){return x[0]}),k=L.filter(function(x){return i==3?S.read[x]:done(x)}).length;
+  return '<a class="step'+(i+1==nx[1]?' on':'')+'" href="#rd" data-rs="'+(i+1)+'"><b>'+(i+1)+'</b>'+esc(s[0])+'<i><span style="width:'+pct(k,L.length)+'%"></span></i></a>'}).join('');
+  stp.querySelectorAll('a').forEach(function(a){a.onclick=function(e){e.preventDefault();var t=document.getElementById('rs'+a.dataset.rs);if(t)t.scrollIntoView({behavior:'smooth'})}})}
+ var c=hd.querySelector('.btn.cont'),gn='';if(c){var gh=c.getAttribute('href'),gt=c.textContent.replace(/^(Continue|Start):\s*/,'');
+  c.setAttribute('href','#rd-'+nx[0]);c.textContent=(dn?'Continue reading: ':'Start reading: ')+nx[2];
+  gn='<div class="tests"><a class="btn ghost" href="'+esc(gh)+'">Next grammar lesson: '+esc(gt)+'</a></div>'}
+ hd.insertAdjacentHTML('afterend',section());
+ var ed=[].filter.call(app.querySelectorAll('section h2'),function(x){return x.textContent=='Every day'})[0];
+ if(ed){ed.textContent='Every day, after your reading';var p=ed.parentNode.querySelector('p.d');if(p)p.textContent='10 to 15 minutes more: words first, then one or two of the others.'}
+ var l1=document.getElementById('lv1');if(l1)l1.insertAdjacentHTML('beforebegin','<section class="band lv" id="gram"><div class="wrap"><h2>The grammar course <span class="ar">النَّحْوُ وَالصَّرْفُ</span></h2><p class="d">Grammar is here to support your reading. Each reading links to the lessons that work through its verses: open one when a reading raises a question. When the stories and hadith feel easy, go through the course in order. It is written at an intermediate level and goes deep, up to reading the scholars in the original.</p>'+gn+'</div></section>')}
+var home0=home;home=function(){home0();try{patch()}catch(e){}};
+document.head.insertAdjacentHTML('beforeend','<style>.rdt{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 6px}.rdt a{font:600 13px Inter,sans-serif;padding:5px 10px;border:2px solid var(--line);border-radius:20px;text-decoration:none;color:var(--ink)}.rdt a.on{border-color:var(--red);color:var(--red)}'+
+ '.rdn{font-size:.75em;color:var(--mute)}.rds{font-size:22px}.rdq{margin:22px 0;padding-top:12px;border-top:1px solid var(--line)}.rdr button{margin:4px 8px 4px 0}.rdr button.on{border-color:var(--red);color:var(--red)}'+
+ '.rdk{display:flex;flex-wrap:wrap;gap:8px}.rdk span{border:2px solid var(--line);border-radius:10px;padding:4px 10px;text-align:center}.rdk b{display:block;font-family:"Amiri Quran",Amiri,serif;font-weight:400;font-size:1.4em;direction:rtl}.rdk small{display:block;font:13px Inter,sans-serif;color:var(--mute)}'+
+ '.rdg{padding-inline-start:0;list-style:none}.rdg a,#rdhome li a{display:flex;gap:10px;text-decoration:none;color:var(--ink);padding:6px 0}#rdhome ol{list-style:none;padding-inline-start:0}#rdhome a.rdcur{font-weight:700}'+
+ '.rdsc{margin:18px 0}</style>');
+rd();
+})();
+
+// Talking partner (2026-12-21). ChatGPT's own voice mode is the partner (on the learner's membership, no API).
+// This page gives it its teacher instructions once, a brief for each talk, and takes its corrections back
+// ("fusha_talk" v1) into a spaced review kept in S.tk = {c: {id: item}, q: [ids of the current round], r: revealed}.
+(function(){
+var DAY=864e5,BOX=[0,1,3,7,16,35,80],MAXI=2000,MAXS=400;
+var RULES='You are my Fusha (classical and standard Arabic) speaking partner and teacher. I read the Qur\'an fluently with full harakat. My weak points are vocabulary, speed, case endings and building sentences quickly. My goal is to understand and speak Fusha fluently: the Qur\'an, hadith, the seerah and the books of the scholars.\n\n'+
+'How every turn works:\n'+
+'1. Keep your turns short: one or two sentences, then a question. I should talk at least twice as much as you.\n'+
+'2. Speak only Fusha, never a dialect. Start simple and clear, and raise the level slowly as I improve. Use English only for the short explanation in point 4, or when I ask.\n'+
+'3. After I speak, first say back exactly what you heard, starting with «سَمِعْتُ». If you did not hear a word or an ending clearly, ask me to say it again slowly. Never fix what I said silently.\n'+
+'4. If anything was wrong or unnatural, give the corrected sentence starting with «الأَصَحُّ», then one short line in English: what was wrong and why (case ending, verb form, gender, number, word order, or a better word for this situation). If a word a scholar or a good writer would use fits better, give it.\n'+
+'5. Ask me to say the corrected sentence. Move on only after I do.\n'+
+'6. If I made no mistake, say so in a word and push me one step further: a richer word, a longer sentence or a new structure.\n'+
+'7. Whenever you write Arabic, put full harakat on every word.\n'+
+'8. Keep a list of every correction and every new word in this conversation.\n\n'+
+'Religious content: quote the Qur\'an only word for word, and only when you are certain of the wording. Never make up a hadith, a hadith number, a quotation or a scholar\'s view; if you are unsure, say so. Do not give rulings: you are my language partner.\n\n'+
+'Each session starts with a brief that I paste from my study app: a reading, my words and a task. Follow its task.\n\n'+
+'When I write END (or say "end the session"), reply with nothing but one JSON code block in exactly this shape, with full harakat on all Arabic:\n'+
+'{"fusha_talk":1,"items":[{"said":"what I said, as you heard it","better":"the corrected sentence","why":"one short line in English","words":[{"ar":"a new or better word","en":"its meaning"}]}]}\n'+
+'Include every correction from the session. For a new word you taught me without a mistake, add an item with "said" empty and "better" a short example sentence using it. Write nothing outside the code block.';
+function T(){S.tk=S.tk||{};S.tk.c=S.tk.c||{};return S.tk}
+function items(){return Object.keys((S.tk||{}).c||{}).map(function(k){return S.tk.c[k]})}
+function due(){var n=Date.now();return items().filter(function(x){return x.d<=n}).sort(function(a,b){return a.d-b.d||a.t-b.t})}
+function hid(s){var h=5381;for(var i=0;i<s.length;i++)h=(h*33^s.charCodeAt(i))>>>0;return h.toString(36)}
+function cl(s){return String(s==null?'':s).replace(/[\u0000-\u0008\u000B-\u001F]/g,'').trim().slice(0,MAXS)}
+function copy(t,btn){function ok(){if(btn){var o=btn.textContent;btn.textContent='Copied ✓';setTimeout(function(){btn.textContent=o},1800)}}
+ function fb(){var a=document.getElementById('tkfb');if(!a)return;a.hidden=false;a.value=t;a.focus();a.select();if(btn)btn.textContent='Select all and copy the text below'}
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(ok,fb);else fb()}
+// the corrections block ChatGPT writes; anything else is ignored and counted
+function parse(txt){txt=String(txt||'');if(txt.length>3e5)return{err:'That text is too long. Paste only the code block.'};
+ var a=txt.indexOf('{'),b=txt.lastIndexOf('}');if(a<0)return{err:'No corrections block found. In ChatGPT write END, then copy the code block it gives.'};if(b<a)return{err:'The block is not complete. Copy the whole code block, from { to }.'};
+ var j;try{j=JSON.parse(txt.slice(a,b+1))}catch(e){return{err:'The block is not complete. Copy the whole code block, from { to }.'}}
+ var L=Array.isArray(j)?j:j&&Array.isArray(j.items)?j.items:null;if(!L)return{err:'This block has no "items" list.'};
+ var out=[],bad=0;L.slice(0,300).forEach(function(x){if(!x||typeof x!='object'){bad++;return}var s=cl(x.said),b=cl(x.better),y=cl(x.why),w=Array.isArray(x.words)?x.words.slice(0,8).map(function(v){return v&&typeof v=='object'?[cl(v.ar).slice(0,80),cl(v.en).slice(0,120)]:null}).filter(function(v){return v&&v[0]}):[];
+  if(!b&&!w.length){bad++;return}out.push({s:s,b:b,y:y,w:w})});return{L:out,bad:bad+Math.max(0,L.length-300)}}
+function bring(txt,src){var p=parse(txt);if(p.err)return p;var C=T().c,n=0,old=0,now=Date.now();
+ p.L.forEach(function(x){function add(k,o){if(C[k]){old++;return}if(Object.keys(C).length>=MAXI)return;C[k]=Object.assign({i:k,t:now,d:now,x:0,n:0,src:src||'talk',on:today()},o);n++}
+  if(x.b)add('c'+hid(x.s+'|'+x.b),{k:'c',s:x.s,b:x.b,y:x.y,w:x.w});
+  x.w.forEach(function(w){add('w'+hid(w[0]),{k:'w',b:w[0],y:w[1],s:'',w:[]})})});save();return{n:n,old:old,bad:p.bad}}
+// the brief pasted at the start of each talk
+function dueWords(){return WJ().then(function(W){var V=S.vw||{},now=Date.now();return Object.keys(V).filter(function(k){return /^\d+$/.test(k)&&V[k]&&V[k].d<=now&&W.w[k]}).slice(0,8).map(function(k){return W.w[k][0]+' ('+W.w[k][1]+')'})}).catch(function(){return[]})}
+function fixList(){return due().filter(function(x){return x.k=='c'}).slice(0,5).map(function(x){return x.b})}
+function brief(kind,r){return dueWords().then(function(dw){var f=fixList(),t='SESSION BRIEF from my study app. Follow your instructions as my Fusha partner.\n\n';
+ if(kind=='read'&&r){t+='Today\'s reading: '+r.t+' ('+(r.ref||'')+')\n'+r.v.map(function(v){return v[1].map(function(w){return w[0]}).join(' ')}).join('\n')+'\n\nMeaning:\n'+r.v.map(function(v){return v[2]}).join('\n')+'\n\n';
+  var seen={},kw=[];r.v.forEach(function(v){v[1].forEach(function(w){var k=String(w[1]).toLowerCase();if(kw.length<8&&w[1]&&bare(w[0]).replace(/[^\u0621-\u064A]/g,'').length>=3&&!seen[k]){seen[k]=1;kw.push(w[0]+' ('+w[1]+')')}})});
+  t+='Words from the reading: '+kw.join('، ')+'\n\nTask:\n1. Ask me three questions in Arabic about this reading, one at a time. I answer in Arabic.\n2. Then ask me to retell it in my own words.\n3. Then ask me to use three of its words in sentences about my own life.\n'}
+ else if(kind=='day'){t+='Task: a conversation about my day and my week, in Fusha. Ask about what I did, what I am planning and why. Make me describe, explain and give reasons. Bring in everyday words I may not know and teach them.\n'}
+ else{t+='Task: I will explain something I studied today (a verse, a hadith, a grammar point or a story) in Arabic, as if teaching you. Ask me questions a curious student would ask, make me explain it more clearly, and correct my Arabic as I go.\n'}
+ if(dw.length)t+='\nMy words due for review today: '+dw.join('، ')+'. Make me use them.\n';
+ if(f.length)t+='\nCorrections from earlier sessions that I am still practising (make me use these correctly):\n'+f.join('\n')+'\n';
+ return t+'\nStart now with your first short question.'})}
+function card(){var n=due().length;return '<a href="#talk" class="tkcard"><b>Talk with your partner'+(n?' · '+n+' corrections to practise':'')+'</b>Speak Fusha out loud with ChatGPT\'s voice mode. It corrects every sentence, and the corrections come back here for practice.</a>'}
+function hub(){var all=items(),d=due(),nx=window.RDX?RDX.r.filter(function(x){return !((S.rd||{})[x[0]]||{}).d})[0]||RDX.r[0]:null;
+ app.innerHTML='<nav class="bar"><a href="#">← Home</a><span class="crumb">Talk with a partner</span></nav><article class="band tkp"><div class="wrap">'+
+ '<h1>Talk with a partner <span class="ar">المُحَادَثَةُ</span></h1>'+
+ '<p>You speak Fusha out loud; your partner answers, says back what it heard, corrects every mistake, gives you the better word and makes you say it again. The partner is ChatGPT\'s voice mode, on your own membership, so it costs nothing extra. At the end it gives you a list of corrections, and you bring that list back here to practise.</p>'+
+ '<h2>1. Set up once (two minutes)</h2><ol><li>In ChatGPT, make a new project called <b>Fusha partner</b>.</li><li>Open the project\'s settings, find <b>Instructions</b>, and paste the teacher instructions (button below).</li><li>Start every talk inside that project. If your ChatGPT has no projects, make a custom GPT instead and paste the same text into its instructions.</li></ol>'+
+ '<div class="next"><button id="tkrules">Copy the teacher instructions</button><button class="ghost" id="tkshow">Show them</button></div><pre class="tkpre" id="tkpre" hidden>'+esc(RULES)+'</pre>'+
+ '<h2>2. Start a talk</h2><p class="meta">Copy a brief, open ChatGPT in the Fusha partner project, paste it, then tap the voice button and talk. Ten to fifteen minutes is enough.</p>'+
+ '<div class="tools tkb">'+(nx?'<a href="#" data-k="read" data-r="'+esc(nx[0])+'"><b>About my reading</b>'+esc(nx[2])+': questions, a retelling and its words in your own sentences.</a>':'')+
+ '<a href="#" data-k="day"><b>My day</b>Describe your day and your plans, give reasons, learn everyday words.</a>'+
+ '<a href="#" data-k="teach"><b>Teach it back</b>Explain something you studied today as if teaching it.</a></div>'+
+ '<div class="next"><a class="btn ghost" href="https://chatgpt.com/" target="_blank" rel="noopener">Open ChatGPT</a></div>'+
+ '<p class="meta">Speech recognition tends to write the correct ending even when you said a wrong one, so it cannot correct what it did not hear. That is why it says back what it heard first. For exact grammar, type some of your answers too.</p>'+
+ '<h2>3. Bring back the corrections</h2><p class="meta">At the end, type END in the chat. Copy the code block it gives you and paste it here.</p>'+
+ '<textarea id="tkin" rows="5" placeholder="Paste the corrections block here"></textarea><div class="next"><button id="tksave">Save corrections</button></div><p class="meta" id="tkmsg"></p>'+
+ '<h2>4. Practise your corrections</h2><p>'+all.length+' saved · '+d.length+' to practise now.</p><div class="next"><a class="btn" href="#talk-go"'+(d.length?'':' aria-disabled="true"')+'>'+(d.length?'Practise '+d.length:'Nothing due now')+'</a></div>'+
+ (all.length?'<details class="ls"><summary>All corrections ('+all.length+')</summary><ul class="tkl">'+all.slice().sort(function(a,b){return b.t-a.t}).map(function(x){return '<li>'+(x.s?'<span class="a tks">'+esc(x.s)+'</span> → ':'')+'<span class="a">'+esc(x.b)+'</span><small> '+esc(x.y)+'</small></li>'}).join('')+'</ul></details>':'')+
+ '<textarea id="tkfb" hidden rows="6"></textarea></div></article>';
+ var $=function(x){return document.getElementById(x)};
+ $('tkrules').onclick=function(){copy(RULES,$('tkrules'))};$('tkshow').onclick=function(){$('tkpre').hidden=!$('tkpre').hidden};
+ document.querySelectorAll('.tkb a').forEach(function(a){a.onclick=function(e){e.preventDefault();var k=a.dataset.k;
+  var go=function(r){brief(k,r).then(function(t){copy(t,a.querySelector('b'))})};if(k=='read')getJ('read').then(function(d){go(d.r.filter(function(x){return x.id==a.dataset.r})[0])});else go()}});
+ $('tksave').onclick=function(){var r=bring($('tkin').value);if(r.err){$('tkmsg').textContent=r.err;return}
+  $('tkmsg').textContent=r.n+' new to practise'+(r.old?', '+r.old+' already saved before':'')+(r.bad?', '+r.bad+' lines skipped':'')+'.';$('tkin').value='';var y=scrollY;setTimeout(function(){hub();scrollTo(0,y)},900)};
+ scrollTo(0,0)}
+// one correction at a time: say the better version out loud, then check
+function go(){var K=T(),C=K.c;if(!K.q||!K.q.filter(function(i){return C[i]}).length){K.q=due().map(function(x){return x.i}).slice(0,20);K.r=0;save()}
+ K.q=K.q.filter(function(i){return C[i]});var it=C[K.q[0]],left=K.q.length;
+ if(!it){K.q=[];save();app.innerHTML='<nav class="bar"><a href="#talk">← Talk</a></nav><article class="band"><div class="wrap"><h1>All done for now</h1><p>Your corrections come back on later days, spaced further apart each time you get them right.</p><div class="next"><a class="btn" href="#talk">Back</a></div></div></article>';return}
+ app.innerHTML='<nav class="bar"><a href="#talk">← Talk</a><span class="crumb">Corrections · '+left+' left</span></nav><article class="band q tkp"><div class="wrap">'+
+ (it.k=='w'?'<p class="meta">Say the Arabic word for this, out loud, then use it in a sentence.</p><h2>'+esc(it.y)+'</h2>':
+  (it.s?'<p class="meta">You said:</p><p class="mqa tks">'+esc(it.s)+'</p><p class="meta">Say it the better way, out loud.</p>':'<p class="meta">Say a sentence with this word, out loud:</p><p>'+esc(it.y)+'</p>'))+
+ (K.r?'<p class="meta">Better:</p><p class="mqa">'+esc(it.b)+'</p>'+(it.k=='c'&&it.y?'<p>'+esc(it.y)+'</p>':'')+(it.w&&it.w.length?'<p>'+it.w.map(function(w){return '<span class="a">'+esc(w[0])+'</span> '+esc(w[1])}).join(' · ')+'</p>':'')+
+  '<div class="next"><button class="ghost" id="tkno">Not yet</button><button id="tkyes">I said it right</button></div>':'<div class="next"><button id="tkrev">Show the better way</button>'+'</div>')+
+ '<p class="meta"><button class="ghost" id="tkdel">I know this for good: remove it</button></p></div></article>';
+ var $=function(x){return document.getElementById(x)};
+ if($('tkrev'))$('tkrev').onclick=function(){K.r=1;save();go()};
+ if($('tkyes'))$('tkyes').onclick=function(){it.x=Math.min(BOX.length-1,(it.x||0)+1);it.n=(it.n||0)+1;it.d=Date.now()+BOX[it.x]*DAY;K.q.shift();K.r=0;sXP(1);save();go()};
+ if($('tkno'))$('tkno').onclick=function(){it.x=0;it.n=(it.n||0)+1;it.d=Date.now();var q=K.q.shift();if(!it.again){it.again=1;K.q.push(q)}else{it.again=0;it.d=Date.now()+DAY}K.r=0;save();go()};
+ $('tkdel').onclick=function(){delete C[it.i];K.q.shift();K.r=0;save();go()};scrollTo(0,0)}
+window.tkRoute=function(h){if(h=='talk-go')return go();hub()};
+window.tkBrief=function(r,btn){brief('read',r).then(function(t){copy(t,btn)})};
+// home: the talk card leads the everyday tools
+var home1=home;home=function(){home1();try{var ed=[].filter.call(app.querySelectorAll('section h2'),function(x){return /^Every day/.test(x.textContent)})[0],tl=ed&&ed.parentNode.querySelector('.tools');if(tl&&!tl.querySelector('.tkcard'))tl.insertAdjacentHTML('afterbegin',card())}catch(e){}};
+// Speak: its AI drills need Claude; elsewhere, point to the partner
+var sp0=speakHub;speakHub=function(){sp0();if(!window.claude){var w=app.querySelector('article .wrap h1');if(w)w.insertAdjacentHTML('afterend','<p class="tkwarn">On your phone these drills are not available, because they need the page opened in Claude. Use <a href="#talk">Talk with a partner</a> instead: it corrects you sentence by sentence.</p>')}};
+document.head.insertAdjacentHTML('beforeend','<style>.tkpre{white-space:pre-wrap;font:14px/1.5 Inter,sans-serif;background:var(--card);border:2px solid var(--line);border-radius:10px;padding:12px}.tkp textarea,#tkfb{width:100%;font:16px/1.5 Inter,sans-serif;padding:10px;border:2px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}'+
+ '.tks{color:var(--red)}.tkl{padding-inline-start:18px}.tkl li{margin:8px 0}.tkl small{display:block;color:var(--mute)}.tkwarn{border:2px solid var(--red);border-radius:10px;padding:10px 12px}.tkcard{border-color:var(--red)!important}a[aria-disabled="true"]{pointer-events:none;opacity:.5}</style>');
+})();
+
 function route(){
   const h=location.hash.slice(1);
+  if(h=='talk'||h.startsWith('talk-'))return tkRoute(h);
+  if(h=='rd'||h.startsWith('rd-'))return rdRoute(h);
   if(h=='bridge')return brRoute();
   if((h.startsWith('mg')||h=='say-set'||h=='ab'||h.startsWith('ab-'))&&window.mgRoute)return mgRoute(h);
   if(h.startsWith('l-'))return ST(h.slice(2))?stepLesson(h.slice(2)):lesson(h.slice(2));
@@ -1800,7 +2002,7 @@ fetch('data/ar.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{D=d;trimCour
 </script>
 <style>body{padding-bottom:calc(78px + env(safe-area-inset-bottom))}#tbk{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom));z-index:99;padding:12px 18px;border-radius:26px;background:#1f1a16;color:#fff;border:0;font:600 16px -apple-system,'Segoe UI',sans-serif;box-shadow:0 4px 16px rgba(0,0,0,.28)}</style><button id='tbk' type='button'>&#8962; All apps</button><script>(function(){var b=document.getElementById('tbk'),m='h';function u(){var h=location.hash;m=(h&&h!=='#'&&!/^#lv\d+$/.test(h))?'t':'h';b.innerHTML=m==='t'?'&#9776; Topics':'&#8962; All apps';b.setAttribute('aria-label',m==='t'?'Back to all topics':'Back to all apps')}b.onclick=function(){if(m==='h'){location.href='../';return}var a=document.querySelector('nav.bar a[href^="#"]');var t=a?a.getAttribute('href'):'#';if(t==='#'||t===''){location.hash='';window.scrollTo(0,0)}else location.hash=t};addEventListener('hashchange',u);u()})()</script>
 <script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');</script>
-<script src="extras.js?v24-2026-12-21" data-app="arabic"></script>
-<script src="immerse.js?v24-2026-12-21"></script>
+<script src="extras.js?v25-2026-12-21" data-app="arabic"></script>
+<script src="immerse.js?v25-2026-12-21"></script>
 </body>
 </html>

@@ -1,4 +1,4 @@
-const C='seerah-v24-2026-12-21';
+const C='seerah-v25-2026-12-21';
 const PRE=["./", "index.html", "extras.js", "icon-180.png", "icon-192.png", "icon-512.png", "manifest.webmanifest", "resume.js", "data/ayw.json", "data/index.json", "data/quran.json", "data/s.json"];
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>Promise.all(PRE.map(u=>c.add(u).catch(()=>{})))))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('seerah-')&&k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
